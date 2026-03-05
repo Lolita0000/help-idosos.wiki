@@ -1,5 +1,3 @@
----
-
 **OE1** — Permitir o cadastro e autenticação de usuários no sistema por meio de e-mail e senha.
 
 **OE2** — Permitir a criação de workspaces que representem núcleos de cuidado vinculados a um sujeito acompanhado.
