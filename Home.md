@@ -2,8 +2,8 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Elo de Cuidado</h1>
 <p>Elo de Cuidado é um diário de saúde compartilhado pensado para quem cuida e para quem é cuidado.</p>
-<p>A proposta é simples: um espaço onde familiares e cuidadores registram observações sobre a saúde de um ente querido ao longo do tempo — qual remédio tomou e quando, como estava o humor hoje, o que o médico disse na última consulta. Tudo centralizado, acessível por todos que fazem parte daquele cuidado.</p>
-<p>Além do contexto familiar, o sistema serve igualmente para quem quer acompanhar a própria saúde física ou mental. Um diário pessoal com estrutura, histórico e a possibilidade de compartilhar com quem precisar.</p>
+<p>A proposta é: um espaço onde familiares e cuidadores registram observações sobre a saúde de um ente querido ao longo do tempo, qual remédio tomou e quando, como estava o humor hoje, o que o médico disse na última consulta. Tudo centralizado, acessível por todos que fazem parte daquele cuidado.</p>
+<p>Além do contexto familiar, o sistema serve também para quem quer acompanhar a própria saúde física ou mental. Um diário pessoal com estrutura, histórico e a possibilidade de compartilhar com quem precisar.</p>
 <hr>
 <h2>Documentação</h2>
 
