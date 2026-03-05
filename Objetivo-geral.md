@@ -6,4 +6,4 @@ O objetivo do sistema é apoiar o acompanhamento contínuo do estado de saúde d
 
 A aplicação centraliza essas informações em um ambiente colaborativo, no qual membros autorizados podem registrar, consultar e acompanhar dados relevantes sobre o sujeito acompanhado, promovendo organização, rastreabilidade das ações e compartilhamento seguro das informações.
 
-todo (jay): texto placeholder
+_todo (jay): texto temporário gerado por IA_
