@@ -1,23 +1,27 @@
 # Regras
 
-RdN1 - Cada workspace deve possuir exatamente um administrador responsável.
+---
 
-RdN2 - Cada workspace deve possuir exatamente um sujeito acompanhado.
+**RdN1** — Cada workspace deve possuir exatamente um administrador responsável. Ao criar um workspace, o usuário criador assume automaticamente o papel de administrador.
 
-RdN3 - Um usuário pode participar de múltiplos workspaces utilizando a mesma conta.
+**RdN2** — Cada workspace deve possuir exatamente um sujeito acompanhado. O sujeito é representado como um membro do workspace com a flag `is_subject` ativa, podendo ser o próprio administrador ou outro membro.
 
-RdN4 - O sujeito acompanhado é representado como um membro do workspace com a flag "is_subject".
+**RdN3** — Um usuário pode participar de múltiplos workspaces com a mesma conta, assumindo papéis diferentes em cada um. Por exemplo, pode ser administrador no workspace de um familiar e membro em outro.
 
-RdN5 - Registros de diário excluídos não devem ser removidos fisicamente do banco de dados, devendo receber o status "deleted" e registrar o timestamp da exclusão.
+**RdN4** — O acesso a um workspace só é possível mediante convite. O ingresso ocorre por meio de um código de convite multiuso gerado pelo administrador, com prazo de expiração definido no momento da geração.
 
-RdN6 - Apenas administradores possuem fluxo de recuperação de senha via e-mail.
+**RdN5** — Um código de convite expirado não pode ser utilizado para ingresso. O administrador deve gerar um novo código para liberar o acesso.
 
-RdN7 - Membros comuns têm suas senhas redefinidas pelo administrador do workspace.
+**RdN6** — Registros de diário excluídos não são removidos fisicamente do banco de dados. A exclusão é lógica: o registro recebe o status `deleted` e tem o timestamp da exclusão registrado.
 
-RdN8 - O acesso a um workspace ocorre por meio de código de convite multiuso com prazo de expiração.
+**RdN7** — Somente o autor do registro ou o administrador do workspace podem excluir ou editar uma entrada do diário.
 
-RdN9 - Ações sensíveis realizadas no sistema devem ser registradas para fins de rastreabilidade.
+**RdN8** — A edição de um registro substitui o conteúdo anterior sem manter histórico de versões. O registro passa a ter o status `edited` com o timestamp da última alteração.
 
-RdN10 - O sistema deve permitir a exclusão completa dos dados de um usuário mediante solicitação, conforme previsto na LGPD.
+**RdN9** — Apenas administradores possuem fluxo de recuperação de senha via e-mail. Membros comuns e cuidadores têm suas senhas redefinidas pelo administrador do workspace.
 
-_todo (jay): texto placeholder gerado por IA_
+**RdN10** — Toda ação sensível realizada no sistema — como exclusão de registros, alteração de papéis e remoção de membros — deve ser registrada na tabela de auditoria com identificação do usuário, entidade afetada e timestamp.
+
+**RdN11** — O sistema deve suportar a exclusão completa e irreversível de todos os dados vinculados a um usuário mediante solicitação formal, em conformidade com o direito ao esquecimento previsto na LGPD.
+
+**RdN12** — Ao deletar um workspace ou quando o administrador sai, todos os dados associados ao workspace são removidos permanentemente.
