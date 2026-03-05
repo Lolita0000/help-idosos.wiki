@@ -29,3 +29,5 @@ HdU6
 Como usuário do sistema  
 Quero solicitar a exclusão dos meus dados  
 Para exercer meu direito ao esquecimento.
+
+_todo (jay): texto temporário gerado por IA_
