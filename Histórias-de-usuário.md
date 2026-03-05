@@ -42,7 +42,7 @@
 **Quero** excluir uma entrada registrada por engano por um membro<br>
 **Para** manter o diário confiável sem remover permanentemente o dado do sistema.
 
-## 📊 Consulta e Relatórios
+## Consulta e Relatórios
 
 **HdU8** · Familiar que mora em outra cidade<br>
 **Quero** visualizar o histórico de registros do workspace<br>
