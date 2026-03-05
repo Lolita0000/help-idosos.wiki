@@ -6,14 +6,12 @@
 
 **OE4** — Permitir o registro de observações de saúde no formato de diário, com categorização por label.
 
-**OE5** — Permitir a edição de registros existentes, preservando o histórico de alterações com timestamp.
+**OE5** — Permitir a exclusão lógica de registros, mantendo os dados no banco com status de exclusão e data.
 
-**OE6** — Permitir a exclusão lógica de registros, mantendo os dados no banco com status de exclusão e data.
+**OE6** — Permitir a geração de relatório em PDF consolidando os registros de saúde de um workspace.
 
-**OE7** — Permitir a geração de relatório em PDF consolidando os registros de saúde de um workspace.
+**OE7** — Garantir o controle de acesso por perfil, diferenciando as permissões de administrador, membro e sujeito.
 
-**OE8** — Garantir o controle de acesso por perfil, diferenciando as permissões de administrador, membro e sujeito.
+**OE8** — Garantir a rastreabilidade de ações sensíveis realizadas no sistema por meio de log de auditoria.
 
-**OE9** — Garantir a rastreabilidade de ações sensíveis realizadas no sistema por meio de log de auditoria.
-
-**OE10** — Garantir mecanismos de exclusão completa de dados de um usuário em conformidade com a LGPD.
+**OE9** — Garantir mecanismos de exclusão completa de dados de um usuário em conformidade com a LGPD.
