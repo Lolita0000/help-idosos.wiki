@@ -1,5 +1,3 @@
----
-
 **RdN1** — Cada workspace deve possuir exatamente um administrador responsável. Ao criar um workspace, o usuário criador assume automaticamente o papel de administrador.
 
 **RdN2** — Cada workspace deve possuir exatamente um sujeito acompanhado. O sujeito é representado como um membro do workspace com a flag `is_subject` ativa, podendo ser o próprio administrador ou outro membro.
