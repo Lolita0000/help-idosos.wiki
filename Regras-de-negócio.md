@@ -19,3 +19,5 @@ RdN8 - O acesso a um workspace ocorre por meio de código de convite multiuso co
 RdN9 - Ações sensíveis realizadas no sistema devem ser registradas para fins de rastreabilidade.
 
 RdN10 - O sistema deve permitir a exclusão completa dos dados de um usuário mediante solicitação, conforme previsto na LGPD.
+
+_todo (jay): texto placeholder gerado por IA_
