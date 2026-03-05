@@ -30,4 +30,4 @@ Como usuário do sistema
 Quero solicitar a exclusão dos meus dados
 Para exercer meu direito ao esquecimento.
 
-todo (jay): texto placeholder...
+_todo (jay): texto temporário gerado por IA_
