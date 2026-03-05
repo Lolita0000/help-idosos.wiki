@@ -1,9 +1,3 @@
-# Sobre o projeto
+O acompanhamento de saúde de um idoso ou pessoa dependente de cuidados envolve múltiplos atores — familiares, cuidadores, médicos — que frequentemente atuam de forma descoordenada. Informações sobre medicamentos, consultas, sintomas e eventos de saúde ficam dispersas entre anotações pessoais, conversas de aplicativos de mensagens e memória individual de cada envolvido. Essa fragmentação gera lacunas no histórico, retrabalho na comunicação e risco de decisões tomadas com informação incompleta.
 
-O Elo de Cuidado é uma aplicação de diário de saúde compartilhado voltada principalmente para famílias que acompanham a saúde de idosos, além de atender indivíduos que desejam registrar informações sobre a própria saúde.
-
-O objetivo do sistema é apoiar o acompanhamento contínuo do estado de saúde de uma pessoa, permitindo o registro organizado de observações ao longo do tempo.
-
-A aplicação centraliza essas informações em um ambiente colaborativo, no qual membros autorizados podem registrar, consultar e acompanhar dados relevantes sobre o sujeito acompanhado, promovendo organização, rastreabilidade das ações e compartilhamento seguro das informações.
-
-_todo (jay): texto temporário gerado por IA_
+O **Elo de Cuidado** tem como objetivo centralizar o registro e o acompanhamento contínuo do estado de saúde de uma pessoa em um ambiente colaborativo, seguro e rastreável — garantindo que todos os envolvidos no cuidado tenham acesso ao mesmo histórico, atualizado em tempo real, e que esse histórico esteja disponível de forma organizada quando necessário, inclusive para compartilhamento com profissionais de saúde.
