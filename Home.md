@@ -17,18 +17,6 @@ Requisitos Funcionais | Requisitos priorizados com critérios de aceitação
 
 ---
 
-## Documentação
-
-| Página | Descrição |
-|---|---|
-| [[Objetivo Geral](https://claude.ai/chat/Objetivo-Geral)](Objetivo-Geral) | O que o sistema se propõe a resolver |
-| [[Objetivos Específicos](https://claude.ai/chat/Objetivos-Espec%C3%ADficos)](Objetivos-Específicos) | Capacidades concretas da aplicação |
-| [[Regras de Negócio](https://claude.ai/chat/Regras-de-Neg%C3%B3cio)](Regras-de-Negócio) | Premissas e restrições do sistema |
-| [[Histórias de Usuário](https://claude.ai/chat/Hist%C3%B3rias-de-Usu%C3%A1rio)](Histórias-de-Usuário) | Necessidades dos usuários por perfil |
-| [[Requisitos Funcionais](https://claude.ai/chat/Requisitos-Funcionais)](Requisitos-Funcionais) | Requisitos priorizados com critérios de aceitação |
-
----
-
 ## Stack
 
 | Camada | Tecnologia |
