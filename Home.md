@@ -27,9 +27,3 @@ Requisitos Funcionais | Requisitos priorizados com critérios de aceitação
 | ORM | Entity Framework |
 | Infraestrutura | Docker |
 | Geração de PDF | Typst |
-
----
-
-## Repositório
-
-[github.com/Lolita0000/help-idosos](https://github.com/Lolita0000/help-idosos)
