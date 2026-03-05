@@ -10,14 +10,16 @@
 
 **RdN6** — Registros de diário excluídos não são removidos fisicamente do banco de dados. A exclusão é lógica: o registro recebe o status `deleted` e tem o timestamp da exclusão registrado.
 
-**RdN7** — Somente o autor do registro ou o administrador do workspace podem excluir ou editar uma entrada do diário.
+**RdN7** — Somente o autor do registro ou o administrador do workspace podem excluir uma entrada do diário.
 
-**RdN8** — A edição de um registro substitui o conteúdo anterior sem manter histórico de versões. O registro passa a ter o status `edited` com o timestamp da última alteração.
+**RdN8** — Somente o autor do registro pode excluir uma entrada do diário.
 
-**RdN9** — Apenas administradores possuem fluxo de recuperação de senha via e-mail. Membros comuns e cuidadores têm suas senhas redefinidas pelo administrador do workspace.
+**RdN9** — A edição de um registro substitui o conteúdo anterior sem manter histórico de versões. O registro passa a ter o status `edited` com o timestamp da última alteração.
 
-**RdN10** — Toda ação sensível realizada no sistema — como exclusão de registros, alteração de papéis e remoção de membros — deve ser registrada na tabela de auditoria com identificação do usuário, entidade afetada e timestamp.
+**RdN10** — Apenas administradores possuem fluxo de recuperação de senha via e-mail. Membros comuns e cuidadores têm suas senhas redefinidas pelo administrador do workspace.
 
-**RdN11** — O sistema deve suportar a exclusão completa e irreversível de todos os dados vinculados a um usuário mediante solicitação formal, em conformidade com o direito ao esquecimento previsto na LGPD.
+**RdN11** — Toda ação sensível realizada no sistema como exclusão e alteração de registros e remoção de membros deve ser registrada na tabela de auditoria com identificação do usuário, entidade afetada e timestamp.
 
-**RdN12** — Ao deletar um workspace ou quando o administrador sai, todos os dados associados ao workspace são removidos permanentemente.
+**RdN12** — O sistema deve suportar a exclusão completa e irreversível de todos os dados vinculados a um usuário mediante solicitação formal, em conformidade com o direito ao esquecimento previsto na LGPD.
+
+**RdN13** — Ao deletar um workspace ou quando o administrador sai, todos os dados associados ao workspace são removidos permanentemente.
