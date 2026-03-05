@@ -1,5 +1,3 @@
-# Histórias de Usuário
-
 ---
 
 **HdU1**
