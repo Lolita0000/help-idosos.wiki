@@ -1,5 +1,3 @@
-# Regras
-
 ---
 
 **RdN1** — Cada workspace deve possuir exatamente um administrador responsável. Ao criar um workspace, o usuário criador assume automaticamente o papel de administrador.
