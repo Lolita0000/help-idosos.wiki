@@ -2,8 +2,156 @@
 
 ---
 
-## 1. Atributos de qualidade relevantes
+## 1. Atributos de qualidade
 
 ### 1.1 Adequação funcional
 
-**Justificativa:** o sistema precisa cumprir
+**Justificativa:** o sistema precisa cumprir corretamente o registro de observações, controle de acesso por perfil, geração de PDF e rastreabilidade de ações. Desvios funcionais comprometem a confiança do usuário que depende do app para seus registros médicos e relacionados.
+
+| Meta | Critério |
+|---|---|
+| Completude funcional | 100% das histórias de usuário definidas implementadas e verificáveis |
+| Correção funcional | ausência de comportamentos divergentes das regras de negócio documentadas |
+| Adequação funcional | nenhuma funcionalidade implementada fora do escopo definido |
+
+---
+
+### 1.2 Segurança
+
+**Justificativa:** o sistema armazena dados sensíveis dos usuários, exigindo controle de acesso rigoroso, rastreabilidade de ações e conformidade com a LGPD. Falhas de segurança nesse contexto têm impacto direto na privacidade dos usuários.
+
+| Meta | Critério |
+|---|---|
+| Confidencialidade | dados de um workspace inacessíveis a usuários externos a ele |
+| Não repúdio | toda ação sensível registrada em `AuditLog` com usuário e timestamp |
+| Autenticidade | autenticação obrigatória para qualquer acesso a dados |
+| Responsabilização | capacidade de identificar o autor de qualquer ação sensível a partir dos logs |
+
+---
+
+### 1.3 Manutenibilidade
+
+**Justificativa:** o projeto tem *capacidade* de expansão com integrações com o SUS, controle de medicamentos, tags customizadas e afins. Entretanto nenhuma dessas funcionalidades está planejada para o MVP.
+
+***Nota:** ocorreram diversos debates sobre a relevância da integração com o SUS, entretanto a licença do projeto (GPLv3) garante que o código seja para sempre open source, incluindo seus trabalhos derivativos. Para integrações sensíveis como essa que lidam com dados extremamente sensíveis de pessoas físicas, foi feita a decisão de **não** implementar essa feature.*
+
+| Meta | Critério |
+|---|---|
+| Modularidade | separação clara entre camadas (controller, service, repository) |
+| Analisabilidade | documentação de arquitetura cobrindo todas as decisões técnicas relevantes |
+| Modificabilidade | adição de novo label de entry sem alteração em mais de um arquivo |
+| Testabilidade | cobertura mínima de 85% nos serviços de backend com testes unitários |
+
+---
+
+### 1.4 Usabilidade
+
+**Justificativa:** o público alvo inclui idosos e pessoas com baixa familiaridade com tecnologia. A interface precisa ser acessível e autoexplicativa, mitigando a necessidade de suporte externo.
+
+| Meta | Critério |
+|---|---|
+| Reconhecimento de adequação | usuário novo consegue registrar uma entry em até 3 minutos sem instrução prévia |
+| Aprendizibilidade | fluxos principais concluídos sem erro na segunda tentativa |
+| Proteção contra erro | sistema impede submissão de formulários com campos obrigatórios vazios |
+
+---
+
+### 1.5 Confiabilidade
+
+**Justificativa:** registros de saúde não podem ser perdidos por falhas no sistema. A disponibilidade e integridade dos dados são requisitos básicos para a confiança dos usuários.
+
+| Meta | Critério |
+|---|---|
+| Maturidade | ausência de falhas críticas em fluxos principais durante validação |
+| Disponibilidade | sistema operacional durante 98% do tempo em ambiente de produção |
+| Recuperabilidade | em caso de falha, nenhum dado confirmado pelo backend é perdido |
+
+---
+
+### 1.6 Eficiência de desempenho
+
+**Justificativa:** o sistema será acessado por usuários com dispositivos e conexões variados, incluindo sistemas operacionais e navegadores obsoletos. Respostas lentas geram abandono e desconfiança.
+
+| Meta | Critério |
+|---|---|
+| Comportamento temporal | endpoints principais respondem em até 500ms em condições normais |
+| Utilização de recursos | ausência de memory leaks identificáveis em sessão de uso contínuo de 30 minutos |
+
+---
+
+## 2. Metodologia de validação
+
+### 2.1 Adequação funcional
+
+**Métricas:** percentual de histórias de usuário implementadas; ausência de comportamento divergente das regras documentadas.
+
+**Procedimento:** execução de testes manuais baseados nas histórias de usuário definidas, verificando se cada critério de aceitação é satisfeito. O registro dos resultados será através de um checklist vinculado à documentação.
+
+---
+
+###  2.2 Segurança
+
+**Metricas:** cobertura dos fluxos de autenticação e autorização por testes; presença de registros em `AuditLog` para ações sensíveis.
+
+**Procedimento:** testes manuais de acesso indevido (como por exemplo um membro tentando acessar um workspace do qual não faz parte); verificação de registros de auditoria após operações sensíveis; revisão de código focada em endpoints sem autenticação.
+
+**Método recomendável mas inviável no contexto do projeto:** realização de *penetration testing* por um profissional especializado.
+
+---
+
+### 2.3 Manutenibilidade
+
+**Métricas:** cobertura de testes unitários nos serviços de backend; aderência
+à separação de camadas identificável por revisão de código.
+
+**Ferramentas:** xUnit para testes unitários no ASP.NET; revisão de código via
+pull requests com ao menos um aprovador antes do merge.
+
+**Método recomendável mas inviável no contexto do projeto:** análise estática
+automatizada de métricas de código (complexidade ciclomática, acoplamento,
+coesão) com ferramentas como SonarQube integradas ao pipeline de CI/CD.
+
+---
+
+### 2.4 Usabilidade
+
+**Métricas:** tempo para completar fluxos principais; taxa de erro em primeira
+tentativa.
+
+**Procedimento:** sessões de teste com usuários reais, observando a execução
+dos fluxos de criação de workspace, ingresso via código e registro de entry.
+Coleta informal de feedback.
+
+**Método recomendável mas inviável no contexto do projeto:** testes de usabilidade
+formais com protocolo *think aloud* aplicados com amostra representativa do
+público alvo, incluindo idosos, com análise quantitativa de métricas de
+eficiência e satisfação via escala SUS (*System Usability Scale*).
+
+---
+
+### 2.5 Confiabilidade
+
+**Métricas:** número de falhas críticas identificadas em validação; comportamento
+do sistema após reinicialização dos containers.
+
+**Procedimento:** execução dos fluxos principais repetidamente em ambiente
+Dockerizado, verificando a consistência dos dados após reinicialização. Validação
+de que soft deletes e registros de auditoria persistem corretamente.
+
+**Método recomendável mas inviável no contexto do projeto:** testes de carga e
+*chaos engineering* simulando falhas de infra (queda de container,
+indisponibilidade do banco) para validar comportamento de recuperação.
+
+---
+
+### 2.6 Eficiência de Desempenho
+
+**Métricas:** tempo de resposta dos endpoints principais medido em ambiente local.
+
+**Ferramentas:** aba Network do DevTools do navegador para medição de tempo de
+resposta; Swagger para testes diretos nos endpoints da API.
+
+**Método recomendável mas inviável no contexto do projeto:** testes de carga
+simulando múltiplos usuários simultâneos com ferramentas como k6 ou JMeter,
+estabelecendo baseline de desempenho e verificando gargalos antes da
+implantação.
