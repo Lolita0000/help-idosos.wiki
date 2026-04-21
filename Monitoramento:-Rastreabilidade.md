@@ -93,215 +93,169 @@ Estados dos testes:
 
 ---
 
-## 4. Indice de Testes de Aceite
+## 4. Matriz de Rastreabilidade — Testes de Aceite x Requisitos
 
-| Codigo | Descricao | Responsavel |
-|--------|-----------|-------------|
-| T1 | Criar workspace com dados validos | Pedro |
-| T2 | Criar workspace sem sujeito acompanhado | Pedro |
-| T3 | Cancelar criacao de workspace | Pedro |
-| T4 | Workspace com nome duplicado permitido | Pedro |
-| T5 | Criar workspace e ser definido como admin | Pedro |
-| T6 | Cadastrar usuario com dados validos | Gabriel |
-| T7 | Login com credenciais validas | Gabriel |
-| T8 | Login com senha incorreta | Gabriel |
-| T9 | Cadastro com campos em branco | Gabriel |
-| T10 | Cadastro com senhas diferentes | Gabriel |
-| T11 | Ingressar com codigo de convite valido | Anna |
-| T12 | Ingressar com codigo de convite expirado | Anna |
-| T13 | Ingressar com codigo de convite invalido | Anna |
-| T14 | Tentar ingressar em workspace ja participante | Anna |
-| T15 | Ingressar com campo de codigo em branco | Anna |
-| T16 | Registrar entrada no diario com sucesso | Ana |
-| T17 | Registrar entrada sem campos obrigatorios | Ana |
-| T18 | Registro associado automaticamente ao autor | Ana |
-| T19 | Registro com categoria selecionada | Ana |
-| T20 | Registro aparece no historico apos criacao | Ana |
-| T21 | Solicitar exclusao de dados com confirmacao | Flavio |
-| T22 | Cancelar solicitacao de exclusao de dados | Flavio |
-| T23 | Exclusao bloqueada para admin com membros | Flavio |
-| T24 | Dados removidos completamente apos exclusao | Flavio |
-| T25 | Sessao encerrada apos exclusao de dados | Flavio |
-| T26 | Editar registro como autor com sucesso | Jair |
-| T27 | Tentar editar registro de outro membro | Jair |
-| T28 | Editar com campos obrigatorios vazios | Jair |
-| T29 | Cancelar edicao sem salvar | Jair |
-| T30 | Registro exibe indicacao de editado | Jair |
-| T31 | Excluir registro como autor com sucesso | Derick |
-| T32 | Excluir registro como administrador | Derick |
-| T33 | Tentar excluir sem permissao | Derick |
-| T34 | Cancelar exclusao no modal de confirmacao | Derick |
-| T35 | Registro nao aparece no historico apos exclusao | Derick |
-| T36 | Visualizar historico com registros | Leticia |
-| T37 | Visualizar historico vazio | Leticia |
-| T38 | Filtrar historico por categoria | Leticia |
-| T39 | Filtrar historico por autor | Leticia |
-| T40 | Tentar acessar historico sem pertencer ao workspace | Leticia |
-| T41 | Gerar PDF com registros disponiveis | Maria Sabrina |
-| T42 | Gerar PDF sem registros no workspace | Maria Sabrina |
-| T43 | PDF gerado disponibilizado para download | Maria Sabrina |
-| T44 | Interface nao trava durante geracao de PDF | Maria Sabrina |
-| T45 | PDF nao inclui registros excluidos | Maria Sabrina |
-
----
-
-## 5. Indice de Testes de Controle de Falha
-
-| Codigo | Descricao | Responsavel |
-|--------|-----------|-------------|
-| TF1 | Validacao do Token JWT | Pedro |
-| TF2 | Cadastro com e-mail duplicado | Pedro |
-| TF3 | Senha fraca no cadastro | Pedro |
-| TF4 | Token apos logout | Pedro |
-| TF5 | Alteracao de dados sem confirmacao de senha | Pedro |
-| TF6 | Autoria do registro | Gabriel |
-| TF7 | Categoria invalida na entrada | Gabriel |
-| TF8 | Registros deletados no historico | Gabriel |
-| TF9 | Filtro por categoria | Gabriel |
-| TF10 | Registro no AuditLog | Gabriel |
-| TF11 | PDF com dados do workspace correto | Anna |
-| TF12 | Geracao assincrona de PDF | Anna |
-| TF13 | PDF sem registros no periodo | Anna |
-| TF14 | Convite por nao-admin | Anna |
-| TF15 | Persistencia apos reinicializacao Docker | Anna |
-| TF16 | Desempenho das operacoes principais | Ana |
-| TF17 | Compatibilidade entre navegadores | Ana |
-| TF18 | Responsividade em dispositivos moveis | Ana |
-| TF19 | Mensagens de erro ao usuario | Ana |
-| TF20 | Tempo de carregamento inicial | Ana |
-| TF21 | Acesso a workspace nao autorizado | Flavio |
-| TF22 | Dados sensiveis em logs | Flavio |
-| TF23 | Transferencia para usuario invalido | Flavio |
-| TF24 | Monitoramento de disponibilidade | Flavio |
-| TF25 | Vazamento de memoria | Flavio |
-| TF26 | Workspace sem sujeito acompanhado | Jair |
-| TF27 | Exclusao logica de registros | Jair |
-| TF28 | Exclusao completa de dados LGPD | Jair |
-| TF29 | Bloqueio para admin com membros ativos | Jair |
-| TF30 | Link de redefinicao de senha | Jair |
-| TF31 | Edicao por nao-autor | Derick |
-| TF32 | Indicacao visual de edicao | Derick |
-| TF33 | Exclusao por membro sem permissao | Derick |
-| TF34 | Confirmacao antes da exclusao | Derick |
-| TF35 | Timestamp gerado pelo servidor | Derick |
-| TF36 | Bloqueio por forca bruta | Leticia |
-| TF37 | Destaque visual de entradas do sujeito | Leticia |
-| TF38 | Workspace pessoal com flag is_subject | Leticia |
-| TF39 | Codigo de convite expirado | Leticia |
-| TF40 | Entrada com campos em branco | Leticia |
-| TF41 | Acesso de membro removido | Maria Sabrina |
-| TF42 | PDF sem registros deletados | Maria Sabrina |
-| TF43 | Carga com 1000 usuarios simultaneos | Maria Sabrina |
-| TF44 | Feedback de erro de validacao | Maria Sabrina |
-| TF45 | Backup automatico do banco de dados | Maria Sabrina |
+| Teste | Descricao | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 |
+|-------|-----------|----|----|----|----|----|----|----|----|----|----|-----|-----|
+| T1 | Criar workspace com dados validos | P | - | - | - | - | - | - | - | - | - | - | - |
+| T2 | Criar workspace sem sujeito | P | - | - | - | - | - | - | - | - | - | - | - |
+| T3 | Cancelar criacao de workspace | P | - | - | - | - | - | - | - | - | - | - | - |
+| T4 | Workspace com nome duplicado | P | - | - | - | - | - | - | - | - | - | - | - |
+| T5 | Criar workspace e ser admin | P | - | - | - | - | - | - | - | - | - | - | - |
+| T6 | Cadastrar usuario com dados validos | - | P | - | - | - | - | - | - | - | - | - | - |
+| T7 | Login com credenciais validas | - | P | - | - | - | - | - | - | - | - | - | - |
+| T8 | Login com senha incorreta | - | P | - | - | - | - | - | - | - | - | - | - |
+| T9 | Cadastro com campos em branco | - | P | - | - | - | - | - | - | - | - | - | - |
+| T10 | Cadastro com senhas diferentes | - | P | - | - | - | - | - | - | - | - | - | - |
+| T11 | Ingressar com convite valido | - | - | P | - | - | - | - | - | - | - | - | - |
+| T12 | Ingressar com convite expirado | - | - | P | - | - | - | - | - | - | - | - | - |
+| T13 | Ingressar com convite invalido | - | - | P | - | - | - | - | - | - | - | - | - |
+| T14 | Ingressar em workspace ja participante | - | - | P | - | - | - | - | - | - | - | - | - |
+| T15 | Ingressar com campo em branco | - | - | P | - | - | - | - | - | - | - | - | - |
+| T16 | Registrar entrada com sucesso | - | - | - | P | - | - | - | - | - | - | - | - |
+| T17 | Registrar entrada sem campos obrigatorios | - | - | - | P | - | - | - | - | - | - | - | - |
+| T18 | Registro associado automaticamente ao autor | - | - | - | P | - | - | - | - | - | - | - | - |
+| T19 | Registro com categoria selecionada | - | - | - | P | - | - | - | - | - | - | - | - |
+| T20 | Registro aparece no historico | - | - | - | P | - | - | - | - | - | - | - | - |
+| T21 | Solicitar exclusao de dados com confirmacao | - | - | - | - | P | - | - | - | - | - | - | - |
+| T22 | Cancelar solicitacao de exclusao | - | - | - | - | P | - | - | - | - | - | - | - |
+| T23 | Exclusao bloqueada para admin com membros | - | - | - | - | P | - | - | - | - | - | - | - |
+| T24 | Dados removidos completamente | - | - | - | - | P | - | - | - | - | - | - | - |
+| T25 | Sessao encerrada apos exclusao | - | - | - | - | P | - | - | - | - | - | - | - |
+| T26 | Editar registro como autor | - | - | - | - | - | P | - | - | - | - | - | - |
+| T27 | Tentar editar registro de outro membro | - | - | - | - | - | P | - | - | - | - | - | - |
+| T28 | Editar com campos obrigatorios vazios | - | - | - | - | - | P | - | - | - | - | - | - |
+| T29 | Cancelar edicao sem salvar | - | - | - | - | - | P | - | - | - | - | - | - |
+| T30 | Registro exibe indicacao de editado | - | - | - | - | - | P | - | - | - | - | - | - |
+| T31 | Excluir registro como autor | - | - | - | - | - | - | P | - | - | - | - | - |
+| T32 | Excluir registro como administrador | - | - | - | - | - | - | P | - | - | - | - | - |
+| T33 | Tentar excluir sem permissao | - | - | - | - | - | - | P | - | - | - | - | - |
+| T34 | Cancelar exclusao no modal | - | - | - | - | - | - | P | - | - | - | - | - |
+| T35 | Registro nao aparece apos exclusao | - | - | - | - | - | - | P | - | - | - | - | - |
+| T36 | Visualizar historico com registros | - | - | - | - | - | - | - | P | - | - | - | - |
+| T37 | Visualizar historico vazio | - | - | - | - | - | - | - | P | - | - | - | - |
+| T38 | Filtrar historico por categoria | - | - | - | - | - | - | - | P | - | - | - | - |
+| T39 | Filtrar historico por autor | - | - | - | - | - | - | - | P | - | - | - | - |
+| T40 | Acessar historico sem pertencer ao workspace | - | - | - | - | - | - | - | P | - | - | - | - |
+| T41 | Gerar PDF com registros disponiveis | - | - | - | - | - | - | - | - | P | - | - | - |
+| T42 | Gerar PDF sem registros | - | - | - | - | - | - | - | - | P | - | - | - |
+| T43 | PDF disponibilizado para download | - | - | - | - | - | - | - | - | P | - | - | - |
+| T44 | Interface nao trava durante geracao | - | - | - | - | - | - | - | - | P | - | - | - |
+| T45 | PDF nao inclui registros excluidos | - | - | - | - | - | - | - | - | P | - | - | - |
 
 ---
 
-## 6. Matriz de Rastreabilidade — Testes de Aceite x Requisitos
+## 5. Matriz de Rastreabilidade — Testes de Controle x Modos de Falha
 
-| Teste | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 |
-|-------|----|----|----|----|----|----|----|----|----|----|-----|-----|
-| T1 | P | - | - | - | - | - | - | - | - | - | - | - |
-| T2 | P | - | - | - | - | - | - | - | - | - | - | - |
-| T3 | P | - | - | - | - | - | - | - | - | - | - | - |
-| T4 | P | - | - | - | - | - | - | - | - | - | - | - |
-| T5 | P | - | - | - | - | - | - | - | - | - | - | - |
-| T6 | - | P | - | - | - | - | - | - | - | - | - | - |
-| T7 | - | P | - | - | - | - | - | - | - | - | - | - |
-| T8 | - | P | - | - | - | - | - | - | - | - | - | - |
-| T9 | - | P | - | - | - | - | - | - | - | - | - | - |
-| T10 | - | P | - | - | - | - | - | - | - | - | - | - |
-| T11 | - | - | P | - | - | - | - | - | - | - | - | - |
-| T12 | - | - | P | - | - | - | - | - | - | - | - | - |
-| T13 | - | - | P | - | - | - | - | - | - | - | - | - |
-| T14 | - | - | P | - | - | - | - | - | - | - | - | - |
-| T15 | - | - | P | - | - | - | - | - | - | - | - | - |
-| T16 | - | - | - | P | - | - | - | - | - | - | - | - |
-| T17 | - | - | - | P | - | - | - | - | - | - | - | - |
-| T18 | - | - | - | P | - | - | - | - | - | - | - | - |
-| T19 | - | - | - | P | - | - | - | - | - | - | - | - |
-| T20 | - | - | - | P | - | - | - | - | - | - | - | - |
-| T21 | - | - | - | - | P | - | - | - | - | - | - | - |
-| T22 | - | - | - | - | P | - | - | - | - | - | - | - |
-| T23 | - | - | - | - | P | - | - | - | - | - | - | - |
-| T24 | - | - | - | - | P | - | - | - | - | - | - | - |
-| T25 | - | - | - | - | P | - | - | - | - | - | - | - |
-| T26 | - | - | - | - | - | P | - | - | - | - | - | - |
-| T27 | - | - | - | - | - | P | - | - | - | - | - | - |
-| T28 | - | - | - | - | - | P | - | - | - | - | - | - |
-| T29 | - | - | - | - | - | P | - | - | - | - | - | - |
-| T30 | - | - | - | - | - | P | - | - | - | - | - | - |
-| T31 | - | - | - | - | - | - | P | - | - | - | - | - |
-| T32 | - | - | - | - | - | - | P | - | - | - | - | - |
-| T33 | - | - | - | - | - | - | P | - | - | - | - | - |
-| T34 | - | - | - | - | - | - | P | - | - | - | - | - |
-| T35 | - | - | - | - | - | - | P | - | - | - | - | - |
-| T36 | - | - | - | - | - | - | - | P | - | - | - | - |
-| T37 | - | - | - | - | - | - | - | P | - | - | - | - |
-| T38 | - | - | - | - | - | - | - | P | - | - | - | - |
-| T39 | - | - | - | - | - | - | - | P | - | - | - | - |
-| T40 | - | - | - | - | - | - | - | P | - | - | - | - |
-| T41 | - | - | - | - | - | - | - | - | P | - | - | - |
-| T42 | - | - | - | - | - | - | - | - | P | - | - | - |
-| T43 | - | - | - | - | - | - | - | - | P | - | - | - |
-| T44 | - | - | - | - | - | - | - | - | P | - | - | - |
-| T45 | - | - | - | - | - | - | - | - | P | - | - | - |
+### Pedro — TF1 a TF5 (F1 a F5)
+
+| Teste | Descricao | F1 | F2 | F3 | F4 | F5 |
+|-------|-----------|----|----|----|----|-----|
+| TF1 | Validacao do Token JWT | P | - | - | - | - |
+| TF2 | Cadastro com e-mail duplicado | - | P | - | - | - |
+| TF3 | Senha fraca no cadastro | - | - | P | - | - |
+| TF4 | Token apos logout | - | - | - | P | - |
+| TF5 | Alteracao de dados sem confirmacao | - | - | - | - | P |
 
 ---
 
-## 7. Matriz de Rastreabilidade — Testes de Controle x Modos de Falha
+### Gabriel — TF6 a TF10 (F6 a F10)
 
-| Teste | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10 | F11 | F12 | F13 | F14 | F15 | F16 | F17 | F18 | F19 | F20 | F21 | F22 | F23 | F24 | F25 | F26 | F27 | F28 | F29 | F30 | F31 | F32 | F33 | F34 | F35 | F36 | F37 | F38 | F39 | F40 | F41 | F42 | F43 | F44 | F45 |
-|-------|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| TF1 | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF2 | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF3 | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF4 | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF5 | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF6 | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF7 | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF8 | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF9 | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF10 | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF11 | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF12 | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF13 | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF14 | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF15 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF16 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF17 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF18 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF19 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF20 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF21 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF22 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF23 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF24 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF25 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF26 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF27 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF28 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF29 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF30 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF31 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF32 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF33 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - |
-| TF34 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - |
-| TF35 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - |
-| TF36 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - |
-| TF37 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - |
-| TF38 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - |
-| TF39 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - |
-| TF40 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - |
-| TF41 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - |
-| TF42 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - |
-| TF43 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - |
-| TF44 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - |
-| TF45 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P |
+| Teste | Descricao | F6 | F7 | F8 | F9 | F10 |
+|-------|-----------|----|----|----|----|-----|
+| TF6 | Autoria do registro | P | - | - | - | - |
+| TF7 | Categoria invalida na entrada | - | P | - | - | - |
+| TF8 | Registros deletados no historico | - | - | P | - | - |
+| TF9 | Filtro por categoria | - | - | - | P | - |
+| TF10 | Registro no AuditLog | - | - | - | - | P |
 
 ---
 
-## 8. Referencias
+### Anna — TF11 a TF15 (F11 a F15)
+
+| Teste | Descricao | F11 | F12 | F13 | F14 | F15 |
+|-------|-----------|-----|-----|-----|-----|-----|
+| TF11 | PDF com dados do workspace correto | P | - | - | - | - |
+| TF12 | Geracao assincrona de PDF | - | P | - | - | - |
+| TF13 | PDF sem registros no periodo | - | - | P | - | - |
+| TF14 | Convite por nao-admin | - | - | - | P | - |
+| TF15 | Persistencia apos reinicializacao Docker | - | - | - | - | P |
+
+---
+
+### Ana — TF16 a TF20 (F16 a F20)
+
+| Teste | Descricao | F16 | F17 | F18 | F19 | F20 |
+|-------|-----------|-----|-----|-----|-----|-----|
+| TF16 | Desempenho das operacoes principais | P | - | - | - | - |
+| TF17 | Compatibilidade entre navegadores | - | P | - | - | - |
+| TF18 | Responsividade em dispositivos moveis | - | - | P | - | - |
+| TF19 | Mensagens de erro ao usuario | - | - | - | P | - |
+| TF20 | Tempo de carregamento inicial | - | - | - | - | P |
+
+---
+
+### Flavio — TF21 a TF25 (F21 a F25)
+
+| Teste | Descricao | F21 | F22 | F23 | F24 | F25 |
+|-------|-----------|-----|-----|-----|-----|-----|
+| TF21 | Acesso a workspace nao autorizado | P | - | - | - | - |
+| TF22 | Dados sensiveis em logs | - | P | - | - | - |
+| TF23 | Transferencia para usuario invalido | - | - | P | - | - |
+| TF24 | Monitoramento de disponibilidade | - | - | - | P | - |
+| TF25 | Vazamento de memoria | - | - | - | - | P |
+
+---
+
+### Jair — TF26 a TF30 (F26 a F30)
+
+| Teste | Descricao | F26 | F27 | F28 | F29 | F30 |
+|-------|-----------|-----|-----|-----|-----|-----|
+| TF26 | Workspace sem sujeito acompanhado | P | - | - | - | - |
+| TF27 | Exclusao logica de registros | - | P | - | - | - |
+| TF28 | Exclusao completa de dados LGPD | - | - | P | - | - |
+| TF29 | Bloqueio para admin com membros ativos | - | - | - | P | - |
+| TF30 | Link de redefinicao de senha | - | - | - | - | P |
+
+---
+
+### Derick — TF31 a TF35 (F31 a F35)
+
+| Teste | Descricao | F31 | F32 | F33 | F34 | F35 |
+|-------|-----------|-----|-----|-----|-----|-----|
+| TF31 | Edicao por nao-autor | P | - | - | - | - |
+| TF32 | Indicacao visual de edicao | - | P | - | - | - |
+| TF33 | Exclusao por membro sem permissao | - | - | P | - | - |
+| TF34 | Confirmacao antes da exclusao | - | - | - | P | - |
+| TF35 | Timestamp gerado pelo servidor | - | - | - | - | P |
+
+---
+
+### Leticia — TF36 a TF40 (F36 a F40)
+
+| Teste | Descricao | F36 | F37 | F38 | F39 | F40 |
+|-------|-----------|-----|-----|-----|-----|-----|
+| TF36 | Bloqueio por forca bruta | P | - | - | - | - |
+| TF37 | Destaque visual de entradas do sujeito | - | P | - | - | - |
+| TF38 | Workspace pessoal com flag is_subject | - | - | P | - | - |
+| TF39 | Codigo de convite expirado | - | - | - | P | - |
+| TF40 | Entrada com campos em branco | - | - | - | - | P |
+
+---
+
+### Maria Sabrina — TF41 a TF45 (F41 a F45)
+
+| Teste | Descricao | F41 | F42 | F43 | F44 | F45 |
+|-------|-----------|-----|-----|-----|-----|-----|
+| TF41 | Acesso de membro removido | P | - | - | - | - |
+| TF42 | PDF sem registros deletados | - | P | - | - | - |
+| TF43 | Carga com 1000 usuarios simultaneos | - | - | P | - | - |
+| TF44 | Feedback de erro de validacao | - | - | - | P | - |
+| TF45 | Backup automatico do banco de dados | - | - | - | - | P |
+
+---
+
+## 6. Referencias
 
 - CARPINETTI, Luiz Cesar Ribeiro. Gestao da qualidade. Sao Paulo: Atlas, 2016. ISBN 9788597006438.
 - LOZADA, Gisele; AFFONSO, Ligia M. F.; PEZZATTO, Alan T. Sistema de controle da qualidade. Porto Alegre: SAGAH, 2018. ISBN 9788595026155.
