@@ -7,7 +7,7 @@
 
 ## 1. Introducao
 
-Esta pagina apresenta a matriz de rastreabilidade do sistema Elo de Cuidado, relacionando os testes de aceite (T) e os testes de controle de falha (TF) com os requisitos funcionais (R) e os modos de falha (F) identificados na analise FMEA.
+Esta pagina apresenta a matriz de rastreabilidade do sistema Elo de Cuidado, relacionando os testes de aceite (T) e os testes de controle de falha (TF) com os requisitos funcionais (R) e os modos de falha (F).
 
 Estados dos testes:
 
@@ -30,7 +30,7 @@ Estados dos testes:
 | R2 | HU-02 — Cadastrar e autenticar usuario |
 | R3 | HU-03 — Entrar por convite |
 | R4 | HU-04 — Registrar entrada no diario |
-| R5 | HU-05 — Solicitar exclusao de dados (LGPD) |
+| R5 | HU-05 — Solicitar exclusao de dados LGPD |
 | R6 | HU-06 — Editar registro |
 | R7 | HU-07 — Excluir registro |
 | R8 | HU-08 — Visualizar historico |
@@ -43,219 +43,451 @@ Estados dos testes:
 
 ## 3. Indice de Modos de Falha
 
-| Codigo | Modo de Falha | RPN |
-|--------|---------------|-----|
-| F1 | Token JWT nao validado | 81 |
-| F2 | Cadastro com e-mail duplicado | 84 |
-| F3 | Senha fraca aceita | 140 |
-| F4 | Sessao nao encerrada apos logout | 128 |
-| F5 | Dados de perfil sem confirmacao de senha | 84 |
-| F6 | author_id incorreto | 72 |
-| F7 | Categoria de entrada invalida | 54 |
-| F8 | Historico exibe registros deletados | 42 |
-| F9 | Filtro por categoria incorreto | 36 |
-| F10 | AuditLog incompleto | 128 |
-| F11 | PDF com dados de workspace errado | 54 |
-| F12 | PDF bloqueia a interface | 100 |
-| F13 | PDF gerado sem registros | 54 |
-| F14 | Convite gerado por nao-admin | 72 |
-| F15 | Perda de dados com reinicializacao Docker | 72 |
-| F16 | Desempenho acima de 150ms | 96 |
-| F17 | Incompatibilidade com Firefox ou Edge | 100 |
-| F18 | Interface nao responsiva em dispositivos moveis | 84 |
-| F19 | Mensagens de erro genericas | 75 |
-| F20 | Tempo de carregamento inicial elevado | 60 |
-| F21 | Acesso a workspace nao autorizado | 81 |
-| F22 | Dados de saude expostos em logs | 120 |
-| F23 | Transferencia para usuario invalido | 48 |
-| F24 | Indisponibilidade acima do limite | 96 |
-| F25 | Vazamento de memoria | 84 |
-| F26 | Workspace sem sujeito acompanhado | 63 |
-| F27 | Exclusao fisica em vez de logica | 96 |
-| F28 | LGPD dados incompletos | 90 |
-| F29 | Admin exclui conta sem transferir administracao | 96 |
-| F30 | Link de redefinicao de senha reutilizado | 72 |
-| F31 | Edicao por nao-autor | 81 |
-| F32 | Edicao sem indicacao visual | 42 |
-| F33 | Membro comum exclui registro alheio | 72 |
-| F34 | Exclusao sem confirmacao | 42 |
-| F35 | Timestamp manipulado pelo cliente | 96 |
-| F36 | Sem bloqueio por forca bruta | 128 |
-| F37 | Entradas do sujeito sem destaque visual | 30 |
-| F38 | Workspace pessoal sem flag is_subject | 63 |
-| F39 | Codigo de convite expirado aceito | 72 |
-| F40 | Entrada com campos em branco | 84 |
-| F41 | Membro removido acessa workspace | 81 |
-| F42 | PDF com registros deletados | 63 |
-| F43 | Escalabilidade insuficiente | 112 |
-| F44 | Erro de validacao sem feedback | 72 |
-| F45 | Backup automatico nao configurado | 135 |
+| Codigo | Modo de Falha |
+|--------|---------------|
+| F1 | Token JWT nao validado |
+| F2 | Cadastro com e-mail duplicado |
+| F3 | Senha fraca aceita |
+| F4 | Sessao nao encerrada apos logout |
+| F5 | Dados de perfil sem confirmacao de senha |
+| F6 | author_id incorreto |
+| F7 | Categoria de entrada invalida |
+| F8 | Historico exibe registros deletados |
+| F9 | Filtro por categoria incorreto |
+| F10 | AuditLog incompleto |
+| F11 | PDF com dados de workspace errado |
+| F12 | PDF bloqueia a interface |
+| F13 | PDF gerado sem registros |
+| F14 | Convite gerado por nao-admin |
+| F15 | Perda de dados com reinicializacao Docker |
+| F16 | Desempenho acima de 150ms |
+| F17 | Incompatibilidade com Firefox ou Edge |
+| F18 | Interface nao responsiva em dispositivos moveis |
+| F19 | Mensagens de erro genericas |
+| F20 | Tempo de carregamento inicial elevado |
+| F21 | Acesso a workspace nao autorizado |
+| F22 | Dados de saude expostos em logs |
+| F23 | Transferencia para usuario invalido |
+| F24 | Indisponibilidade acima do limite |
+| F25 | Vazamento de memoria |
+| F26 | Workspace sem sujeito acompanhado |
+| F27 | Exclusao fisica em vez de logica |
+| F28 | LGPD dados incompletos |
+| F29 | Admin exclui conta sem transferir administracao |
+| F30 | Link de redefinicao de senha reutilizado |
+| F31 | Edicao por nao-autor |
+| F32 | Edicao sem indicacao visual |
+| F33 | Membro comum exclui registro alheio |
+| F34 | Exclusao sem confirmacao |
+| F35 | Timestamp manipulado pelo cliente |
+| F36 | Sem bloqueio por forca bruta |
+| F37 | Entradas do sujeito sem destaque visual |
+| F38 | Workspace pessoal sem flag is_subject |
+| F39 | Codigo de convite expirado aceito |
+| F40 | Entrada com campos em branco |
+| F41 | Membro removido acessa workspace |
+| F42 | PDF com registros deletados |
+| F43 | Escalabilidade insuficiente |
+| F44 | Erro de validacao sem feedback |
+| F45 | Backup automatico nao configurado |
 
 ---
 
-## 4. Matriz de Rastreabilidade — Testes de Aceite x Requisitos
+## 4. Matriz de Rastreabilidade
 
-| Teste | Descricao | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 |
-|-------|-----------|----|----|----|----|----|----|----|----|----|----|-----|-----|
-| T1 | Criar workspace com dados validos | P | - | - | - | - | - | - | - | - | - | - | - |
-| T2 | Criar workspace sem sujeito | P | - | - | - | - | - | - | - | - | - | - | - |
-| T3 | Cancelar criacao de workspace | P | - | - | - | - | - | - | - | - | - | - | - |
-| T4 | Workspace com nome duplicado | P | - | - | - | - | - | - | - | - | - | - | - |
-| T5 | Criar workspace e ser admin | P | - | - | - | - | - | - | - | - | - | - | - |
-| T6 | Cadastrar usuario com dados validos | - | P | - | - | - | - | - | - | - | - | - | - |
-| T7 | Login com credenciais validas | - | P | - | - | - | - | - | - | - | - | - | - |
-| T8 | Login com senha incorreta | - | P | - | - | - | - | - | - | - | - | - | - |
-| T9 | Cadastro com campos em branco | - | P | - | - | - | - | - | - | - | - | - | - |
-| T10 | Cadastro com senhas diferentes | - | P | - | - | - | - | - | - | - | - | - | - |
-| T11 | Ingressar com convite valido | - | - | P | - | - | - | - | - | - | - | - | - |
-| T12 | Ingressar com convite expirado | - | - | P | - | - | - | - | - | - | - | - | - |
-| T13 | Ingressar com convite invalido | - | - | P | - | - | - | - | - | - | - | - | - |
-| T14 | Ingressar em workspace ja participante | - | - | P | - | - | - | - | - | - | - | - | - |
-| T15 | Ingressar com campo em branco | - | - | P | - | - | - | - | - | - | - | - | - |
-| T16 | Registrar entrada com sucesso | - | - | - | P | - | - | - | - | - | - | - | - |
-| T17 | Registrar entrada sem campos obrigatorios | - | - | - | P | - | - | - | - | - | - | - | - |
-| T18 | Registro associado automaticamente ao autor | - | - | - | P | - | - | - | - | - | - | - | - |
-| T19 | Registro com categoria selecionada | - | - | - | P | - | - | - | - | - | - | - | - |
-| T20 | Registro aparece no historico | - | - | - | P | - | - | - | - | - | - | - | - |
-| T21 | Solicitar exclusao de dados com confirmacao | - | - | - | - | P | - | - | - | - | - | - | - |
-| T22 | Cancelar solicitacao de exclusao | - | - | - | - | P | - | - | - | - | - | - | - |
-| T23 | Exclusao bloqueada para admin com membros | - | - | - | - | P | - | - | - | - | - | - | - |
-| T24 | Dados removidos completamente | - | - | - | - | P | - | - | - | - | - | - | - |
-| T25 | Sessao encerrada apos exclusao | - | - | - | - | P | - | - | - | - | - | - | - |
-| T26 | Editar registro como autor | - | - | - | - | - | P | - | - | - | - | - | - |
-| T27 | Tentar editar registro de outro membro | - | - | - | - | - | P | - | - | - | - | - | - |
-| T28 | Editar com campos obrigatorios vazios | - | - | - | - | - | P | - | - | - | - | - | - |
-| T29 | Cancelar edicao sem salvar | - | - | - | - | - | P | - | - | - | - | - | - |
-| T30 | Registro exibe indicacao de editado | - | - | - | - | - | P | - | - | - | - | - | - |
-| T31 | Excluir registro como autor | - | - | - | - | - | - | P | - | - | - | - | - |
-| T32 | Excluir registro como administrador | - | - | - | - | - | - | P | - | - | - | - | - |
-| T33 | Tentar excluir sem permissao | - | - | - | - | - | - | P | - | - | - | - | - |
-| T34 | Cancelar exclusao no modal | - | - | - | - | - | - | P | - | - | - | - | - |
-| T35 | Registro nao aparece apos exclusao | - | - | - | - | - | - | P | - | - | - | - | - |
-| T36 | Visualizar historico com registros | - | - | - | - | - | - | - | P | - | - | - | - |
-| T37 | Visualizar historico vazio | - | - | - | - | - | - | - | P | - | - | - | - |
-| T38 | Filtrar historico por categoria | - | - | - | - | - | - | - | P | - | - | - | - |
-| T39 | Filtrar historico por autor | - | - | - | - | - | - | - | P | - | - | - | - |
-| T40 | Acessar historico sem pertencer ao workspace | - | - | - | - | - | - | - | P | - | - | - | - |
-| T41 | Gerar PDF com registros disponiveis | - | - | - | - | - | - | - | - | P | - | - | - |
-| T42 | Gerar PDF sem registros | - | - | - | - | - | - | - | - | P | - | - | - |
-| T43 | PDF disponibilizado para download | - | - | - | - | - | - | - | - | P | - | - | - |
-| T44 | Interface nao trava durante geracao | - | - | - | - | - | - | - | - | P | - | - | - |
-| T45 | PDF nao inclui registros excluidos | - | - | - | - | - | - | - | - | P | - | - | - |
+Para facilitar a leitura, a matriz e dividida por grupos de requisitos e modos de falha. Cada teste aparece em todas as secoes, indicando P onde se aplica e - onde nao se aplica.
 
 ---
 
-## 5. Matriz de Rastreabilidade — Testes de Controle x Modos de Falha
+### 4.1 Testes x Requisitos (R1 a R12)
 
-### Pedro — TF1 a TF5 (F1 a F5)
-
-| Teste | Descricao | F1 | F2 | F3 | F4 | F5 |
-|-------|-----------|----|----|----|----|-----|
-| TF1 | Validacao do Token JWT | P | - | - | - | - |
-| TF2 | Cadastro com e-mail duplicado | - | P | - | - | - |
-| TF3 | Senha fraca no cadastro | - | - | P | - | - |
-| TF4 | Token apos logout | - | - | - | P | - |
-| TF5 | Alteracao de dados sem confirmacao | - | - | - | - | P |
-
----
-
-### Gabriel — TF6 a TF10 (F6 a F10)
-
-| Teste | Descricao | F6 | F7 | F8 | F9 | F10 |
-|-------|-----------|----|----|----|----|-----|
-| TF6 | Autoria do registro | P | - | - | - | - |
-| TF7 | Categoria invalida na entrada | - | P | - | - | - |
-| TF8 | Registros deletados no historico | - | - | P | - | - |
-| TF9 | Filtro por categoria | - | - | - | P | - |
-| TF10 | Registro no AuditLog | - | - | - | - | P |
-
----
-
-### Anna — TF11 a TF15 (F11 a F15)
-
-| Teste | Descricao | F11 | F12 | F13 | F14 | F15 |
-|-------|-----------|-----|-----|-----|-----|-----|
-| TF11 | PDF com dados do workspace correto | P | - | - | - | - |
-| TF12 | Geracao assincrona de PDF | - | P | - | - | - |
-| TF13 | PDF sem registros no periodo | - | - | P | - | - |
-| TF14 | Convite por nao-admin | - | - | - | P | - |
-| TF15 | Persistencia apos reinicializacao Docker | - | - | - | - | P |
-
----
-
-### Ana — TF16 a TF20 (F16 a F20)
-
-| Teste | Descricao | F16 | F17 | F18 | F19 | F20 |
-|-------|-----------|-----|-----|-----|-----|-----|
-| TF16 | Desempenho das operacoes principais | P | - | - | - | - |
-| TF17 | Compatibilidade entre navegadores | - | P | - | - | - |
-| TF18 | Responsividade em dispositivos moveis | - | - | P | - | - |
-| TF19 | Mensagens de erro ao usuario | - | - | - | P | - |
-| TF20 | Tempo de carregamento inicial | - | - | - | - | P |
-
----
-
-### Flavio — TF21 a TF25 (F21 a F25)
-
-| Teste | Descricao | F21 | F22 | F23 | F24 | F25 |
-|-------|-----------|-----|-----|-----|-----|-----|
-| TF21 | Acesso a workspace nao autorizado | P | - | - | - | - |
-| TF22 | Dados sensiveis em logs | - | P | - | - | - |
-| TF23 | Transferencia para usuario invalido | - | - | P | - | - |
-| TF24 | Monitoramento de disponibilidade | - | - | - | P | - |
-| TF25 | Vazamento de memoria | - | - | - | - | P |
-
----
-
-### Jair — TF26 a TF30 (F26 a F30)
-
-| Teste | Descricao | F26 | F27 | F28 | F29 | F30 |
-|-------|-----------|-----|-----|-----|-----|-----|
-| TF26 | Workspace sem sujeito acompanhado | P | - | - | - | - |
-| TF27 | Exclusao logica de registros | - | P | - | - | - |
-| TF28 | Exclusao completa de dados LGPD | - | - | P | - | - |
-| TF29 | Bloqueio para admin com membros ativos | - | - | - | P | - |
-| TF30 | Link de redefinicao de senha | - | - | - | - | P |
-
----
-
-### Derick — TF31 a TF35 (F31 a F35)
-
-| Teste | Descricao | F31 | F32 | F33 | F34 | F35 |
-|-------|-----------|-----|-----|-----|-----|-----|
-| TF31 | Edicao por nao-autor | P | - | - | - | - |
-| TF32 | Indicacao visual de edicao | - | P | - | - | - |
-| TF33 | Exclusao por membro sem permissao | - | - | P | - | - |
-| TF34 | Confirmacao antes da exclusao | - | - | - | P | - |
-| TF35 | Timestamp gerado pelo servidor | - | - | - | - | P |
-
----
-
-### Leticia — TF36 a TF40 (F36 a F40)
-
-| Teste | Descricao | F36 | F37 | F38 | F39 | F40 |
-|-------|-----------|-----|-----|-----|-----|-----|
-| TF36 | Bloqueio por forca bruta | P | - | - | - | - |
-| TF37 | Destaque visual de entradas do sujeito | - | P | - | - | - |
-| TF38 | Workspace pessoal com flag is_subject | - | - | P | - | - |
-| TF39 | Codigo de convite expirado | - | - | - | P | - |
-| TF40 | Entrada com campos em branco | - | - | - | - | P |
-
----
-
-### Maria Sabrina — TF41 a TF45 (F41 a F45)
-
-| Teste | Descricao | F41 | F42 | F43 | F44 | F45 |
-|-------|-----------|-----|-----|-----|-----|-----|
-| TF41 | Acesso de membro removido | P | - | - | - | - |
-| TF42 | PDF sem registros deletados | - | P | - | - | - |
-| TF43 | Carga com 1000 usuarios simultaneos | - | - | P | - | - |
-| TF44 | Feedback de erro de validacao | - | - | - | P | - |
-| TF45 | Backup automatico do banco de dados | - | - | - | - | P |
+| Teste | Responsavel | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 |
+|-------|-------------|----|----|----|----|----|----|----|----|----|----|-----|-----|
+| T1 | Pedro | P | - | - | - | - | - | - | - | - | - | - | - |
+| T2 | Pedro | P | - | - | - | - | - | - | - | - | - | - | - |
+| T3 | Pedro | P | - | - | - | - | - | - | - | - | - | - | - |
+| T4 | Pedro | P | - | - | - | - | - | - | - | - | - | - | - |
+| T5 | Pedro | P | - | - | - | - | - | - | - | - | - | - | - |
+| T6 | Gabriel | - | P | - | - | - | - | - | - | - | - | - | - |
+| T7 | Gabriel | - | P | - | - | - | - | - | - | - | - | - | - |
+| T8 | Gabriel | - | P | - | - | - | - | - | - | - | - | - | - |
+| T9 | Gabriel | - | P | - | - | - | - | - | - | - | - | - | - |
+| T10 | Gabriel | - | P | - | - | - | - | - | - | - | - | - | - |
+| T11 | Anna | - | - | P | - | - | - | - | - | - | - | - | - |
+| T12 | Anna | - | - | P | - | - | - | - | - | - | - | - | - |
+| T13 | Anna | - | - | P | - | - | - | - | - | - | - | - | - |
+| T14 | Anna | - | - | P | - | - | - | - | - | - | - | - | - |
+| T15 | Anna | - | - | P | - | - | - | - | - | - | - | - | - |
+| T16 | Ana | - | - | - | P | - | - | - | - | - | - | - | - |
+| T17 | Ana | - | - | - | P | - | - | - | - | - | - | - | - |
+| T18 | Ana | - | - | - | P | - | - | - | - | - | - | - | - |
+| T19 | Ana | - | - | - | P | - | - | - | - | - | - | - | - |
+| T20 | Ana | - | - | - | P | - | - | - | - | - | - | - | - |
+| T21 | Flavio | - | - | - | - | P | - | - | - | - | - | - | - |
+| T22 | Flavio | - | - | - | - | P | - | - | - | - | - | - | - |
+| T23 | Flavio | - | - | - | - | P | - | - | - | - | - | - | - |
+| T24 | Flavio | - | - | - | - | P | - | - | - | - | - | - | - |
+| T25 | Flavio | - | - | - | - | P | - | - | - | - | - | - | - |
+| T26 | Jair | - | - | - | - | - | P | - | - | - | - | - | - |
+| T27 | Jair | - | - | - | - | - | P | - | - | - | - | - | - |
+| T28 | Jair | - | - | - | - | - | P | - | - | - | - | - | - |
+| T29 | Jair | - | - | - | - | - | P | - | - | - | - | - | - |
+| T30 | Jair | - | - | - | - | - | P | - | - | - | - | - | - |
+| T31 | Derick | - | - | - | - | - | - | P | - | - | - | - | - |
+| T32 | Derick | - | - | - | - | - | - | P | - | - | - | - | - |
+| T33 | Derick | - | - | - | - | - | - | P | - | - | - | - | - |
+| T34 | Derick | - | - | - | - | - | - | P | - | - | - | - | - |
+| T35 | Derick | - | - | - | - | - | - | P | - | - | - | - | - |
+| T36 | Leticia | - | - | - | - | - | - | - | P | - | - | - | - |
+| T37 | Leticia | - | - | - | - | - | - | - | P | - | - | - | - |
+| T38 | Leticia | - | - | - | - | - | - | - | P | - | - | - | - |
+| T39 | Leticia | - | - | - | - | - | - | - | P | - | - | - | - |
+| T40 | Leticia | - | - | - | - | - | - | - | P | - | - | - | - |
+| T41 | Maria Sabrina | - | - | - | - | - | - | - | - | P | - | - | - |
+| T42 | Maria Sabrina | - | - | - | - | - | - | - | - | P | - | - | - |
+| T43 | Maria Sabrina | - | - | - | - | - | - | - | - | P | - | - | - |
+| T44 | Maria Sabrina | - | - | - | - | - | - | - | - | P | - | - | - |
+| T45 | Maria Sabrina | - | - | - | - | - | - | - | - | P | - | - | - |
+| TF1 | Pedro | - | P | - | - | - | - | - | - | - | - | - | - |
+| TF2 | Pedro | - | P | - | - | - | - | - | - | - | - | - | - |
+| TF3 | Pedro | - | P | - | - | - | - | - | - | - | - | - | - |
+| TF4 | Pedro | - | P | - | - | - | - | - | - | - | - | - | - |
+| TF5 | Pedro | - | P | - | - | - | - | - | - | - | - | - | - |
+| TF6 | Gabriel | - | - | - | P | - | - | - | - | - | - | - | - |
+| TF7 | Gabriel | - | - | - | P | - | - | - | - | - | - | - | - |
+| TF8 | Gabriel | - | - | - | - | - | - | - | P | - | - | - | - |
+| TF9 | Gabriel | - | - | - | - | - | - | - | P | - | - | - | - |
+| TF10 | Gabriel | - | - | - | P | - | P | P | - | - | - | - | - |
+| TF11 | Anna | - | - | - | - | - | - | - | - | P | - | - | - |
+| TF12 | Anna | - | - | - | - | - | - | - | - | P | - | - | - |
+| TF13 | Anna | - | - | - | - | - | - | - | - | P | - | - | - |
+| TF14 | Anna | - | - | P | - | - | - | - | - | - | - | - | - |
+| TF15 | Anna | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF16 | Ana | - | - | - | P | - | - | - | P | P | - | - | - |
+| TF17 | Ana | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF18 | Ana | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF19 | Ana | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF20 | Ana | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF21 | Flavio | P | - | P | - | - | - | - | - | - | - | - | - |
+| TF22 | Flavio | - | - | - | P | - | - | - | - | - | - | - | - |
+| TF23 | Flavio | P | - | - | - | - | - | - | - | - | - | - | - |
+| TF24 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF25 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF26 | Jair | P | - | - | - | - | - | - | - | - | - | - | - |
+| TF27 | Jair | - | - | - | - | - | - | P | - | - | - | - | - |
+| TF28 | Jair | - | - | - | - | P | - | - | - | - | - | - | - |
+| TF29 | Jair | - | - | - | - | P | - | - | - | - | - | - | - |
+| TF30 | Jair | - | - | - | - | - | - | - | - | - | P | - | - |
+| TF31 | Derick | - | - | - | - | - | P | - | - | - | - | - | - |
+| TF32 | Derick | - | - | - | - | - | P | - | - | - | - | - | - |
+| TF33 | Derick | - | - | - | - | - | - | P | - | - | - | - | - |
+| TF34 | Derick | - | - | - | - | - | - | P | - | - | - | - | - |
+| TF35 | Derick | - | - | - | P | - | - | - | - | - | - | - | - |
+| TF36 | Leticia | - | P | - | - | - | - | - | - | - | - | - | - |
+| TF37 | Leticia | - | - | - | - | - | - | - | - | - | - | P | - |
+| TF38 | Leticia | P | - | - | - | - | - | - | - | - | - | - | P |
+| TF39 | Leticia | - | - | P | - | - | - | - | - | - | - | - | - |
+| TF40 | Leticia | - | - | - | P | - | - | - | - | - | - | - | - |
+| TF41 | Maria Sabrina | P | - | - | - | - | - | - | - | - | - | - | - |
+| TF42 | Maria Sabrina | - | - | - | - | - | - | - | - | P | - | - | - |
+| TF43 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF44 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF45 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - |
 
 ---
 
-## 6. Referencias
+### 4.2 Testes x Modos de Falha (F1 a F15)
+
+| Teste | Responsavel | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10 | F11 | F12 | F13 | F14 | F15 |
+|-------|-------------|----|----|----|----|----|----|----|----|----|----|-----|-----|-----|-----|-----|
+| T1 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T2 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T3 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T4 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T5 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T6 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T7 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T8 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T9 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T10 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T11 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T12 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - |
+| T13 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - |
+| T14 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T15 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T16 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T17 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T18 | Ana | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - |
+| T19 | Ana | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - |
+| T20 | Ana | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - |
+| T21 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T22 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T23 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T24 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T25 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T26 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T27 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T28 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T29 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T30 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T31 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T32 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T33 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T34 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T35 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T36 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T37 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T38 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T39 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T40 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T41 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T42 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T43 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T44 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T45 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF1 | Pedro | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF2 | Pedro | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF3 | Pedro | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF4 | Pedro | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - |
+| TF5 | Pedro | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - |
+| TF6 | Gabriel | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - |
+| TF7 | Gabriel | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - |
+| TF8 | Gabriel | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - |
+| TF9 | Gabriel | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - |
+| TF10 | Gabriel | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - |
+| TF11 | Anna | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - |
+| TF12 | Anna | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - |
+| TF13 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - |
+| TF14 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - |
+| TF15 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P |
+| TF16 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF17 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF18 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF19 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF20 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF21 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF22 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF23 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF24 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF25 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF26 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF27 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF28 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF29 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF30 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF31 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF32 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF33 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF34 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF35 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF36 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF37 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF38 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF39 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF40 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF41 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF42 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF43 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF44 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF45 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+
+---
+
+### 4.3 Testes x Modos de Falha (F16 a F30)
+
+| Teste | Responsavel | F16 | F17 | F18 | F19 | F20 | F21 | F22 | F23 | F24 | F25 | F26 | F27 | F28 | F29 | F30 |
+|-------|-------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+| T1 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T2 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T3 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T4 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T5 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T6 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T7 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T8 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T9 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T10 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T11 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T12 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T13 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T14 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T15 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T16 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T17 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T18 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T19 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T20 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T21 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T22 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T23 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T24 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T25 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T26 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T27 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T28 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T29 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T30 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T31 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T32 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T33 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T34 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T35 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T36 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T37 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T38 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T39 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T40 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T41 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T42 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T43 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T44 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T45 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF1 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF2 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF3 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF4 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF5 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF6 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF7 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF8 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF9 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF10 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF11 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF12 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF13 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF14 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF15 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF16 | Ana | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF17 | Ana | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF18 | Ana | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF19 | Ana | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - |
+| TF20 | Ana | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - |
+| TF21 | Flavio | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - |
+| TF22 | Flavio | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - |
+| TF23 | Flavio | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - |
+| TF24 | Flavio | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - |
+| TF25 | Flavio | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - |
+| TF26 | Jair | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - |
+| TF27 | Jair | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - |
+| TF28 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - |
+| TF29 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - |
+| TF30 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P |
+| TF31 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF32 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF33 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF34 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF35 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF36 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF37 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF38 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF39 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF40 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF41 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF42 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF43 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF44 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF45 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+
+---
+
+### 4.4 Testes x Modos de Falha (F31 a F45)
+
+| Teste | Responsavel | F31 | F32 | F33 | F34 | F35 | F36 | F37 | F38 | F39 | F40 | F41 | F42 | F43 | F44 | F45 |
+|-------|-------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+| T1 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T2 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T3 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T4 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T5 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T6 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T7 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T8 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T9 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T10 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T11 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T12 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T13 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T14 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T15 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T16 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T17 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T18 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T19 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T20 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T21 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T22 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T23 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T24 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T25 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T26 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T27 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T28 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T29 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T30 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T31 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T32 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T33 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T34 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T35 | Derick | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T36 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T37 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T38 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T39 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T40 | Leticia | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T41 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T42 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T43 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T44 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| T45 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF1 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF2 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF3 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF4 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF5 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF6 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF7 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF8 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF9 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF10 | Gabriel | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF11 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF12 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF13 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF14 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF15 | Anna | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF16 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF17 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF18 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF19 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF20 | Ana | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF21 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF22 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF23 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF24 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF25 | Flavio | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF26 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF27 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF28 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF29 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF30 | Jair | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF31 | Derick | P | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF32 | Derick | - | P | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF33 | Derick | - | - | P | - | - | - | - | - | - | - | - | - | - | - | - |
+| TF34 | Derick | - | - | - | P | - | - | - | - | - | - | - | - | - | - | - |
+| TF35 | Derick | - | - | - | - | P | - | - | - | - | - | - | - | - | - | - |
+| TF36 | Leticia | - | - | - | - | - | P | - | - | - | - | - | - | - | - | - |
+| TF37 | Leticia | - | - | - | - | - | - | P | - | - | - | - | - | - | - | - |
+| TF38 | Leticia | - | - | - | - | - | - | - | P | - | - | - | - | - | - | - |
+| TF39 | Leticia | - | - | - | - | - | - | - | - | P | - | - | - | - | - | - |
+| TF40 | Leticia | - | - | - | - | - | - | - | - | - | P | - | - | - | - | - |
+| TF41 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | P | - | - | - | - |
+| TF42 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | P | - | - | - |
+| TF43 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | P | - | - |
+| TF44 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | P | - |
+| TF45 | Maria Sabrina | - | - | - | - | - | - | - | - | - | - | - | - | - | - | P |
+
+---
+
+## 5. Referencias
 
 - CARPINETTI, Luiz Cesar Ribeiro. Gestao da qualidade. Sao Paulo: Atlas, 2016. ISBN 9788597006438.
 - LOZADA, Gisele; AFFONSO, Ligia M. F.; PEZZATTO, Alan T. Sistema de controle da qualidade. Porto Alegre: SAGAH, 2018. ISBN 9788595026155.
