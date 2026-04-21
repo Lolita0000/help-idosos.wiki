@@ -26,10 +26,10 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 
 | Classificação | Faixa de RPN | Ação |
 |---------------|-------------|------|
-| 🟢 BAIXO | RPN < 50 | Monitorar |
-| 🟡 MÉDIO | 50 ≤ RPN < 100 | Planejar ação de melhoria |
-| 🟠 ALTO | 100 ≤ RPN < 200 | Ação prioritária no próximo sprint |
-| 🔴 CRÍTICO | RPN ≥ 200 | Ação imediata obrigatória |
+| BAIXO | RPN < 50 | Monitorar |
+| MÉDIO | 50 ≤ RPN < 100 | Planejar ação de melhoria |
+| ALTO | 100 ≤ RPN < 200 | Ação prioritária no próximo sprint |
+| CRÍTICO | RPN ≥ 200 | Ação imediata obrigatória |
 
 ---
 
@@ -49,7 +49,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 3 |
 | Detecção (D) | 3 |
 | RPN | 81 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Implementar middleware de validação JWT em todas as rotas protegidas e configurar TTL do token e testes automatizados de segurança |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 1 |
@@ -72,7 +72,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 4 |
 | Detecção (D) | 4 |
 | RPN | 128 |
-| Risco | 🟠 ALTO |
+| Risco | ALTO |
 | Ação Recomendada | Implementar contador de tentativas falhas com bloqueio temporário de 15 min e logar evento no AuditLog |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 1 |
@@ -95,7 +95,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 3 |
 | Detecção (D) | 3 |
 | RPN | 63 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Validação client-side e server-side do campo sujeito e flag is_subject obrigatória na criação |
 | Responsável | Dev Full-stack |
 | Prazo | Sprint 1 |
@@ -118,7 +118,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 3 |
 | Detecção (D) | 3 |
 | RPN | 72 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Verificar expires_at no servidor antes de qualquer inclusão e invalidar código após uso e retornar mensagens de erro específicas |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 2 |
@@ -141,7 +141,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 4 |
 | Detecção (D) | 3 |
 | RPN | 84 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Validação obrigatória no back-end independente do front-end e retornar HTTP 400 com detalhes |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 2 |
@@ -164,7 +164,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 2 |
 | Detecção (D) | 4 |
 | RPN | 72 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Extrair author_id exclusivamente do contexto de autenticação (claims do JWT) e proibir envio de author_id pelo cliente |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 2 |
@@ -187,7 +187,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 3 |
 | Detecção (D) | 3 |
 | RPN | 81 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Verificação server-side do author_id vs usuário autenticado e retornar HTTP 403 e registrar tentativa no AuditLog |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 2 |
@@ -210,7 +210,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 3 |
 | Detecção (D) | 4 |
 | RPN | 96 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Implementar soft-delete via UPDATE status=deleted mais deleted_at e proibir DELETE físico na camada de repositório |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 2 |
@@ -233,7 +233,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 3 |
 | Detecção (D) | 3 |
 | RPN | 72 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Verificação dupla server-side: author_id igual ao usuário autenticado OU role igual a ADMIN e retornar HTTP 403 |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 3 |
@@ -256,7 +256,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 4 |
 | Detecção (D) | 4 |
 | RPN | 128 |
-| Risco | 🟠 ALTO |
+| Risco | ALTO |
 | Ação Recomendada | Implementar registro de auditoria como parte da mesma transação da ação e usar padrão de interceptor na camada de serviço |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 2 |
@@ -279,7 +279,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 2 |
 | Detecção (D) | 3 |
 | RPN | 54 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Validar pertencimento ao workspace antes de iniciar geração e filtrar registros por workspace_id no servidor |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 3 |
@@ -302,7 +302,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 5 |
 | Detecção (D) | 4 |
 | RPN | 100 |
-| Risco | 🟠 ALTO |
+| Risco | ALTO |
 | Ação Recomendada | Implementar geração assíncrona com indicador de progresso e timeout de 10s conforme HU-09 |
 | Responsável | Dev Full-stack |
 | Prazo | Sprint 3 |
@@ -325,7 +325,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 3 |
 | Detecção (D) | 3 |
 | RPN | 90 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Implementar cascata de exclusão em todas as tabelas relacionadas ao usuário e confirmar remoção de todas as entidades |
 | Responsável | Dev Back-end e DPO |
 | Prazo | Sprint 4 |
@@ -348,7 +348,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 4 |
 | Detecção (D) | 3 |
 | RPN | 96 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Verificar role ADMIN e membros ativos antes de iniciar exclusão e exibir aviso e bloquear fluxo até transferência |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 4 |
@@ -371,7 +371,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 2 |
 | Detecção (D) | 4 |
 | RPN | 72 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Configurar volume Docker persistente no docker-compose.yml e documentar e validar mapeamento em testes de infraestrutura |
 | Responsável | Dev DevOps |
 | Prazo | Sprint 1 |
@@ -394,7 +394,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 4 |
 | Detecção (D) | 4 |
 | RPN | 96 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Adicionar índices nas colunas mais consultadas e implementar paginação no histórico e otimizar queries do Entity Framework |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 3 |
@@ -417,7 +417,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 4 |
 | Detecção (D) | 5 |
 | RPN | 100 |
-| Risco | 🟠 ALTO |
+| Risco | ALTO |
 | Ação Recomendada | Executar testes manuais e automatizados nos três navegadores antes de cada release e usar polyfills quando necessário |
 | Responsável | Dev Front-end e QA |
 | Prazo | Sprint 4 |
@@ -440,7 +440,7 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 | Ocorrência (O) | 3 |
 | Detecção (D) | 3 |
 | RPN | 72 |
-| Risco | 🟡 MÉDIO |
+| Risco | MÉDIO |
 | Ação Recomendada | Armazenar token de redefinição com TTL de 1h e invalidar imediatamente após uso e invalidar todas as sessões ativas |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 3 |
@@ -453,24 +453,24 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 
 | N | Modo de Falha | S | O | D | RPN | Risco |
 |---|---------------|---|---|---|-----|-------|
-| 1 | Token JWT não validado | 9 | 3 | 3 | 81 | 🟡 MÉDIO |
-| 2 | Sem bloqueio por força bruta | 8 | 4 | 4 | 128 | 🟠 ALTO |
-| 3 | Workspace sem sujeito acompanhado | 7 | 3 | 3 | 63 | 🟡 MÉDIO |
-| 4 | Código de convite expirado aceito | 8 | 3 | 3 | 72 | 🟡 MÉDIO |
-| 5 | Entrada com campos em branco | 7 | 4 | 3 | 84 | 🟡 MÉDIO |
-| 6 | author_id incorreto na entrada | 9 | 2 | 4 | 72 | 🟡 MÉDIO |
-| 7 | Não-autor edita registro alheio | 9 | 3 | 3 | 81 | 🟡 MÉDIO |
-| 8 | Exclusão física em vez de lógica | 8 | 3 | 4 | 96 | 🟡 MÉDIO |
-| 9 | Membro comum exclui registro alheio | 8 | 3 | 3 | 72 | 🟡 MÉDIO |
-| 10 | AuditLog incompleto | 8 | 4 | 4 | 128 | 🟠 ALTO |
-| 11 | PDF com dados de workspace errado | 9 | 2 | 3 | 54 | 🟡 MÉDIO |
-| 12 | PDF bloqueia a interface | 5 | 5 | 4 | 100 | 🟠 ALTO |
-| 13 | Dados não removidos completamente LGPD | 10 | 3 | 3 | 90 | 🟡 MÉDIO |
-| 14 | Admin exclui conta sem transferir administração | 8 | 4 | 3 | 96 | 🟡 MÉDIO |
-| 15 | Perda de dados com reinicialização Docker | 9 | 2 | 4 | 72 | 🟡 MÉDIO |
-| 16 | Tempo de resposta acima de 150 ms | 6 | 4 | 4 | 96 | 🟡 MÉDIO |
-| 17 | Incompatibilidade com Firefox ou Edge | 5 | 4 | 5 | 100 | 🟠 ALTO |
-| 18 | Link de redefinição de senha reutilizado | 8 | 3 | 3 | 72 | 🟡 MÉDIO |
+| 1 | Token JWT não validado | 9 | 3 | 3 | 81 | MÉDIO |
+| 2 | Sem bloqueio por força bruta | 8 | 4 | 4 | 128 | ALTO |
+| 3 | Workspace sem sujeito acompanhado | 7 | 3 | 3 | 63 | MÉDIO |
+| 4 | Código de convite expirado aceito | 8 | 3 | 3 | 72 | MÉDIO |
+| 5 | Entrada com campos em branco | 7 | 4 | 3 | 84 | MÉDIO |
+| 6 | author_id incorreto na entrada | 9 | 2 | 4 | 72 | MÉDIO |
+| 7 | Não-autor edita registro alheio | 9 | 3 | 3 | 81 | MÉDIO |
+| 8 | Exclusão física em vez de lógica | 8 | 3 | 4 | 96 | MÉDIO |
+| 9 | Membro comum exclui registro alheio | 8 | 3 | 3 | 72 | MÉDIO |
+| 10 | AuditLog incompleto | 8 | 4 | 4 | 128 | ALTO |
+| 11 | PDF com dados de workspace errado | 9 | 2 | 3 | 54 | MÉDIO |
+| 12 | PDF bloqueia a interface | 5 | 5 | 4 | 100 | ALTO |
+| 13 | Dados não removidos completamente LGPD | 10 | 3 | 3 | 90 | MÉDIO |
+| 14 | Admin exclui conta sem transferir administração | 8 | 4 | 3 | 96 | MÉDIO |
+| 15 | Perda de dados com reinicialização Docker | 9 | 2 | 4 | 72 | MÉDIO |
+| 16 | Tempo de resposta acima de 150 ms | 6 | 4 | 4 | 96 | MÉDIO |
+| 17 | Incompatibilidade com Firefox ou Edge | 5 | 4 | 5 | 100 | ALTO |
+| 18 | Link de redefinição de senha reutilizado | 8 | 3 | 3 | 72 | MÉDIO |
 
 ---
 
@@ -478,16 +478,16 @@ O **RPN (Risk Priority Number)** é calculado como **RPN = S × O × D**. Quanto
 
 | Coordenada S × O | Produto S×O | Zona | Modos de Falha |
 |------------------|------------|------|----------------|
-| S=10, O=3 | 30 | 🔴 CRÍTICO | 13 – Dados LGPD incompletos (RPN=90) |
-| S=9, O=3 | 27 | 🔴 CRÍTICO | 1 – Token JWT (RPN=81) e 7 – Edição indevida (RPN=81) |
-| S=9, O=2 | 18 | 🟠 ALTO | 6 – author_id errado (RPN=72) e 11 – PDF dados errados (RPN=54) e 15 – Perda dados Docker (RPN=72) |
-| S=8, O=4 | 32 | 🔴 CRÍTICO | 2 – Força bruta (RPN=128) e 10 – AuditLog incompleto (RPN=128) e 14 – Admin sem transferência (RPN=96) |
-| S=8, O=3 | 24 | 🟠 ALTO | 4 – Convite expirado (RPN=72) e 8 – Exclusão física (RPN=96) e 9 – Membro exclui alheio (RPN=72) e 18 – Link senha (RPN=72) |
-| S=7, O=4 | 28 | 🔴 CRÍTICO | 5 – Campos em branco (RPN=84) |
-| S=7, O=3 | 21 | 🟠 ALTO | 3 – Workspace sem sujeito (RPN=63) |
-| S=6, O=4 | 24 | 🟠 ALTO | 16 – Desempenho (RPN=96) |
-| S=5, O=5 | 25 | 🔴 CRÍTICO | 12 – PDF bloqueia UI (RPN=100) |
-| S=5, O=4 | 20 | 🟠 ALTO | 17 – Incompatibilidade browsers (RPN=100) |
+| S=10, O=3 | 30 | CRÍTICO | 13 – Dados LGPD incompletos (RPN=90) |
+| S=9, O=3 | 27 | CRÍTICO | 1 – Token JWT (RPN=81) e 7 – Edição indevida (RPN=81) |
+| S=9, O=2 | 18 | ALTO | 6 – author_id errado (RPN=72) e 11 – PDF dados errados (RPN=54) e 15 – Perda dados Docker (RPN=72) |
+| S=8, O=4 | 32 | CRÍTICO | 2 – Força bruta (RPN=128) e 10 – AuditLog incompleto (RPN=128) e 14 – Admin sem transferência (RPN=96) |
+| S=8, O=3 | 24 | ALTO | 4 – Convite expirado (RPN=72) e 8 – Exclusão física (RPN=96) e 9 – Membro exclui alheio (RPN=72) e 18 – Link senha (RPN=72) |
+| S=7, O=4 | 28 | CRÍTICO | 5 – Campos em branco (RPN=84) |
+| S=7, O=3 | 21 | ALTO | 3 – Workspace sem sujeito (RPN=63) |
+| S=6, O=4 | 24 | ALTO | 16 – Desempenho (RPN=96) |
+| S=5, O=5 | 25 | CRÍTICO | 12 – PDF bloqueia UI (RPN=100) |
+| S=5, O=4 | 20 | ALTO | 17 – Incompatibilidade browsers (RPN=100) |
 
 ---
 
