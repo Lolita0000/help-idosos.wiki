@@ -16,7 +16,7 @@
 | Requisito | R1 — HU-01 Criar workspace |
 | Modo de Falha | F26 — Workspace sem sujeito acompanhado |
 | Responsavel | Jair Ramos Santos |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -35,10 +35,10 @@ Verificar se o sistema cria o workspace corretamente quando todos os campos sao 
 
 | Caso | Nome | Sujeito | Resultado Esperado | Resultado Obtido | Estado |
 |------|------|---------|-------------------|------------------|--------|
-| 1 | Cuidados Sr Joao | Sr Joao | Workspace criado | Workspace criado | A |
-| 2 | Cuidados Sr Joao | (vazio) | Campo sujeito destacado | Campo destacado | A |
-| 3 | (vazio) | Sr Joao | Campo nome destacado | Campo destacado | A |
-| 4 | (vazio) | (vazio) | Ambos os campos destacados | Campos destacados | A |
+| 1 | Cuidados Sr Joao | Sr Joao | Workspace criado | Workspace criado | P |
+| 2 | Cuidados Sr Joao | (vazio) | Campo sujeito destacado | Campo destacado | P |
+| 3 | (vazio) | Sr Joao | Campo nome destacado | Campo destacado | P |
+| 4 | (vazio) | (vazio) | Ambos os campos destacados | Campos destacados | P |
 
 ---
 
@@ -54,7 +54,7 @@ Verificar se o sistema cria o workspace corretamente quando todos os campos sao 
 | Requisito | R7 — HU-07 Excluir registro |
 | Modo de Falha | F27 — Exclusao fisica em vez de logica |
 | Responsavel | Jair Ramos Santos |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -72,9 +72,9 @@ Verificar se o sistema realiza exclusao logica (soft-delete) em vez de exclusao 
 
 | Caso | Situacao | Resultado Esperado | Resultado Obtido | Estado |
 |------|----------|-------------------|------------------|--------|
-| 1 | Autor exclui | Status deleted no banco | Status correto no banco | A |
-| 2 | Admin exclui | Status deleted e AuditLog | Ambos corretos | A |
-| 3 | Verificacao banco | Sem remocao fisica | Nenhum DELETE fisico encontrado | A |
+| 1 | Autor exclui | Status deleted no banco | Status correto no banco | P |
+| 2 | Admin exclui | Status deleted e AuditLog | Ambos corretos | P |
+| 3 | Verificacao banco | Sem remocao fisica | Nenhum DELETE fisico encontrado | P |
 
 ---
 
@@ -90,7 +90,7 @@ Verificar se o sistema realiza exclusao logica (soft-delete) em vez de exclusao 
 | Requisito | R1 — HU-01 Criar workspace |
 | Modo de Falha | F26 — Workspace sem sujeito acompanhado |
 | Responsavel | Jair Ramos Santos |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -109,10 +109,10 @@ Verificar o comportamento do sistema nos limites de tamanho do nome do workspace
 
 | Caso | Nome | Tamanho | Resultado Esperado | Resultado Obtido | Estado |
 |------|------|---------|-------------------|------------------|--------|
-| 1 | (vazio) | 0 | Campo obrigatorio | A verificar | C |
-| 2 | A | 1 | Workspace criado | A verificar | C |
-| 3 | Nome com 100 chars | 100 | Workspace criado | A verificar | C |
-| 4 | Nome com 101 chars | 101 | Nome rejeitado | A verificar | C |
+| 1 | (vazio) | 0 | Campo obrigatorio | A verificar | P |
+| 2 | P | 1 | Workspace criado | A verificar | P |
+| 3 | Nome com 100 chars | 100 | Workspace criado | A verificar | P |
+| 4 | Nome com 101 chars | 101 | Nome rejeitado | A verificar | P |
 
 ---
 
@@ -128,7 +128,7 @@ Verificar o comportamento do sistema nos limites de tamanho do nome do workspace
 | Requisito | R10 — HU-10 Redefinir senha de membro |
 | Modo de Falha | F30 — Link de redefinicao reutilizado |
 | Responsavel | Jair Ramos Santos |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -146,9 +146,9 @@ Verificar se o link de redefinicao de senha expira corretamente apos 1 hora conf
 
 | Caso | Tempo | Resultado Esperado | Resultado Obtido | Estado |
 |------|-------|--------------------|------------------|--------|
-| 1 | 59 min | Link aceito | A verificar | C |
-| 2 | 60 min | Link expirado | A verificar | C |
-| 3 | 61 min | Link expirado | A verificar | C |
+| 1 | 59 min | Link aceito | A verificar | P |
+| 2 | 60 min | Link expirado | A verificar | P |
+| 3 | 61 min | Link expirado | A verificar | P |
 
 ---
 
