@@ -14,7 +14,7 @@
 | Requisito | R8 — HU-08 Visualizar historico |
 | Modo de Falha | F8 — Historico exibe registros deletados |
 | Responsavel | Leticia Rodrigues de Souza |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Particoes de Equivalencia
 
@@ -29,10 +29,10 @@
 
 | Caso | Situacao | Resultado Esperado | Resultado Obtido | Estado |
 |------|----------|--------------------|------------------|--------|
-| 1 | Com registros ativos | Lista exibida | Lista exibida | A |
-| 2 | Sem registros | Mensagem de vazio | Mensagem exibida | A |
-| 3 | Registros deletados | Nao aparecem | Nao exibidos | A |
-| 4 | Nao membro | HTTP 403 | HTTP 403 retornado | A |
+| 1 | Com registros ativos | Lista exibida | Lista exibida | P |
+| 2 | Sem registros | Mensagem de vazio | Mensagem exibida | P |
+| 3 | Registros deletados | Nao aparecem | Nao exibidos | P |
+| 4 | Nao membro | HTTP 403 | HTTP 403 retornado | P |
 
 ---
 
@@ -48,7 +48,7 @@
 | Requisito | R3 — HU-03 Entrar por convite |
 | Modo de Falha | F39 — Codigo de convite expirado aceito |
 | Responsavel | Leticia Rodrigues de Souza |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Particoes de Equivalencia
 
@@ -62,9 +62,9 @@
 
 | Caso | Codigo | Resultado Esperado | Resultado Obtido | Estado |
 |------|--------|--------------------|------------------|--------|
-| 1 | Valido dentro do prazo | Ingresso realizado | Ingresso realizado | A |
-| 2 | Expirado | Mensagem de expiracao | Mensagem exibida | A |
-| 3 | Inexistente | Mensagem de invalido | Mensagem exibida | A |
+| 1 | Valido dentro do prazo | Ingresso realizado | Ingresso realizado | P |
+| 2 | Expirado | Mensagem de expiracao | Mensagem exibida | P |
+| 3 | Inexistente | Mensagem de invalido | Mensagem exibida | P |
 
 ---
 
@@ -80,7 +80,7 @@
 | Requisito | R2 — HU-02 Cadastrar e autenticar usuario |
 | Modo de Falha | F36 — Sem bloqueio por forca bruta |
 | Responsavel | Leticia Rodrigues de Souza |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Valores de Borda
 
@@ -94,9 +94,9 @@
 
 | Caso | Tentativas | Resultado Esperado | Estado |
 |------|-----------|-------------------|--------|
-| 1 | 4 erradas | Nao bloqueada | C |
-| 2 | 5 erradas | Bloqueada por 15 min | C |
-| 3 | 6 erradas | Ja bloqueada | C |
+| 1 | 4 erradas | Nao bloqueada | P |
+| 2 | 5 erradas | Bloqueada por 15 min | P |
+| 3 | 6 erradas | Ja bloqueada | P |
 
 ---
 
@@ -112,7 +112,7 @@
 | Requisito | R3 — HU-03 Entrar por convite |
 | Modo de Falha | F39 — Codigo de convite expirado aceito |
 | Responsavel | Leticia Rodrigues de Souza |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Valores de Borda
 
@@ -126,9 +126,9 @@
 
 | Caso | Codigo | Resultado Esperado | Estado |
 |------|--------|--------------------|--------|
-| 1 | ELC-123 (7 chars) | Codigo rejeitado | C |
-| 2 | ELC-1234 (8 chars) | Verificado no banco | C |
-| 3 | ELC-12345 (9 chars) | Codigo rejeitado | C |
+| 1 | ELC-123 (7 chars) | Codigo rejeitado | P |
+| 2 | ELC-1234 (8 chars) | Verificado no banco | P |
+| 3 | ELC-12345 (9 chars) | Codigo rejeitado | P |
 
 ---
 
