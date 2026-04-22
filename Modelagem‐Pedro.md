@@ -16,7 +16,7 @@
 | Requisito | R2 — HU-02 Cadastrar e autenticar usuario |
 | Modo de Falha | F1 — Token JWT nao validado |
 | Responsavel | Pedro Antonio Aires Coelho |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -40,10 +40,10 @@ Verificar se o sistema autentica corretamente usuarios com credenciais validas e
 
 | Caso | E-mail | Senha | Resultado Esperado | Resultado Obtido | Estado |
 |------|--------|-------|--------------------|------------------|--------|
-| 1 | ana@email.com | Senha@2026 | Redirecionamento para tela inicial | Redirecionamento realizado | A |
-| 2 | ana@email.com | senhaErrada | Mensagem: E-mail ou senha incorretos | Mensagem exibida corretamente | A |
-| 3 | naoexiste@email.com | Senha@2026 | Mensagem: E-mail ou senha incorretos | Mensagem exibida corretamente | A |
-| 4 | (em branco) | (em branco) | Campos destacados em vermelho | Campos destacados corretamente | A |
+| 1 | ana@email.com | Senha@2026 | Redirecionamento para tela inicial | A verificar | P |
+| 2 | ana@email.com | senhaErrada | Mensagem: E-mail ou senha incorretos | A verificar | P |
+| 3 | naoexiste@email.com | Senha@2026 | Mensagem: E-mail ou senha incorretos | A verificar | P |
+| 4 | (em branco) | (em branco) | Campos destacados em vermelho | A verificar | P |
 
 ---
 
@@ -59,16 +59,11 @@ Verificar se o sistema autentica corretamente usuarios com credenciais validas e
 | Requisito | R2 — HU-02 Cadastrar e autenticar usuario |
 | Modo de Falha | F3 — Senha fraca aceita |
 | Responsavel | Pedro Antonio Aires Coelho |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
 Verificar se o sistema rejeita senhas fracas e aceita apenas senhas que atendam aos criterios minimos de seguranca.
-
-### Preconditions
-
-- Tela de cadastro acessivel
-- Sistema disponivel
 
 ### Particoes de Equivalencia
 
@@ -83,10 +78,10 @@ Verificar se o sistema rejeita senhas fracas e aceita apenas senhas que atendam 
 
 | Caso | Senha | Resultado Esperado | Resultado Obtido | Estado |
 |------|-------|--------------------|------------------|--------|
-| 1 | Senha@2026 | Cadastro realizado | Cadastro realizado com sucesso | A |
-| 2 | 123456 | Senha rejeitada | Senha rejeitada com mensagem | A |
-| 3 | abc | Senha rejeitada | Senha rejeitada com mensagem | A |
-| 4 | (em branco) | Campo obrigatorio | Campo destacado corretamente | A |
+| 1 | Senha@2026 | Cadastro realizado | A verificar | P |
+| 2 | 123456 | Senha rejeitada | A verificar | P |
+| 3 | abc | Senha rejeitada | A verificar | P |
+| 4 | (em branco) | Campo obrigatorio | A verificar | P |
 
 ---
 
@@ -102,16 +97,11 @@ Verificar se o sistema rejeita senhas fracas e aceita apenas senhas que atendam 
 | Requisito | R2 — HU-02 Cadastrar e autenticar usuario |
 | Modo de Falha | F3 — Senha fraca aceita |
 | Responsavel | Pedro Antonio Aires Coelho |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
 Verificar o comportamento do sistema nos limites de tamanho de senha aceitos.
-
-### Preconditions
-
-- Tela de cadastro acessivel
-- Minimo definido: 8 caracteres
 
 ### Valores de Borda
 
@@ -125,9 +115,9 @@ Verificar o comportamento do sistema nos limites de tamanho de senha aceitos.
 
 | Caso | Senha | Tamanho | Resultado Esperado | Resultado Obtido | Estado |
 |------|-------|---------|-------------------|------------------|--------|
-| 1 | Senh@20 | 7 | Senha rejeitada | A verificar | C |
-| 2 | Senh@202 | 8 | Senha aceita | A verificar | C |
-| 3 | Senh@2026 | 9 | Senha aceita | A verificar | C |
+| 1 | Senh@20 | 7 | Senha rejeitada | A verificar | P |
+| 2 | Senh@202 | 8 | Senha aceita | A verificar | P |
+| 3 | Senh@2026 | 9 | Senha aceita | A verificar | P |
 
 ---
 
@@ -143,16 +133,11 @@ Verificar o comportamento do sistema nos limites de tamanho de senha aceitos.
 | Requisito | R2 — HU-02 Cadastrar e autenticar usuario |
 | Modo de Falha | F36 — Sem bloqueio por forca bruta |
 | Responsavel | Pedro Antonio Aires Coelho |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
 Verificar se o sistema bloqueia a conta apos exatamente 5 tentativas incorretas de login.
-
-### Preconditions
-
-- Usuario cadastrado no sistema
-- Sistema disponivel
 
 ### Valores de Borda
 
@@ -166,9 +151,9 @@ Verificar se o sistema bloqueia a conta apos exatamente 5 tentativas incorretas 
 
 | Caso | Tentativas | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-------------------|------------------|--------|
-| 1 | 4 erradas | Conta nao bloqueada | A verificar | C |
-| 2 | 5 erradas | Conta bloqueada por 15 min | A verificar | C |
-| 3 | 6 erradas | Mensagem de conta bloqueada | A verificar | C |
+| 1 | 4 erradas | Conta nao bloqueada | A verificar | P |
+| 2 | 5 erradas | Conta bloqueada por 15 min | A verificar | P |
+| 3 | 6 erradas | Mensagem de conta bloqueada | A verificar | P |
 
 ---
 
@@ -189,11 +174,6 @@ Verificar se o sistema bloqueia a conta apos exatamente 5 tentativas incorretas 
 ### Objetivo
 
 Verificar todas as combinacoes possiveis de e-mail e senha no processo de login.
-
-### Preconditions
-
-- Usuario cadastrado com e-mail valido e senha valida
-- Sistema disponivel
 
 ### Tabela de Decisao
 
@@ -233,11 +213,6 @@ Verificar todas as combinacoes possiveis de e-mail e senha no processo de login.
 ### Objetivo
 
 Verificar o comportamento do sistema para todas as combinacoes de preenchimento dos campos de cadastro.
-
-### Preconditions
-
-- Tela de cadastro acessivel
-- Sistema disponivel
 
 ### Tabela de Decisao
 
