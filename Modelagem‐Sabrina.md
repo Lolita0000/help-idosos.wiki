@@ -14,7 +14,7 @@
 | Requisito | R9 — HU-09 Gerar PDF |
 | Modo de Falha | F11 — PDF com dados de workspace errado |
 | Responsavel | Maria Sabrina Pinho dos Santos |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Particoes de Equivalencia
 
@@ -28,9 +28,9 @@
 
 | Caso | Usuario | Resultado Esperado | Resultado Obtido | Estado |
 |------|---------|-------------------|------------------|--------|
-| 1 | Membro ativo | PDF gerado | PDF gerado corretamente | A |
-| 2 | Nao membro | HTTP 403 | HTTP 403 retornado | A |
-| 3 | Membro de outro workspace | HTTP 403 | HTTP 403 retornado | A |
+| 1 | Membro ativo | PDF gerado | PDF gerado corretamente | P |
+| 2 | Nao membro | HTTP 403 | HTTP 403 retornado | P |
+| 3 | Membro de outro workspace | HTTP 403 | HTTP 403 retornado | P |
 
 ---
 
@@ -46,7 +46,7 @@
 | Requisito | R9 — HU-09 Gerar PDF |
 | Modo de Falha | F42 — PDF com registros deletados |
 | Responsavel | Maria Sabrina Pinho dos Santos |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Particoes de Equivalencia
 
@@ -60,9 +60,9 @@
 
 | Caso | Situacao | Resultado Esperado | Resultado Obtido | Estado |
 |------|----------|--------------------|------------------|--------|
-| 1 | Apenas ativos | PDF com todos os ativos | Correto | A |
-| 2 | Mix de ativos e deletados | PDF apenas com ativos | Deletados excluidos | A |
-| 3 | Apenas deletados | Mensagem de ausencia | Mensagem exibida | A |
+| 1 | Apenas ativos | PDF com todos os ativos | Correto | P |
+| 2 | Mix de ativos e deletados | PDF apenas com ativos | Deletados excluidos | P |
+| 3 | Apenas deletados | Mensagem de ausencia | Mensagem exibida | P |
 
 ---
 
@@ -78,7 +78,7 @@
 | Requisito | R9 — HU-09 Gerar PDF |
 | Modo de Falha | F12 — PDF bloqueia a interface |
 | Responsavel | Maria Sabrina Pinho dos Santos |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Valores de Borda
 
@@ -93,10 +93,10 @@
 
 | Caso | Registros | Resultado Esperado | Estado |
 |------|-----------|-------------------|--------|
-| 1 | 0 | Mensagem de ausencia | C |
-| 2 | 1 | PDF gerado | C |
-| 3 | 100 | PDF gerado normalmente | C |
-| 4 | 1000 | PDF gerado em tempo aceitavel | C |
+| 1 | 0 | Mensagem de ausencia | P |
+| 2 | 1 | PDF gerado | P |
+| 3 | 100 | PDF gerado normalmente | P |
+| 4 | 1000 | PDF gerado em tempo aceitavel | P |
 
 ---
 
@@ -112,7 +112,7 @@
 | Requisito | R9 — HU-09 Gerar PDF |
 | Modo de Falha | F12 — PDF bloqueia a interface |
 | Responsavel | Maria Sabrina Pinho dos Santos |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Valores de Borda
 
@@ -126,9 +126,9 @@
 
 | Caso | Tempo | Resultado Esperado | Estado |
 |------|-------|--------------------|--------|
-| 1 | 9s | PDF disponibilizado | C |
-| 2 | 10s | PDF no limite | C |
-| 3 | 11s | Timeout exibido | C |
+| 1 | 9s | PDF disponibilizado | P |
+| 2 | 10s | PDF no limite | P |
+| 3 | 11s | Timeout exibido | P |
 
 ---
 
