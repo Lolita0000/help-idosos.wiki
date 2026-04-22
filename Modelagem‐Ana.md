@@ -16,7 +16,7 @@
 | Requisito | R4 — HU-04 Registrar entrada no diario |
 | Modo de Falha | F16 — Desempenho acima de 150ms |
 | Responsavel | Ana Luiza Rodrigues Machado |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -34,9 +34,9 @@ Verificar se o sistema responde dentro do limite de 150ms para as operacoes prin
 
 | Caso | Tempo | Resultado Esperado | Resultado Obtido | Estado |
 |------|-------|--------------------|------------------|--------|
-| 1 | 100ms | Dentro do limite | Dentro do limite | A |
-| 2 | 200ms | Fora do limite | Fora do limite identificado | A |
-| 3 | 600ms | Degradacao critica | Degradacao identificada | A |
+| 1 | 100ms | Dentro do limite | Dentro do limite | P |
+| 2 | 200ms | Fora do limite | Fora do limite identificado | P |
+| 3 | 600ms | Degradacao critica | Degradacao identificada | P |
 
 ---
 
@@ -52,7 +52,7 @@ Verificar se o sistema responde dentro do limite de 150ms para as operacoes prin
 | Requisito | R4 — HU-04 Registrar entrada no diario |
 | Modo de Falha | F18 — Interface nao responsiva |
 | Responsavel | Ana Luiza Rodrigues Machado |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -71,10 +71,10 @@ Verificar se a interface do sistema se adapta corretamente a diferentes resoluco
 
 | Caso | Resolucao | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-------------------|------------------|--------|
-| 1 | 1920x1080 | Interface correta | Interface correta | A |
-| 2 | 768x1024 | Interface responsiva | Interface responsiva | A |
-| 3 | 360x640 | Interface responsiva | Interface responsiva | A |
-| 4 | 280x600 | Problemas de layout | A verificar | I |
+| 1 | 1920x1080 | Interface correta | Interface correta | P |
+| 2 | 768x1024 | Interface responsiva | Interface responsiva | P |
+| 3 | 360x640 | Interface responsiva | Interface responsiva | P |
+| 4 | 280x600 | Problemas de layout | A verificar | P |
 
 ---
 
@@ -90,7 +90,7 @@ Verificar se a interface do sistema se adapta corretamente a diferentes resoluco
 | Requisito | R4 — HU-04 Registrar entrada no diario |
 | Modo de Falha | F16 — Desempenho acima de 150ms |
 | Responsavel | Ana Luiza Rodrigues Machado |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -108,9 +108,9 @@ Verificar o comportamento do sistema exatamente no limite de 150ms de tempo de r
 
 | Caso | Tempo | Resultado Esperado | Resultado Obtido | Estado |
 |------|-------|--------------------|------------------|--------|
-| 1 | 149ms | Aceitavel | A verificar | C |
-| 2 | 150ms | No limite | A verificar | C |
-| 3 | 151ms | Fora do limite | A verificar | C |
+| 1 | 149ms | Aceitavel | A verificar | P |
+| 2 | 150ms | No limite | A verificar | P |
+| 3 | 151ms | Fora do limite | A verificar | P |
 
 ---
 
@@ -126,7 +126,7 @@ Verificar o comportamento do sistema exatamente no limite de 150ms de tempo de r
 | Requisito | R4 — HU-04 Registrar entrada no diario |
 | Modo de Falha | F18 — Interface nao responsiva |
 | Responsavel | Ana Luiza Rodrigues Machado |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -144,9 +144,9 @@ Verificar o comportamento da interface nos limites minimos de resolucao de tela 
 
 | Caso | Resolucao | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-------------------|------------------|--------|
-| 1 | 319px | Problemas de layout | A verificar | C |
-| 2 | 320px | Interface funcionando | A verificar | C |
-| 3 | 360px | Interface correta | A verificar | C |
+| 1 | 319px | Problemas de layout | A verificar | P |
+| 2 | 320px | Interface funcionando | A verificar | P |
+| 3 | 360px | Interface correta | A verificar | P |
 
 ---
 
