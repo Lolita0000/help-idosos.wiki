@@ -16,7 +16,7 @@
 | Requisito | R6 — HU-06 Editar registro |
 | Modo de Falha | F31 — Edicao por nao-autor |
 | Responsavel | Derick Rangel Cordeiro de Oliveira |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Particoes de Equivalencia
 
@@ -30,9 +30,9 @@
 
 | Caso | Usuario | Resultado Esperado | Resultado Obtido | Estado |
 |------|---------|-------------------|------------------|--------|
-| 1 | Autor | Edicao realizada | Edicao realizada | A |
-| 2 | Outro membro | HTTP 403 | HTTP 403 retornado | A |
-| 3 | Administrador | HTTP 403 | HTTP 403 retornado | A |
+| 1 | Autor | Edicao realizada | Edicao realizada | P |
+| 2 | Outro membro | HTTP 403 | HTTP 403 retornado | P |
+| 3 | Administrador | HTTP 403 | HTTP 403 retornado | P |
 
 ---
 
@@ -48,7 +48,7 @@
 | Requisito | R7 — HU-07 Excluir registro |
 | Modo de Falha | F33 — Membro comum exclui registro alheio |
 | Responsavel | Derick Rangel Cordeiro de Oliveira |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Particoes de Equivalencia
 
@@ -62,9 +62,9 @@
 
 | Caso | Usuario | Resultado Esperado | Resultado Obtido | Estado |
 |------|---------|-------------------|------------------|--------|
-| 1 | Autor | Registro excluido logicamente | Excluido com status deleted | A |
-| 2 | Admin | Excluido e auditado | Excluido e AuditLog gerado | A |
-| 3 | Membro comum | HTTP 403 | HTTP 403 retornado | A |
+| 1 | Autor | Registro excluido logicamente | Excluido com status deleted | P |
+| 2 | Admin | Excluido e auditado | Excluido e AuditLog gerado | P |
+| 3 | Membro comum | HTTP 403 | HTTP 403 retornado | P |
 
 ---
 
@@ -80,7 +80,7 @@
 | Requisito | R6 — HU-06 Editar registro |
 | Modo de Falha | F32 — Edicao sem indicacao visual |
 | Responsavel | Derick Rangel Cordeiro de Oliveira |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Valores de Borda
 
@@ -95,10 +95,10 @@
 
 | Caso | Caracteres | Resultado Esperado | Estado |
 |------|-----------|-------------------|--------|
-| 1 | 0 | Campo obrigatorio | C |
-| 2 | 1 | Edicao aceita | C |
-| 3 | 2000 | Edicao aceita | C |
-| 4 | 2001 | Edicao rejeitada | C |
+| 1 | 0 | Campo obrigatorio | P |
+| 2 | 1 | Edicao aceita | P |
+| 3 | 2000 | Edicao aceita | P |
+| 4 | 2001 | Edicao rejeitada | P |
 
 ---
 
@@ -114,7 +114,7 @@
 | Requisito | R4 — HU-04 Registrar entrada no diario |
 | Modo de Falha | F35 — Timestamp manipulado pelo cliente |
 | Responsavel | Derick Rangel Cordeiro de Oliveira |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Valores de Borda
 
@@ -128,9 +128,9 @@
 
 | Caso | Timestamp enviado | Resultado Esperado | Estado |
 |------|------------------|-------------------|--------|
-| 1 | Atual correto | Timestamp do servidor usado | C |
-| 2 | Data futura (+1 ano) | Ignorado e substituido pelo servidor | C |
-| 3 | Data passada (-1 ano) | Ignorado e substituido pelo servidor | C |
+| 1 | Atual correto | Timestamp do servidor usado | P |
+| 2 | Data futura (+1 ano) | Ignorado e substituido pelo servidor | P |
+| 3 | Data passada (-1 ano) | Ignorado e substituido pelo servidor | P |
 
 ---
 
