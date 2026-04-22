@@ -16,7 +16,7 @@
 | Requisito | R1 — HU-01 Criar workspace |
 | Modo de Falha | F21 — Acesso a workspace nao autorizado |
 | Responsavel | Flavio Oliveira Morais Leite |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -35,10 +35,10 @@ Verificar se o sistema permite acesso apenas a membros ativos do workspace e blo
 
 | Caso | Usuario | Resultado Esperado | Resultado Obtido | Estado |
 |------|---------|-------------------|------------------|--------|
-| 1 | Membro ativo | Acesso permitido | Acesso concedido | A |
-| 2 | Administrador | Acesso permitido | Acesso concedido | A |
-| 3 | Nao membro | HTTP 403 | HTTP 403 retornado | A |
-| 4 | Membro removido | HTTP 403 | HTTP 403 retornado | A |
+| 1 | Membro ativo | Acesso permitido | Acesso concedido | P |
+| 2 | Administrador | Acesso permitido | Acesso concedido | P |
+| 3 | Nao membro | HTTP 403 | HTTP 403 retornado | P |
+| 4 | Membro removido | HTTP 403 | HTTP 403 retornado | P |
 
 ---
 
@@ -54,7 +54,7 @@ Verificar se o sistema permite acesso apenas a membros ativos do workspace e blo
 | Requisito | R5 — HU-05 Solicitar exclusao de dados LGPD |
 | Modo de Falha | F29 — Admin exclui conta sem transferir |
 | Responsavel | Flavio Oliveira Morais Leite |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -72,9 +72,9 @@ Verificar se o sistema bloqueia a exclusao de conta para administradores com mem
 
 | Caso | Usuario | Resultado Esperado | Resultado Obtido | Estado |
 |------|---------|-------------------|------------------|--------|
-| 1 | Membro sem workspace | Exclusao realizada | Exclusao concluida | A |
-| 2 | Admin com membros | Bloqueio com aviso | Aviso exibido corretamente | A |
-| 3 | Admin sem membros | Exclusao realizada | Exclusao concluida | A |
+| 1 | Membro sem workspace | Exclusao realizada | Exclusao concluida | P |
+| 2 | Admin com membros | Bloqueio com aviso | Aviso exibido corretamente | P |
+| 3 | Admin sem membros | Exclusao realizada | Exclusao concluida | P |
 
 ---
 
@@ -90,7 +90,7 @@ Verificar se o sistema bloqueia a exclusao de conta para administradores com mem
 | Requisito | R1 — HU-01 Criar workspace |
 | Modo de Falha | F21 — Acesso a workspace nao autorizado |
 | Responsavel | Flavio Oliveira Morais Leite |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -109,10 +109,10 @@ Verificar o comportamento do sistema nos limites de quantidade de membros por wo
 
 | Caso | Membros | Resultado Esperado | Resultado Obtido | Estado |
 |------|---------|-------------------|------------------|--------|
-| 1 | 1 (admin) | Workspace funcional | A verificar | C |
-| 2 | 2 | Colaboracao funcionando | A verificar | C |
-| 3 | 50 | No limite | A verificar | C |
-| 4 | 51 | Aviso de limite | A verificar | C |
+| 1 | 1 (admin) | Workspace funcional | A verificar | P |
+| 2 | 2 | Colaboracao funcionando | A verificar | P |
+| 3 | 50 | No limite | A verificar | P |
+| 4 | 51 | Aviso de limite | A verificar | P |
 
 ---
 
@@ -128,7 +128,7 @@ Verificar o comportamento do sistema nos limites de quantidade de membros por wo
 | Requisito | R1 — HU-01 Criar workspace |
 | Modo de Falha | F24 — Indisponibilidade acima do limite |
 | Responsavel | Flavio Oliveira Morais Leite |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -146,9 +146,9 @@ Verificar se o sistema respeita o limite de indisponibilidade de 1h45min por ano
 
 | Caso | Indisponibilidade | Resultado Esperado | Resultado Obtido | Estado |
 |------|------------------|-------------------|------------------|--------|
-| 1 | 1h44min | Dentro do SLA | A verificar | C |
-| 2 | 1h45min | No limite do SLA | A verificar | C |
-| 3 | 1h46min | Violacao do SLA | A verificar | C |
+| 1 | 1h44min | Dentro do SLA | A verificar | P |
+| 2 | 1h45min | No limite do SLA | A verificar | P |
+| 3 | 1h46min | Violacao do SLA | A verificar | P |
 
 ---
 
