@@ -1,29 +1,67 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>FMEA – Análise dos Modos de Falha e seus Efeitos</h1>
-<p><strong>Projeto:</strong> Elo de Cuidado<br>
-<strong>Grupo:</strong> 10 — UCB 2026<br>
-<strong>Referências:</strong> CARPINETTI (2016); LOZADA; AFFONSO; PEZZATTO (2018)</p>
-<hr>
-<h2>1. Introdução</h2>
-<p>A <strong>FMEA (Failure Mode and Effects Analysis)</strong> é uma técnica estruturada de gestão da qualidade utilizada para identificar, de forma proativa, os potenciais modos de falha de um sistema, seus efeitos e causas, permitindo priorizar ações de prevenção e controle antes que as falhas ocorram (CARPINETTI, 2016).</p>
-<p>Cada modo de falha é avaliado por três índices, numa escala de <strong>1 a 10</strong>:</p>
+# Modelagem
 
-Índice | Significado
--- | --
-S – Severidade | Gravidade do efeito da falha para o usuário ou sistema
-O – Ocorrência | Probabilidade de a causa ocorrer
-D – Detecção | Capacidade dos controles atuais de detectar a falha antes que chegue ao usuário
+**Projeto:** Elo de Cuidado
+**Grupo:** 10 — UCB 2026
 
+---
 
-<hr>
-<h2>6. Referências</h2>
-<ul>
-<li>CARPINETTI, Luiz Cesar Ribeiro. <strong>Gestão da qualidade</strong>. São Paulo: Atlas, 2016. ISBN 9788597006438.</li>
-<li>LOZADA, Gisele; AFFONSO, Ligia M. F.; PEZZATTO, Alan T. <strong>Sistema de controle da qualidade</strong>. Porto Alegre: SAGAH, 2018. ISBN 9788595026155.</li>
-<li>Documento de Visão – Elo de Cuidado, v1.0, 19/03/2026, Grupo 10, UCB.</li>
-<li>Documento de Requisitos de Software – Elo de Cuidado, v2.0 (Entrega Final), 18/04/2026, Grupo 10, UCB.</li>
-<li>Documento de Arquitetura de Software – Elo de Cuidado, v1.1, 27/03/2026, Grupo 10, UCB.</li>
-</ul></body></html><!--EndFragment-->
-</body>
-</html>
+## 1. Introducao
+
+Esta pagina centraliza os links para todas as paginas de modelagem de casos de teste do sistema Elo de Cuidado.
+
+Os casos de teste foram modelados utilizando tres tecnicas de teste de caixa preta:
+
+| Tecnica | Sigla | Descricao |
+|---------|-------|-----------|
+| Particao de Equivalencia | PE | Divide os dados em classes validas e invalidas |
+| Analise de Valor de Borda | AVB | Testa os valores nos limites das particoes |
+| Tabela de Decisao | TD | Mapeia combinacoes de condicoes e acoes esperadas |
+
+Cada integrante e responsavel por 6 casos de teste (2 por tecnica), totalizando 54 casos no total.
+
+---
+
+## 2. Paginas de Modelagem por Integrante
+
+| Integrante | Pagina | Casos de Teste |
+|------------|--------|---------------|
+| Pedro Antonio Aires Coelho | [[Modelagem-Pedro]] | CT-PE-01, CT-PE-02, CT-AVB-01, CT-AVB-02, CT-TD-01, CT-TD-02 |
+| Gabriel Eduardo Barbosa da Silva | [[Modelagem-Gabriel]] | CT-PE-03, CT-PE-04, CT-AVB-03, CT-AVB-04, CT-TD-03, CT-TD-04 |
+| Anna Julia Curcio Marques | [[Modelagem-Anna]] | CT-PE-05, CT-PE-06, CT-AVB-05, CT-AVB-06, CT-TD-05, CT-TD-06 |
+| Ana Luiza Rodrigues Machado | [[Modelagem-Ana]] | CT-PE-07, CT-PE-08, CT-AVB-07, CT-AVB-08, CT-TD-07, CT-TD-08 |
+| Flavio Oliveira Morais Leite | [[Modelagem-Flavio]] | CT-PE-09, CT-PE-10, CT-AVB-09, CT-AVB-10, CT-TD-09, CT-TD-10 |
+| Jair Ramos Santos | [[Modelagem-Jair]] | CT-PE-11, CT-PE-12, CT-AVB-11, CT-AVB-12, CT-TD-11, CT-TD-12 |
+| Derick Rangel Cordeiro de Oliveira | [[Modelagem-Derick]] | CT-PE-13, CT-PE-14, CT-AVB-13, CT-AVB-14, CT-TD-13, CT-TD-14 |
+| Leticia Rodrigues de Souza | [[Modelagem-Leticia]] | CT-PE-15, CT-PE-16, CT-AVB-15, CT-AVB-16, CT-TD-15, CT-TD-16 |
+| Maria Sabrina Pinho dos Santos | [[Modelagem-Sabrina]] | CT-PE-17, CT-PE-18, CT-AVB-17, CT-AVB-18, CT-TD-17, CT-TD-18 |
+
+---
+
+## 3. Resumo por Tecnica
+
+| Tecnica | Quantidade | IDs |
+|---------|-----------|-----|
+| Particao de Equivalencia | 18 | CT-PE-01 a CT-PE-18 |
+| Analise de Valor de Borda | 18 | CT-AVB-01 a CT-AVB-18 |
+| Tabela de Decisao | 18 | CT-TD-01 a CT-TD-18 |
+| Total | 54 | — |
+
+---
+
+## 4. Resumo por Estado
+
+| Estado | Quantidade |
+|--------|-----------|
+| A — Aprovado | 18 |
+| I — Implementado | 4 |
+| C — Em construcao | 18 |
+| P — Pendente | 14 |
+
+---
+
+## 5. Referencias
+
+- CARPINETTI, Luiz Cesar Ribeiro. Gestao da qualidade. Sao Paulo: Atlas, 2016. ISBN 9788597006438.
+- LOZADA, Gisele; AFFONSO, Ligia M. F.; PEZZATTO, Alan T. Sistema de controle da qualidade. Porto Alegre: SAGAH, 2018. ISBN 9788595026155.
+- Documento de Requisitos de Software - Elo de Cuidado, v2.0, 18/04/2026, Grupo 10, UCB.
+- Documento de Arquitetura de Software - Elo de Cuidado, v1.1, 27/03/2026, Grupo 10, UCB.
