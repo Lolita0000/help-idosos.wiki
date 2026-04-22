@@ -52,10 +52,7 @@ Cada integrante e responsavel por 6 casos de teste (2 por tecnica), totalizando 
 
 | Estado | Quantidade |
 |--------|-----------|
-| A — Aprovado | 18 |
-| I — Implementado | 4 |
-| C — Em construcao | 18 |
-| P — Pendente | 14 |
+| P — Pendente | 54 |
 
 ---
 
