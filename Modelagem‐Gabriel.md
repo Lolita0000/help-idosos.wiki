@@ -16,7 +16,7 @@
 | Requisito | R4 — HU-04 Registrar entrada no diario |
 | Modo de Falha | F7 — Categoria de entrada invalida |
 | Responsavel | Gabriel Eduardo Barbosa da Silva |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -35,10 +35,10 @@ Verificar se o sistema aceita apenas categorias validas predefinidas e rejeita v
 
 | Caso | Categoria | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-------------------|------------------|--------|
-| 1 | Medicacao | Entrada salva corretamente | Entrada salva e exibida | A |
-| 2 | Consulta | Entrada salva corretamente | Entrada salva e exibida | A |
-| 3 | CategoriaInvalida | HTTP 400 retornado | HTTP 400 retornado | A |
-| 4 | (em branco) | Mensagem de campo obrigatorio | Mensagem exibida | A |
+| 1 | Medicacao | Entrada salva corretamente | Entrada salva e exibida | P |
+| 2 | Consulta | Entrada salva corretamente | Entrada salva e exibida | P |
+| 3 | CategoriaInvalida | HTTP 400 retornado | HTTP 400 retornado | P |
+| 4 | (em branco) | Mensagem de campo obrigatorio | Mensagem exibida | P |
 
 ---
 
@@ -54,7 +54,7 @@ Verificar se o sistema aceita apenas categorias validas predefinidas e rejeita v
 | Requisito | R8 — HU-08 Visualizar historico |
 | Modo de Falha | F9 — Filtro por categoria incorreto |
 | Responsavel | Gabriel Eduardo Barbosa da Silva |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -73,10 +73,10 @@ Verificar se o filtro por categoria exibe apenas os registros correspondentes.
 
 | Caso | Filtro | Resultado Esperado | Resultado Obtido | Estado |
 |------|--------|--------------------|------------------|--------|
-| 1 | Medicacao | Apenas registros de Medicacao | Exibido corretamente | A |
-| 2 | Consulta | Apenas registros de Consulta | Exibido corretamente | A |
-| 3 | Sem filtro | Todos os registros | Todos exibidos | A |
-| 4 | Humor (sem registros) | Mensagem de ausencia | Mensagem exibida | A |
+| 1 | Medicacao | Apenas registros de Medicacao | Exibido corretamente | P |
+| 2 | Consulta | Apenas registros de Consulta | Exibido corretamente | P |
+| 3 | Sem filtro | Todos os registros | Todos exibidos | P |
+| 4 | Humor (sem registros) | Mensagem de ausencia | Mensagem exibida | P |
 
 ---
 
@@ -92,7 +92,7 @@ Verificar se o filtro por categoria exibe apenas os registros correspondentes.
 | Requisito | R4 — HU-04 Registrar entrada no diario |
 | Modo de Falha | F40 — Entrada com campos em branco |
 | Responsavel | Gabriel Eduardo Barbosa da Silva |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -111,10 +111,10 @@ Verificar o comportamento do sistema nos limites de tamanho do campo descricao.
 
 | Caso | Descricao | Caracteres | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-----------|-------------------|------------------|--------|
-| 1 | Em branco | 0 | Campo obrigatorio | A verificar | C |
-| 2 | Um caractere | 1 | Entrada aceita | A verificar | C |
-| 3 | Texto longo | 2000 | Entrada aceita | A verificar | C |
-| 4 | Texto muito longo | 2001 | Entrada rejeitada | A verificar | C |
+| 1 | Em branco | 0 | Campo obrigatorio | A verificar | P |
+| 2 | Um caractere | 1 | Entrada aceita | A verificar | P |
+| 3 | Texto longo | 2000 | Entrada aceita | A verificar | P |
+| 4 | Texto muito longo | 2001 | Entrada rejeitada | A verificar | P |
 
 ---
 
@@ -130,7 +130,7 @@ Verificar o comportamento do sistema nos limites de tamanho do campo descricao.
 | Requisito | R8 — HU-08 Visualizar historico |
 | Modo de Falha | F8 — Historico exibe registros deletados |
 | Responsavel | Gabriel Eduardo Barbosa da Silva |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -149,10 +149,10 @@ Verificar o comportamento da paginacao do historico nos limites de quantidade de
 
 | Caso | Registros | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-------------------|------------------|--------|
-| 1 | 0 | Mensagem de historico vazio | A verificar | C |
-| 2 | 1 | Registro exibido | A verificar | C |
-| 3 | 20 | Todos na primeira pagina | A verificar | C |
-| 4 | 21 | Paginacao exibida | A verificar | C |
+| 1 | 0 | Mensagem de historico vazio | A verificar | P |
+| 2 | 1 | Registro exibido | A verificar | P |
+| 3 | 20 | Todos na primeira pagina | A verificar | P |
+| 4 | 21 | Paginacao exibida | A verificar | P |
 
 ---
 
