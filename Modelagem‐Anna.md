@@ -16,7 +16,7 @@
 | Requisito | R3 — HU-03 Entrar por convite |
 | Modo de Falha | F39 — Codigo de convite expirado aceito |
 | Responsavel | Anna Julia Curcio Marques |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -35,10 +35,10 @@ Verificar se o sistema aceita apenas codigos de convite validos e dentro do praz
 
 | Caso | Codigo | Resultado Esperado | Resultado Obtido | Estado |
 |------|--------|--------------------|------------------|--------|
-| 1 | ELC-38XZ (valido) | Ingresso realizado | Ingresso realizado | A |
-| 2 | Codigo expirado | Mensagem de expiracao | Mensagem exibida | A |
-| 3 | ZZZ-9999 (invalido) | Mensagem de codigo invalido | Mensagem exibida | A |
-| 4 | (em branco) | Campo obrigatorio | Mensagem exibida | A |
+| 1 | ELC-38XZ (valido) | Ingresso realizado | Ingresso realizado | P |
+| 2 | Codigo expirado | Mensagem de expiracao | Mensagem exibida | P |
+| 3 | ZZZ-9999 (invalido) | Mensagem de codigo invalido | Mensagem exibida | P |
+| 4 | (em branco) | Campo obrigatorio | Mensagem exibida | P |
 
 ---
 
@@ -54,7 +54,7 @@ Verificar se o sistema aceita apenas codigos de convite validos e dentro do praz
 | Requisito | R9 — HU-09 Gerar PDF |
 | Modo de Falha | F13 — PDF gerado sem registros |
 | Responsavel | Anna Julia Curcio Marques |
-| Estado | I — Implementado |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -72,9 +72,9 @@ Verificar se o sistema gera o PDF corretamente quando ha registros e exibe mensa
 
 | Caso | Situacao | Resultado Esperado | Resultado Obtido | Estado |
 |------|----------|--------------------|------------------|--------|
-| 1 | Com registros no periodo | PDF gerado | PDF gerado e baixado | A |
-| 2 | Sem registros | Mensagem de ausencia | Mensagem exibida | A |
-| 3 | Periodo sem registros | Mensagem de ausencia | Mensagem exibida | A |
+| 1 | Com registros no periodo | PDF gerado | PDF gerado e baixado | P |
+| 2 | Sem registros | Mensagem de ausencia | Mensagem exibida | P |
+| 3 | Periodo sem registros | Mensagem de ausencia | Mensagem exibida | P |
 
 ---
 
@@ -90,7 +90,7 @@ Verificar se o sistema gera o PDF corretamente quando ha registros e exibe mensa
 | Requisito | R3 — HU-03 Entrar por convite |
 | Modo de Falha | F39 — Codigo de convite expirado aceito |
 | Responsavel | Anna Julia Curcio Marques |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -108,9 +108,9 @@ Verificar o comportamento do sistema nos limites do prazo de validade do codigo 
 
 | Caso | Tempo | Resultado Esperado | Resultado Obtido | Estado |
 |------|-------|--------------------|------------------|--------|
-| 1 | 23h59min | Ingresso realizado | A verificar | C |
-| 2 | 24h exatas | Codigo expirado | A verificar | C |
-| 3 | 24h01min | Codigo expirado | A verificar | C |
+| 1 | 23h59min | Ingresso realizado | A verificar | P |
+| 2 | 24h exatas | Codigo expirado | A verificar | P |
+| 3 | 24h01min | Codigo expirado | A verificar | P |
 
 ---
 
@@ -126,7 +126,7 @@ Verificar o comportamento do sistema nos limites do prazo de validade do codigo 
 | Requisito | R9 — HU-09 Gerar PDF |
 | Modo de Falha | F12 — PDF bloqueia a interface |
 | Responsavel | Anna Julia Curcio Marques |
-| Estado | C — Em construcao |
+| Estado | P — Pendente |
 
 ### Objetivo
 
@@ -144,9 +144,9 @@ Verificar se o sistema gera o PDF dentro do limite de 10 segundos definido na es
 
 | Caso | Tempo | Resultado Esperado | Resultado Obtido | Estado |
 |------|-------|--------------------|------------------|--------|
-| 1 | 9s | PDF disponibilizado | A verificar | C |
-| 2 | 10s | PDF disponibilizado no limite | A verificar | C |
-| 3 | 11s | Mensagem de timeout | A verificar | C |
+| 1 | 9s | PDF disponibilizado | A verificar | P |
+| 2 | 10s | PDF disponibilizado no limite | A verificar | P |
+| 3 | 11s | Mensagem de timeout | A verificar | P |
 
 ---
 
