@@ -1,4 +1,38 @@
-# Histórias de Usuário
+## Personas / Perfis de Usuários
+
+Antes de apresentar as histórias de usuário, é importante definir os perfis que interagem com o sistema:
+
+**Administrador do Workspace**  
+Responsável por gerenciar o workspace. Pode convidar membros, redefinir senhas, excluir registros e garantir o bom funcionamento do ambiente.
+
+**Familiar de um idoso**  
+Pessoa da família que acompanha a saúde do idoso. Pode visualizar registros e também contribuir com informações no diário.
+
+**Familiar convidado**  
+Familiar que foi adicionado ao workspace por meio de um convite. Possui acesso para registrar e consultar informações.
+
+**Cuidador**  
+Profissional responsável pelo cuidado direto do idoso. Registra informações diárias como medicação, humor e observações gerais.
+
+**Membro do Workspace**  
+Usuário genérico com acesso ao workspace. Pode registrar e editar informações no diário.
+
+**Familiar que mora em outra cidade**  
+Usuário que depende do sistema para acompanhar remotamente a saúde do familiar.
+
+**Familiar responsável por consultas médicas**  
+Responsável por levar o idoso ao médico e utilizar os relatórios do sistema para acompanhamento clínico.
+
+**Idoso (sujeito acompanhado)**  
+Pessoa cuja saúde está sendo monitorada no sistema. Pode, opcionalmente, registrar suas próprias observações.
+
+**Usuário individual (uso pessoal)**  
+Pessoa que utiliza o sistema para acompanhar sua própria saúde (física ou mental), sem envolver outros membros.
+
+**Usuário do sistema**  
+Qualquer pessoa que utiliza a aplicação e possui direitos sobre seus dados (ex: exclusão de conta).
+
+## Histórias de Usuário
 
 ## Workspace e Membros
 
