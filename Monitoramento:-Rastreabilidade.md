@@ -5,97 +5,97 @@
 
 ---
 
-## 1. Introducao
+## 1. Introdução
 
-Esta pagina apresenta a matriz de rastreabilidade do sistema Elo de Cuidado, relacionando os testes de aceite (T) e os testes de controle de falha (TF) com os requisitos funcionais (R) e os modos de falha (F).
+Esta página apresenta a matriz de rastreabilidade do sistema Elo de Cuidado, relacionando os testes de aceite (T) e os testes de controle de falha (TF) com os requisitos funcionais (R) e os modos de falha (F).
 
 Estados dos testes:
 
 | Estado | Significado |
 |--------|-------------|
 | P | Pendente |
-| C | Em construcao |
+| C | Em construção |
 | I | Implementado |
 | A | Aprovado |
 | R | Reprovado |
-| - | Nao se aplica |
+| - | Não se aplica |
 
 ---
 
-## 2. Indice de Requisitos
+## 2. Índice de Requisitos
 
-| Codigo | Requisito |
+| Código | Requisito |
 |--------|-----------|
 | R1 | HU-01 — Criar workspace |
-| R2 | HU-02 — Cadastrar e autenticar usuario |
+| R2 | HU-02 — Cadastrar e autenticar usuário |
 | R3 | HU-03 — Entrar por convite |
-| R4 | HU-04 — Registrar entrada no diario |
-| R5 | HU-05 — Solicitar exclusao de dados LGPD |
+| R4 | HU-04 — Registrar entrada no diário |
+| R5 | HU-05 — Solicitar exclusão de dados LGPD |
 | R6 | HU-06 — Editar registro |
 | R7 | HU-07 — Excluir registro |
-| R8 | HU-08 — Visualizar historico |
+| R8 | HU-08 — Visualizar histórico |
 | R9 | HU-09 — Gerar PDF |
 | R10 | HU-10 — Redefinir senha de membro |
-| R11 | HU-11 — Registrar observacoes como sujeito |
+| R11 | HU-11 — Registrar observações como sujeito |
 | R12 | HU-12 — Criar workspace pessoal |
 
 ---
 
-## 3. Indice de Modos de Falha
+## 3. Índice de Modos de Falha
 
-| Codigo | Modo de Falha |
+| Código | Modo de Falha |
 |--------|---------------|
-| F1 | Token JWT nao validado |
+| F1 | Token JWT não validado |
 | F2 | Cadastro com e-mail duplicado |
 | F3 | Senha fraca aceita |
-| F4 | Sessao nao encerrada apos logout |
-| F5 | Dados de perfil sem confirmacao de senha |
+| F4 | Sessão não encerrada após logout |
+| F5 | Dados de perfil sem confirmação de senha |
 | F6 | author_id incorreto |
 | F7 | Categoria de entrada invalida |
-| F8 | Historico exibe registros deletados |
+| F8 | Histórico exibe registros deletados |
 | F9 | Filtro por categoria incorreto |
 | F10 | AuditLog incompleto |
 | F11 | PDF com dados de workspace errado |
 | F12 | PDF bloqueia a interface |
 | F13 | PDF gerado sem registros |
-| F14 | Convite gerado por nao-admin |
-| F15 | Perda de dados com reinicializacao Docker |
+| F14 | Convite gerado por não-admin |
+| F15 | Perda de dados com reinicialização Docker |
 | F16 | Desempenho acima de 150ms |
 | F17 | Incompatibilidade com Firefox ou Edge |
-| F18 | Interface nao responsiva |
-| F19 | Mensagens de erro genericas |
+| F18 | Interface não responsiva |
+| F19 | Mensagens de erro genéricas |
 | F20 | Tempo de carregamento inicial elevado |
-| F21 | Acesso a workspace nao autorizado |
-| F22 | Dados de saude expostos em logs |
-| F23 | Transferencia para usuario invalido |
+| F21 | Acesso a workspace não autorizado |
+| F22 | Dados de saúde expostos em logs |
+| F23 | Transferência para usuário invalido |
 | F24 | Indisponibilidade acima do limite |
 | F25 | Vazamento de memoria |
 | F26 | Workspace sem sujeito acompanhado |
-| F27 | Exclusao fisica em vez de logica |
+| F27 | Exclusão física em vez de logica |
 | F28 | LGPD dados incompletos |
 | F29 | Admin exclui conta sem transferir |
-| F30 | Link de redefinicao reutilizado |
-| F31 | Edicao por nao-autor |
-| F32 | Edicao sem indicacao visual |
+| F30 | Link de redefinição reutilizado |
+| F31 | Edição por não-autor |
+| F32 | Edição sem indicação visual |
 | F33 | Membro comum exclui registro alheio |
-| F34 | Exclusao sem confirmacao |
+| F34 | Exclusão sem confirmação |
 | F35 | Timestamp manipulado pelo cliente |
 | F36 | Sem bloqueio por forca bruta |
 | F37 | Entradas do sujeito sem destaque visual |
 | F38 | Workspace pessoal sem flag is_subject |
-| F39 | Codigo de convite expirado aceito |
+| F39 | Código de convite expirado aceito |
 | F40 | Entrada com campos em branco |
 | F41 | Membro removido acessa workspace |
 | F42 | PDF com registros deletados |
 | F43 | Escalabilidade insuficiente |
-| F44 | Erro de validacao sem feedback |
-| F45 | Backup automatico nao configurado |
+| F44 | Erro de validação sem feedback |
+| F45 | Backup automático não configurado |
 
 ---
 
 ## 4. Matriz de Rastreabilidade — Testes x Requisitos (R1 a R12)
 
-| Teste | Responsavel | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 |
+| Teste | Responsável | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 |
 |-------|-------------|----|----|----|----|----|----|----|----|----|----|-----|-----|
 | T1 | Pedro | P | - | - | - | - | - | - | - | - | - | - | - |
 | T2 | Pedro | P | - | - | - | - | - | - | - | - | - | - | - |
@@ -192,7 +192,7 @@ Estados dos testes:
 
 ## 5. Matriz de Rastreabilidade — Testes x Modos de Falha (F1 a F15)
 
-| Teste | Responsavel | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10 | F11 | F12 | F13 | F14 | F15 |
+| Teste | Responsável | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10 | F11 | F12 | F13 | F14 | F15 |
 |-------|-------------|----|----|----|----|----|----|----|----|----|----|-----|-----|-----|-----|-----|
 | T1 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | T2 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
@@ -289,7 +289,7 @@ Estados dos testes:
 
 ## 6. Matriz de Rastreabilidade — Testes x Modos de Falha (F16 a F30)
 
-| Teste | Responsavel | F16 | F17 | F18 | F19 | F20 | F21 | F22 | F23 | F24 | F25 | F26 | F27 | F28 | F29 | F30 |
+| Teste | Responsável | F16 | F17 | F18 | F19 | F20 | F21 | F22 | F23 | F24 | F25 | F26 | F27 | F28 | F29 | F30 |
 |-------|-------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
 | T1 | Pedro | - | - | - | P | - | - | - | - | - | - | P | - | - | - | - |
 | T2 | Pedro | - | - | - | P | - | - | - | - | - | - | P | - | - | - | - |
@@ -386,7 +386,7 @@ Estados dos testes:
 
 ## 7. Matriz de Rastreabilidade — Testes x Modos de Falha (F31 a F45)
 
-| Teste | Responsavel | F31 | F32 | F33 | F34 | F35 | F36 | F37 | F38 | F39 | F40 | F41 | F42 | F43 | F44 | F45 |
+| Teste | Responsável | F31 | F32 | F33 | F34 | F35 | F36 | F37 | F38 | F39 | F40 | F41 | F42 | F43 | F44 | F45 |
 |-------|-------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
 | T1 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | T2 | Pedro | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
@@ -483,7 +483,7 @@ Estados dos testes:
 
 ## 8. Referencias
 
-- CARPINETTI, Luiz Cesar Ribeiro. Gestao da qualidade. Sao Paulo: Atlas, 2016. ISBN 9788597006438.
+- CARPINETTI, Luiz Cesar Ribeiro. Gestão da qualidade. São Paulo: Atlas, 2016. ISBN 9788597006438.
 - LOZADA, Gisele; AFFONSO, Ligia M. F.; PEZZATTO, Alan T. Sistema de controle da qualidade. Porto Alegre: SAGAH, 2018. ISBN 9788595026155.
 - Documento de Requisitos de Software — Elo de Cuidado, v2.0, 18/04/2026, Grupo 10, UCB.
 - Documento de Arquitetura de Software — Elo de Cuidado, v1.1, 27/03/2026, Grupo 10, UCB.
