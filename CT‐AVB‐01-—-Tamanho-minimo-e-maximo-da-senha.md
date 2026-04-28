@@ -1,15 +1,15 @@
-**Responsável:** Pedro Antonio Aires Coelho
+**Responsável:** Pedro Antônio Aires Coelho
 
-| Campo | Descricao |
+| Campo | Descrição |
 |-------|-----------|
 | ID | CT-AVB-01 |
-| Titulo | Tamanho minimo e maximo da senha |
-| Tecnica | Analise de Valor de Borda |
+| Título | Tamanho mínimo e máximo da senha |
+| Técnica | Análise de Valor de Borda |
 | Tipo | Teste de Controle de Falha |
-| Referencia | TF3 — Senha fraca no cadastro |
-| Requisito | R2 — HU-02 Cadastrar e autenticar usuario |
+| Referência | TF3 — Senha fraca no cadastro |
+| Requisito | R2 — HU-02 Cadastrar e autenticar usuário |
 | Modo de Falha | F3 — Senha fraca aceita |
-| Responsavel | Pedro Antonio Aires Coelho |
+| Responsável | Pedro Antônio Aires Coelho |
 | Estado | P — Pendente |
 
 ### Objetivo
@@ -19,9 +19,9 @@ Verificar o comportamento do sistema nos limites de tamanho de senha aceitos.
 
 | Limite | Valor | Resultado Esperado |
 |--------|-------|-------------------|
-| Abaixo do minimo | 7 caracteres | Sistema rejeita a senha |
-| Minimo valido | 8 caracteres | Sistema aceita a senha |
-| Acima do minimo | 9 caracteres | Sistema aceita a senha |
+| Abaixo do mínimo | 7 caracteres | Sistema rejeita a senha |
+| Mínimo válido | 8 caracteres | Sistema aceita a senha |
+| Acima do mínimo | 9 caracteres | Sistema aceita a senha |
 
 ### Casos de Teste
 
