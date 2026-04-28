@@ -1,19 +1,19 @@
 **Responsável:** Anna Julia Curcio Marques
 
-| Campo | Descricao |
+| Campo | Descrição |
 |-------|-----------|
 | ID | CT-AVB-06 |
-| Titulo | Tempo de geracao do relatorio PDF |
-| Tecnica | Analise de Valor de Borda |
+| Título | Tempo de geração do relatório PDF |
+| Técnica | Análise de Valor de Borda |
 | Tipo | Teste de Controle de Falha |
-| Referencia | TF12 — Geracao assincrona de PDF |
+| Referência | TF12 — Geração assíncrona de PDF |
 | Requisito | R9 — HU-09 Gerar PDF |
 | Modo de Falha | F12 — PDF bloqueia a interface |
-| Responsavel | Anna Julia Curcio Marques |
+| Responsável | Anna Julia Curcio Marques |
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar se o sistema gera o PDF dentro do limite de 10 segundos definido na especificacao.
+Verificar se o sistema gera o PDF dentro do limite de 10 segundos definido na especificação.
 
 ### Valores de Borda
 
@@ -21,7 +21,7 @@ Verificar se o sistema gera o PDF dentro do limite de 10 segundos definido na es
 |--------|-------|-------------------|
 | Abaixo do limite | 9 segundos | PDF disponibilizado dentro do prazo |
 | No limite | 10 segundos | PDF disponibilizado no limite |
-| Acima do limite | 11 segundos | Timeout exibido ao usuario |
+| Acima do limite | 11 segundos | Timeout exibido ao usuário |
 
 ### Casos de Teste
 
