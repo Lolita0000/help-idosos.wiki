@@ -269,7 +269,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Tentar criar um workspace sem preencher o campo do sujeito acompanhado e verificar se o sistema impede a criação e exibe mensagem de erro indicando o campo obrigatório |
 | Tipo de Teste | Teste funcional de validação de formulário |
 | Critério de Aceitação | Sistema impede a criação e destaca o campo obrigatório com mensagem de erro |
-| Referência ao Modo de Falha | Modo de Falha 26 — Workspace sem sujeito acompanhado (RPN=63) |
+| Referência ao Modo de Falha | Modo de Falha 26 - Workspace sem sujeito acompanhado (RPN=63) |
 
 ### CT-27 – Teste de Exclusão Lógica de Registros
 
@@ -278,7 +278,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Excluir um registro pelo sistema e verificar diretamente no banco de dados se o registro recebeu status igual a deleted e o campo deleted_at foi preenchido e que nenhuma linha foi removida fisicamente da tabela |
 | Tipo de Teste | Teste de integridade de banco de dados |
 | Critério de Aceitação | Registro permanece na tabela com status deleted e timestamp de exclusão preenchido |
-| Referência ao Modo de Falha | Modo de Falha 27 — Exclusão física em vez de lógica (RPN=96) |
+| Referência ao Modo de Falha | Modo de Falha 27 - Exclusão física em vez de lógica (RPN=96) |
 
 ### CT-28 – Teste de Exclusão Completa de Dados LGPD
 
@@ -287,7 +287,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Solicitar a exclusão completa de uma conta de usuário e verificar no banco de dados se todos os dados relacionados foram removidos incluindo conta, vínculos com workspaces, entradas do diário de autoria e registros de auditoria vinculados ao usuário |
 | Tipo de Teste | Teste de conformidade LGPD com verificação no banco |
 | Critério de Aceitação | Nenhum dado pessoal do usuário deve permanecer no banco após a exclusão |
-| Referência ao Modo de Falha | Modo de Falha 28 — LGPD dados incompletos (RPN=90) |
+| Referência ao Modo de Falha | Modo de Falha 28 - LGPD dados incompletos (RPN=90) |
 
 ### CT-29 – Teste de Bloqueio de Exclusão para Admin com Membros Ativos
 
@@ -296,7 +296,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Autenticar como administrador de um workspace com membros ativos e iniciar o fluxo de exclusão de conta. Verificar se o sistema bloqueia o processo e exibe aviso solicitando a transferência da administração antes de prosseguir |
 | Tipo de Teste | Teste funcional de fluxo de exclusão |
 | Critério de Aceitação | Sistema impede a exclusão e exibe o aviso com opção de transferir a administração |
-| Referência ao Modo de Falha | Modo de Falha 29 — Admin sem transferência (RPN=96) |
+| Referência ao Modo de Falha | Modo de Falha 29 - Admin sem transferência (RPN=96) |
 
 ### CT-30 – Teste de Link de Redefinição de Senha
 
@@ -305,7 +305,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Gerar um link de redefinição de senha, utilizá-lo uma vez e tentar utilizá-lo novamente para verificar se o sistema rejeita o segundo uso. Em seguida gerar novo link, aguardar 1 hora e verificar se o link expirado é rejeitado |
 | Tipo de Teste | Teste de segurança funcional |
 | Critério de Aceitação | Link de redefinição deve ser válido por apenas 1 hora e para um único uso |
-| Referência ao Modo de Falha | Modo de Falha 30 — Link de senha reutilizado (RPN=72) |
+| Referência ao Modo de Falha | Modo de Falha 30 - Link de senha reutilizado (RPN=72) |
 
 ---
 
@@ -318,7 +318,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Autenticar como usuário B e tentar editar um registro criado pelo usuário A enviando requisição de edição via Swagger com o token de B e verificar se o sistema retorna HTTP 403 e mantém o registro original intacto |
 | Tipo de Teste | Teste de controle de acesso via Swagger |
 | Critério de Aceitação | Sistema retorna HTTP 403 e nenhuma alteração é realizada no registro |
-| Referência ao Modo de Falha | Modo de Falha 31 — Edição por não-autor (RPN=81) |
+| Referência ao Modo de Falha | Modo de Falha 31 - Edição por não-autor (RPN=81) |
 
 ### CT-32 – Teste de Indicação Visual de Edição
 
@@ -327,7 +327,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Editar um registro e verificar se o card no histórico exibe a tag visual indicando que o registro foi editado com a data e hora da alteração visíveis para todos os membros |
 | Tipo de Teste | Teste funcional visual |
 | Critério de Aceitação | Card do registro editado deve exibir indicação visual de edição com timestamp da alteração |
-| Referência ao Modo de Falha | Modo de Falha 32 — Edição sem indicação visual (RPN=42) |
+| Referência ao Modo de Falha | Modo de Falha 32 - Edição sem indicação visual (RPN=42) |
 
 ### CT-33 – Teste de Exclusão por Membro sem Permissão
 
@@ -336,7 +336,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Autenticar como membro comum e tentar excluir um registro de outro membro via Swagger e verificar se o sistema retorna HTTP 403 e o registro permanece no histórico |
 | Tipo de Teste | Teste de controle de acesso via Swagger |
 | Critério de Aceitação | Sistema retorna HTTP 403 e o registro não é alterado |
-| Referência ao Modo de Falha | Modo de Falha 33 — Membro comum exclui registro alheio (RPN=72) |
+| Referência ao Modo de Falha | Modo de Falha 33 - Membro comum exclui registro alheio (RPN=72) |
 
 ### CT-34 – Teste de Confirmação antes da Exclusão
 
@@ -345,7 +345,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Clicar no botão de exclusão de um registro e verificar se o sistema exibe o modal de confirmação antes de executar a exclusão. Verificar também se ao cancelar no modal o registro permanece intacto |
 | Tipo de Teste | Teste funcional manual |
 | Critério de Aceitação | Sistema sempre exibe modal de confirmação antes de excluir e cancela a operação se o usuário desistir |
-| Referência ao Modo de Falha | Modo de Falha 34 — Exclusão sem confirmação (RPN=42) |
+| Referência ao Modo de Falha | Modo de Falha 34 - Exclusão sem confirmação (RPN=42) |
 
 ### CT-35 – Teste de Timestamp Gerado pelo Servidor
 
@@ -354,7 +354,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Enviar requisição de criação de entrada via Swagger com campo created_at manipulado para data futura ou passada e verificar se o sistema ignora o valor enviado e usa o timestamp gerado pelo servidor |
 | Tipo de Teste | Teste de integridade de dados via Swagger |
 | Critério de Aceitação | O campo created_at salvo deve sempre corresponder ao momento real do salvamento no servidor independente do valor enviado pelo cliente |
-| Referência ao Modo de Falha | Modo de Falha 35 — Timestamp manipulado pelo cliente (RPN=96) |
+| Referência ao Modo de Falha | Modo de Falha 35 - Timestamp manipulado pelo cliente (RPN=96) |
 
 ---
 
@@ -367,7 +367,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Realizar 5 tentativas consecutivas de login com senha incorreta e verificar se a conta é bloqueada por 15 minutos. Após o bloqueio tentar novamente e verificar se o sistema impede o acesso |
 | Tipo de Teste | Teste funcional manual |
 | Critério de Aceitação | Conta bloqueada após 5 tentativas incorretas e desbloqueada automaticamente após 15 minutos |
-| Referência ao Modo de Falha | Modo de Falha 36 — Sem bloqueio por força bruta (RPN=128) |
+| Referência ao Modo de Falha | Modo de Falha 36 - Sem bloqueio por força bruta (RPN=128) |
 
 ### CT-37 – Teste de Destaque Visual de Entradas do Sujeito
 
@@ -376,16 +376,16 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Registrar uma entrada como sujeito acompanhado e verificar se o card exibe borda e indicação visual diferenciada em relação aos cards de outros membros |
 | Tipo de Teste | Teste funcional visual |
 | Critério de Aceitação | Entradas do sujeito devem ter aparência visivelmente diferente das entradas de outros membros no histórico |
-| Referência ao Modo de Falha | Modo de Falha 37 — Entradas do sujeito sem destaque visual (RPN=30) |
+| Referência ao Modo de Falha | Modo de Falha 37 - Entradas do sujeito sem destaque visual (RPN=30) |
 
-### CT-38 – Teste de Workspace Pessoal com Flag is_subject
+### CT-38 – Teste de Workspace Pessoal com Flag `is_subject`
 
 | Campo | Descrição |
 |-------|-----------|
-| Descrição do Teste | Criar um workspace pessoal e verificar diretamente no banco de dados se o usuário criador foi registrado como membro com a flag is_subject ativa |
+| Descrição do Teste | Criar um workspace pessoal e verificar diretamente no banco de dados se o usuário criador foi registrado como membro com a flag `is_subject` ativa |
 | Tipo de Teste | Teste funcional com verificação no banco |
 | Critério de Aceitação | Usuário criador de workspace pessoal deve ter flag is_subject igual a true na tabela WorkspaceMember |
-| Referência ao Modo de Falha | Modo de Falha 38 — Workspace pessoal sem flag is_subject (RPN=63) |
+| Referência ao Modo de Falha | Modo de Falha 38 - Workspace pessoal sem flag `is_subject` (RPN=63) |
 
 ### CT-39 – Teste de Código de Convite Expirado
 
@@ -394,7 +394,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Gerar um código de convite e manipular a data de expiração no banco para simular expiração. Tentar usar o código expirado e verificar se o sistema recusa o ingresso com mensagem de erro adequada |
 | Tipo de Teste | Teste funcional manual |
 | Critério de Aceitação | Sistema rejeita código expirado e exibe mensagem informando que o prazo venceu |
-| Referência ao Modo de Falha | Modo de Falha 39 — Código de convite expirado aceito (RPN=72) |
+| Referência ao Modo de Falha | Modo de Falha 39 - Código de convite expirado aceito (RPN=72) |
 
 ### CT-40 – Teste de Entrada com Campos Obrigatórios em Branco
 
@@ -403,7 +403,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Tentar registrar uma entrada no diário sem preencher os campos obrigatórios de título e descrição e verificar se o sistema bloqueia o envio tanto no front-end quanto no back-end retornando HTTP 400 |
 | Tipo de Teste | Teste funcional de validação front-end e back-end via Swagger |
 | Critério de Aceitação | Sistema bloqueia o registro em ambas as camadas e retorna mensagem de erro com os campos pendentes |
-| Referência ao Modo de Falha | Modo de Falha 40 — Entrada com campos em branco (RPN=84) |
+| Referência ao Modo de Falha | Modo de Falha 40 - Entrada com campos em branco (RPN=84) |
 
 ---
 
@@ -416,7 +416,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Remover um membro do workspace e em seguida usar o token JWT desse membro para tentar acessar os dados do workspace via Swagger e verificar se o sistema bloqueia o acesso |
 | Tipo de Teste | Teste de controle de acesso via Swagger |
 | Critério de Aceitação | Membro removido não deve conseguir acessar nenhum dado do workspace após a remoção |
-| Referência ao Modo de Falha | Modo de Falha 41 — Membro removido acessa workspace (RPN=81) |
+| Referência ao Modo de Falha | Modo de Falha 41 - Membro removido acessa workspace (RPN=81) |
 
 ### CT-42 – Teste de PDF sem Registros Deletados
 
@@ -425,7 +425,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Excluir alguns registros do workspace e em seguida gerar o relatório PDF. Verificar se os registros excluídos não aparecem no PDF gerado |
 | Tipo de Teste | Teste funcional manual |
 | Critério de Aceitação | Registros com status deleted não devem aparecer em nenhum relatório PDF gerado |
-| Referência ao Modo de Falha | Modo de Falha 42 — PDF com registros deletados (RPN=63) |
+| Referência ao Modo de Falha | Modo de Falha 42 - PDF com registros deletados (RPN=63) |
 
 ### CT-43 – Teste de Carga com 1000 Usuários Simultâneos
 
@@ -434,7 +434,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Simular 1000 acessos simultâneos ao sistema usando ferramenta de teste de carga e verificar se o tempo de resposta permanece dentro do limite definido no RNF-001 e se o sistema não apresenta erros ou quedas |
 | Tipo de Teste | Teste de carga e escalabilidade |
 | Critério de Aceitação | Sistema mantém tempo de resposta dentro do limite com até 1000 usuários simultâneos sem erros |
-| Referência ao Modo de Falha | Modo de Falha 43 — Escalabilidade insuficiente (RPN=112) |
+| Referência ao Modo de Falha | Modo de Falha 43 - Escalabilidade insuficiente (RPN=112) |
 
 ### CT-44 – Teste de Feedback de Erro de Validação ao Usuário
 
@@ -443,7 +443,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Provocar erros de validação no back-end e verificar se o front-end exibe mensagem de erro específica e compreensível para o usuário em vez de exibir mensagem genérica ou nenhuma mensagem |
 | Tipo de Teste | Teste de usabilidade manual |
 | Critério de Aceitação | Todo erro de validação da API deve ser traduzido em mensagem clara e orientativa para o usuário no front-end |
-| Referência ao Modo de Falha | Modo de Falha 44 — Erro de validação sem feedback (RPN=72) |
+| Referência ao Modo de Falha | Modo de Falha 44 - Erro de validação sem feedback (RPN=72) |
 
 ### CT-45 – Teste de Backup Automático do Banco de Dados
 
@@ -452,7 +452,7 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Descrição do Teste | Verificar se a rotina de backup automático do MariaDB está configurada e funcionando. Simular perda de dados e testar se o sistema consegue ser restaurado a partir do backup mais recente |
 | Tipo de Teste | Teste de infraestrutura e recuperação de desastres |
 | Critério de Aceitação | Backup automático deve ser gerado periodicamente e permitir restauração completa dos dados |
-| Referência ao Modo de Falha | Modo de Falha 45 — Backup automático não configurado (RPN=135) |
+| Referência ao Modo de Falha | Modo de Falha 45 - Backup automático não configurado (RPN=135) |
 
 ---
 
