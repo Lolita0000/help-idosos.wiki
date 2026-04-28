@@ -1,10 +1,6 @@
-# Casos de Teste — Ana Luiza Rodrigues Machado
+# CT-PE-07 — Tempo de resposta dentro e fora do limite
 
-**Projeto:** Elo de Cuidado | **Grupo:** 10 — UCB 2026
-
----
-
-## CT-PE-07 — Tempo de resposta dentro e fora do limite
+**Responsável:** Ana Luiza Rodrigues Machado
 
 | Campo | Descricao |
 |-------|-----------|
@@ -19,7 +15,6 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-
 Verificar se o sistema responde dentro do limite de 150ms para as operacoes principais.
 
 ### Particoes de Equivalencia
@@ -37,5 +32,3 @@ Verificar se o sistema responde dentro do limite de 150ms para as operacoes prin
 | 1 | 100ms | Dentro do limite | Dentro do limite | P |
 | 2 | 200ms | Fora do limite | Fora do limite identificado | P |
 | 3 | 600ms | Degradacao critica | Degradacao identificada | P |
-
----
