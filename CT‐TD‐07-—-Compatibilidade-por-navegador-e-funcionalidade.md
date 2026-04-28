@@ -1,29 +1,29 @@
 **Responsável:** Ana Luiza Rodrigues Machado
 
-| Campo | Descricao |
+| Campo | Descrição |
 |-------|-----------|
 | ID | CT-TD-07 |
-| Titulo | Compatibilidade por navegador e funcionalidade |
-| Tecnica | Tabela de Decisao |
+| Título | Compatibilidade por navegador e funcionalidade |
+| Técnica | Tabela de Decisão |
 | Tipo | Teste de Controle de Falha |
-| Referencia | TF17 — Compatibilidade entre navegadores |
-| Requisito | R4 — HU-04 Registrar entrada no diario |
+| Referência | TF17 — Compatibilidade entre navegadores |
+| Requisito | R4 — HU-04 Registrar entrada no diário |
 | Modo de Falha | F17 — Incompatibilidade com Firefox ou Edge |
-| Responsavel | Ana Luiza Rodrigues Machado |
+| Responsável | Ana Luiza Rodrigues Machado |
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar se todas as funcionalidades principais operam corretamente nos tres navegadores suportados.
+Verificar se todas as funcionalidades principais operam corretamente nos três navegadores suportados.
 
-### Tabela de Decisao
+### Tabela de Decisão
 
-| Condicao | Regra 1 | Regra 2 | Regra 3 |
+| Condição | Regra 1 | Regra 2 | Regra 3 |
 |----------|---------|---------|---------|
-| Navegador Chrome | Sim | Nao | Nao |
-| Navegador Firefox | Nao | Sim | Nao |
-| Navegador Edge | Nao | Nao | Sim |
+| Navegador Chrome | Sim | Não | Não |
+| Navegador Firefox | Não | Sim | Não |
+| Navegador Edge | Não | Não | Sim |
 | Funcionalidades operando | Sim | Sim | Sim |
-| Erros encontrados | Nao | A verificar | A verificar |
+| Erros encontrados | Não | A verificar | A verificar |
 
 ### Casos de Teste
 
