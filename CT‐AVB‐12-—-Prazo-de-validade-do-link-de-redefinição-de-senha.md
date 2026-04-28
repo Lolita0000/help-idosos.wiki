@@ -1,27 +1,27 @@
 **Responsável:** Jair Ramos Santos
 
-| Campo | Descricao |
+| Campo | Descrição |
 |-------|-----------|
 | ID | CT-AVB-12 |
-| Titulo | Prazo de validade do link de redefinicao de senha |
-| Tecnica | Analise de Valor de Borda |
+| Título | Prazo de validade do link de redefinição de senha |
+| Técnica | Análise de Valor de Borda |
 | Tipo | Teste de Controle de Falha |
-| Referencia | TF30 — Link de redefinicao de senha |
+| Referência | TF30 — Link de redefinição de senha |
 | Requisito | R10 — HU-10 Redefinir senha de membro |
-| Modo de Falha | F30 — Link de redefinicao reutilizado |
-| Responsavel | Jair Ramos Santos |
+| Modo de Falha | F30 — Link de redefinição reutilizado |
+| Responsável | Jair Ramos Santos |
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar se o link de redefinicao de senha expira corretamente apos 1 hora conforme especificado.
+Verificar se o link de redefinição de senha expira corretamente após 1 hora conforme especificado.
 
 ### Valores de Borda
 
 | Limite | Tempo | Resultado Esperado |
 |--------|-------|-------------------|
-| Antes da expiracao | 59 minutos e 59 segundos apos geracao | Link valido |
-| No limite | 60 minutos exatos | Link invalido |
-| Apos expiracao | 61 minutos | Link invalido |
+| Antes da expiração | 59 minutos e 59 segundos após geração | Link válido |
+| No limite | 60 minutos exatos | Link inválido |
+| Após expiração | 61 minutos | Link inválido |
 
 ### Casos de Teste
 
