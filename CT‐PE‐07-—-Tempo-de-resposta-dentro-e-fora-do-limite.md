@@ -1,28 +1,27 @@
-
 **Responsável:** Ana Luiza Rodrigues Machado
 
-| Campo | Descricao |
+| Campo | Descrição |
 |-------|-----------|
 | ID | CT-PE-07 |
-| Titulo | Tempo de resposta dentro e fora do limite de 150ms |
-| Tecnica | Particao de Equivalencia |
+| Título | Tempo de resposta dentro e fora do limite de 150ms |
+| Técnica | Partição de Equivalência |
 | Tipo | Teste de Controle de Falha |
-| Referencia | TF16 — Desempenho das operacoes principais |
-| Requisito | R4 — HU-04 Registrar entrada no diario |
+| Referência | TF16 — Desempenho das operações principais |
+| Requisito | R4 — HU-04 Registrar entrada no diário |
 | Modo de Falha | F16 — Desempenho acima de 150ms |
-| Responsavel | Ana Luiza Rodrigues Machado |
+| Responsável | Ana Luiza Rodrigues Machado |
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar se o sistema responde dentro do limite de 150ms para as operacoes principais.
+Verificar se o sistema responde dentro do limite de 150ms para as operações principais.
 
-### Particoes de Equivalencia
+### Partições de Equivalência
 
 | Classe | Tipo | Tempo | Resultado Esperado |
 |--------|------|-------|-------------------|
-| Classe 1 | Valida | Ate 150ms | Operacao dentro do limite aceitavel |
-| Classe 2 | Invalida | Entre 151ms e 500ms | Operacao fora do limite aceitavel |
-| Classe 3 | Invalida | Acima de 500ms | Timeout ou degradacao critica |
+| Classe 1 | Válida | Até 150ms | Operação dentro do limite aceitável |
+| Classe 2 | Inválida | Entre 151ms e 500ms | Operação fora do limite aceitável |
+| Classe 3 | Inválida | Acima de 500ms | Timeout ou degradação crítica |
 
 ### Casos de Teste
 
@@ -30,4 +29,4 @@ Verificar se o sistema responde dentro do limite de 150ms para as operacoes prin
 |------|-------|--------------------|------------------|--------|
 | 1 | 100ms | Dentro do limite | Dentro do limite | P |
 | 2 | 200ms | Fora do limite | Fora do limite identificado | P |
-| 3 | 600ms | Degradacao critica | Degradacao identificada | P |
+| 3 | 600ms | Degradação crítica | Degradação identificada | P |
