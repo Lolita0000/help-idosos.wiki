@@ -1,4 +1,3 @@
-# CT-PE-07 — Tempo de resposta dentro e fora do limite
 
 **Responsável:** Ana Luiza Rodrigues Machado
 
