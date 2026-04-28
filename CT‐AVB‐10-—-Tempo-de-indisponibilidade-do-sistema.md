@@ -1,0 +1,32 @@
+**Responsável:** Flavio Oliveira Morais Leite
+
+| Campo | Descricao |
+|-------|-----------|
+| ID | CT-AVB-10 |
+| Titulo | Tempo de indisponibilidade do sistema |
+| Tecnica | Analise de Valor de Borda |
+| Tipo | Teste de Controle de Falha |
+| Referencia | TF24 — Monitoramento de disponibilidade |
+| Requisito | R1 — HU-01 Criar workspace |
+| Modo de Falha | F24 — Indisponibilidade acima do limite |
+| Responsavel | Flavio Oliveira Morais Leite |
+| Estado | P — Pendente |
+
+### Objetivo
+Verificar se o sistema respeita o limite de indisponibilidade de 1h45min por ano (SLA de 99.98%).
+
+### Valores de Borda
+
+| Limite | Indisponibilidade | Resultado Esperado |
+|--------|------------------|-------------------|
+| Abaixo do limite anual | 1h44min | Dentro do SLA de 99.98% |
+| No limite | 1h45min | No limite do SLA |
+| Acima do limite | 1h46min | Violacao do SLA |
+
+### Casos de Teste
+
+| Caso | Indisponibilidade | Resultado Esperado | Resultado Obtido | Estado |
+|------|------------------|-------------------|------------------|--------|
+| 1 | 1h44min | Dentro do SLA | A verificar | P |
+| 2 | 1h45min | No limite do SLA | A verificar | P |
+| 3 | 1h46min | Violacao do SLA | A verificar | P |
