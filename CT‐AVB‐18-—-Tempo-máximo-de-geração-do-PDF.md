@@ -1,15 +1,15 @@
 **Responsável:** Maria Sabrina Pinho dos Santos
 
-| Campo | Descricao |
+| Campo | Descrição |
 |-------|-----------|
 | ID | CT-AVB-18 |
-| Titulo | Tempo maximo de geracao do PDF |
-| Tecnica | Analise de Valor de Borda |
+| Título | Tempo máximo de geração do PDF |
+| Técnica | Análise de Valor de Borda |
 | Tipo | Teste de Controle de Falha |
-| Referencia | TF12 — Geracao assincrona de PDF |
+| Referência | TF12 — Geração assíncrona de PDF |
 | Requisito | R9 — HU-09 Gerar PDF |
 | Modo de Falha | F12 — PDF bloqueia a interface |
-| Responsavel | Maria Sabrina Pinho dos Santos |
+| Responsável | Maria Sabrina Pinho dos Santos |
 | Estado | P — Pendente |
 
 ### Valores de Borda
