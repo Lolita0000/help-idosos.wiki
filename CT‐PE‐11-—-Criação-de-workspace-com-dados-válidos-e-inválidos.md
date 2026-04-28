@@ -1,0 +1,34 @@
+**Responsável:** Jair Ramos Santos
+
+| Campo | Descrição |
+|-------|-----------|
+| ID | CT-PE-11 |
+| Título | Criação de workspace com dados válidos e inválidos |
+| Técnica | Partição de Equivalência |
+| Tipo | Teste de Aceite |
+| Referência | T1 — Criar workspace com dados válidos |
+| Requisito | R1 — HU-01 Criar workspace |
+| Modo de Falha | F26 — Workspace sem sujeito acompanhado |
+| Responsável | Jair Ramos Santos |
+| Estado | P — Pendente |
+
+### Objetivo
+Verificar se o sistema cria o workspace corretamente quando todos os campos são preenchidos e bloqueia quando campos obrigatórios estão ausentes.
+
+### Partições de Equivalência
+
+| Classe | Tipo | Dados | Resultado Esperado |
+|--------|------|-------|-------------------|
+| Classe 1 | Válida | Nome e sujeito preenchidos | Workspace criado com sucesso |
+| Classe 2 | Inválida | Nome preenchido sem sujeito | Sistema bloqueia e destaca campo |
+| Classe 3 | Inválida | Sujeito preenchido sem nome | Sistema bloqueia e destaca campo |
+| Classe 4 | Inválida | Todos os campos vazios | Todos os campos destacados |
+
+### Casos de Teste
+
+| Caso | Nome | Sujeito | Resultado Esperado | Resultado Obtido | Estado |
+|------|------|---------|-------------------|------------------|--------|
+| 1 | Cuidados Sr João | Sr João | Workspace criado | Workspace criado | P |
+| 2 | Cuidados Sr João | (vazio) | Campo sujeito destacado | Campo destacado | P |
+| 3 | (vazio) | Sr João | Campo nome destacado | Campo destacado | P |
+| 4 | (vazio) | (vazio) | Ambos os campos destacados | Campos destacados | P |
