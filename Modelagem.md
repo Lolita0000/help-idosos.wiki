@@ -1,3 +1,18 @@
+# Modelagem
+**Projeto:** Elo de Cuidado
+**Grupo:** 10 — UCB 2026
+---
+## 1. Introdução
+Esta página centraliza os links para todas as páginas de modelagem de casos de teste do sistema Elo de Cuidado.
+Os casos de teste foram modelados utilizando três técnicas de teste de caixa preta:
+| Técnica | Sigla | Descrição |
+|---------|-------|-----------|
+| Partição de Equivalência | PE | Divide os dados em classes válidas e inválidas |
+| Análise de Valor de Borda | AVB | Testa os valores nos limites das partições |
+| Tabela de Decisão | TD | Mapeia combinações de condições e ações esperadas |
+Cada integrante é responsável por 6 casos de teste (2 por técnica), totalizando 54 casos no total.
+---
+## 2. Páginas de Modelagem por Integrante
 | Integrante | Casos de Teste |
 |------------|---------------|
 | Pedro Antônio Aires Coelho | [CT-PE-01](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9001-%E2%80%94-Login-com-credenciais-v%C3%A1lidas-e-inv%C3%A1lidas) · [CT-PE-02](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9002-%E2%80%94-Cadastro-com-senha-fraca-e-senha-forte) · [CT-AVB-01](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9001-%E2%80%94-Tamanho-m%C3%ADnimo-e-m%C3%A1ximo-da-senha) · [CT-AVB-02](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9002-%E2%80%94-Tentativas-de-login-antes-do-bloqueio) · [CT-TD-01](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9001-%E2%80%94-Combina%C3%A7%C3%B5es-de-e%E2%80%90mail-e-senha-no-login) · [CT-TD-02](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9002-%E2%80%94-Combina%C3%A7%C3%B5es-de-campos-no-cadastro) |
@@ -9,3 +24,22 @@
 | Derick Rangel Cordeiro de Oliveira | [CT-PE-13](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9013-%E2%80%94-Edi%C3%A7%C3%A3o-de-registro-pelo-autor-e-por-n%C3%A3o-autor) · [CT-PE-14](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9014-%E2%80%94-Exclus%C3%A3o-de-registro-por-autor-admin-e-membro) · [CT-AVB-13](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9013-%E2%80%94-Tamanho-m%C3%A1ximo-do-conte%C3%BAdo-editado) · [CT-AVB-14](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9014-%E2%80%94-Verifica%C3%A7%C3%A3o-do-timestamp-gerado-pelo-servidor) · [CT-TD-13](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9013-%E2%80%94-Combina%C3%A7%C3%B5es-de-autor-e-permiss%C3%A3o-de-edi%C3%A7%C3%A3o) · [CT-TD-14](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9014-%E2%80%94-Combina%C3%A7%C3%B5es-de-papel-e-permiss%C3%A3o-de-exclus%C3%A3o) |
 | Letícia Rodrigues de Souza | [CT-PE-15](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9015-%E2%80%94-Visualiza%C3%A7%C3%A3o-do-hist%C3%B3rico-com-e-sem-registros) · [CT-PE-16](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9016-%E2%80%94-Ingresso-com-convite-v%C3%A1lido-expirado-e-inv%C3%A1lido) · [CT-AVB-15](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9015-%E2%80%94-Limite-de-tentativas-antes-do-bloqueio-por-for%C3%A7a-bruta) · [CT-AVB-16](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9016-%E2%80%94-Tamanho-e-formato-do-c%C3%B3digo-de-convite) · [CT-TD-15](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9015-%E2%80%94-Combina%C3%A7%C3%B5es-de-filtros-no-hist%C3%B3rico) · [CT-TD-16](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9016-%E2%80%94-Combina%C3%A7%C3%B5es-de-estado-do-convite-e-resultado) |
 | Maria Sabrina Pinho dos Santos | [CT-PE-17](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9017-%E2%80%94-Gera%C3%A7%C3%A3o-de-PDF-com-usu%C3%A1rio-autorizado-e-n%C3%A3o-autorizado) · [CT-PE-18](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9018-%E2%80%94-PDF-com-registros-ativos-e-registros-deletados) · [CT-AVB-17](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9017-%E2%80%94-Limite-de-registros-no-relat%C3%B3rio-PDF) · [CT-AVB-18](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9018-%E2%80%94-Tempo-m%C3%A1ximo-de-gera%C3%A7%C3%A3o-do-PDF) · [CT-TD-17](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9017-%E2%80%94-Combina%C3%A7%C3%B5es-de-acesso-de-membro-removido) · [CT-TD-18](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9018-%E2%80%94-Combina%C3%A7%C3%B5es-de-carga-e-desempenho-do-sistema) |
+---
+## 3. Resumo por Técnica
+| Técnica | Quantidade | IDs |
+|---------|-----------|-----|
+| Partição de Equivalência | 18 | CT-PE-01 a CT-PE-18 |
+| Análise de Valor de Borda | 18 | CT-AVB-01 a CT-AVB-18 |
+| Tabela de Decisão | 18 | CT-TD-01 a CT-TD-18 |
+| Total | 54 | — |
+---
+## 4. Resumo por Estado
+| Estado | Quantidade |
+|--------|-----------|
+| P — Pendente | 54 |
+---
+## 5. Referências
+- CARPINETTI, Luiz Cesar Ribeiro. Gestão da qualidade. São Paulo: Atlas, 2016. ISBN 9788597006438.
+- LOZADA, Gisele; AFFONSO, Lígia M. F.; PEZZATTO, Alan T. Sistema de controle da qualidade. Porto Alegre: SAGAH, 2018. ISBN 9788595026155.
+- Documento de Requisitos de Software - Elo de Cuidado, v2.0, 18/04/2026, Grupo 10, UCB.
+- Documento de Arquitetura de Software - Elo de Cuidado, v1.1, 27/03/2026, Grupo 10, UCB.
