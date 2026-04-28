@@ -1,29 +1,29 @@
 **Responsável:** Maria Sabrina Pinho dos Santos
 
-| Campo | Descricao |
+| Campo | Descrição |
 |-------|-----------|
 | ID | CT-PE-18 |
-| Titulo | PDF com registros ativos e registros deletados |
-| Tecnica | Particao de Equivalencia |
+| Título | PDF com registros ativos e registros deletados |
+| Técnica | Partição de Equivalência |
 | Tipo | Teste de Aceite |
-| Referencia | T45 — PDF nao inclui registros excluidos |
+| Referência | T45 — PDF não inclui registros excluídos |
 | Requisito | R9 — HU-09 Gerar PDF |
 | Modo de Falha | F42 — PDF com registros deletados |
-| Responsavel | Maria Sabrina Pinho dos Santos |
+| Responsável | Maria Sabrina Pinho dos Santos |
 | Estado | P — Pendente |
 
-### Particoes de Equivalencia
+### Partições de Equivalência
 
 | Classe | Tipo | Registros | Resultado Esperado |
 |--------|------|-----------|-------------------|
-| Classe 1 | Valida | Apenas registros ativos | PDF com todos os registros ativos |
-| Classe 2 | Valida | Mix de ativos e deletados | PDF apenas com ativos |
-| Classe 3 | Invalida | Apenas registros deletados | PDF nao gerado ou vazio |
+| Classe 1 | Válida | Apenas registros ativos | PDF com todos os registros ativos |
+| Classe 2 | Válida | Mix de ativos e deletados | PDF apenas com ativos |
+| Classe 3 | Inválida | Apenas registros deletados | PDF não gerado ou vazio |
 
 ### Casos de Teste
 
-| Caso | Situacao | Resultado Esperado | Resultado Obtido | Estado |
+| Caso | Situação | Resultado Esperado | Resultado Obtido | Estado |
 |------|----------|--------------------|------------------|--------|
 | 1 | Apenas ativos | PDF com todos os ativos | Correto | P |
-| 2 | Mix de ativos e deletados | PDF apenas com ativos | Deletados excluidos | P |
-| 3 | Apenas deletados | Mensagem de ausencia | Mensagem exibida | P |
+| 2 | Mix de ativos e deletados | PDF apenas com ativos | Deletados excluídos | P |
+| 3 | Apenas deletados | Mensagem de ausência | Mensagem exibida | P |
