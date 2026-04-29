@@ -51,7 +51,7 @@ Estados dos testes:
 | F4 | Sessão não encerrada após logout |
 | F5 | Dados de perfil sem confirmação de senha |
 | F6 | author_id incorreto |
-| F7 | Categoria de entrada invalida |
+| F7 | Categoria de entrada inválida |
 | F8 | Histórico exibe registros deletados |
 | F9 | Filtro por categoria incorreto |
 | F10 | AuditLog incompleto |
@@ -67,11 +67,11 @@ Estados dos testes:
 | F20 | Tempo de carregamento inicial elevado |
 | F21 | Acesso a workspace não autorizado |
 | F22 | Dados de saúde expostos em logs |
-| F23 | Transferência para usuário invalido |
+| F23 | Transferência para usuário inválido |
 | F24 | Indisponibilidade acima do limite |
-| F25 | Vazamento de memoria |
+| F25 | Vazamento de memória |
 | F26 | Workspace sem sujeito acompanhado |
-| F27 | Exclusão física em vez de logica |
+| F27 | Exclusão física em vez de lógica |
 | F28 | LGPD dados incompletos |
 | F29 | Admin exclui conta sem transferir |
 | F30 | Link de redefinição reutilizado |
@@ -80,7 +80,7 @@ Estados dos testes:
 | F33 | Membro comum exclui registro alheio |
 | F34 | Exclusão sem confirmação |
 | F35 | Timestamp manipulado pelo cliente |
-| F36 | Sem bloqueio por forca bruta |
+| F36 | Sem bloqueio por força bruta |
 | F37 | Entradas do sujeito sem destaque visual |
 | F38 | Workspace pessoal sem flag is_subject |
 | F39 | Código de convite expirado aceito |
@@ -481,9 +481,9 @@ Estados dos testes:
 
 ---
 
-## 8. Referencias
+## 8. Referências
 
 - CARPINETTI, Luiz Cesar Ribeiro. Gestão da qualidade. São Paulo: Atlas, 2016. ISBN 9788597006438.
-- LOZADA, Gisele; AFFONSO, Ligia M. F.; PEZZATTO, Alan T. Sistema de controle da qualidade. Porto Alegre: SAGAH, 2018. ISBN 9788595026155.
+- LOZADA, Gisele; AFFONSO, Lígia M. F.; PEZZATTO, Alan T. Sistema de controle da qualidade. Porto Alegre: SAGAH, 2018. ISBN 9788595026155.
 - Documento de Requisitos de Software — Elo de Cuidado, v2.0, 18/04/2026, Grupo 10, UCB.
 - Documento de Arquitetura de Software — Elo de Cuidado, v1.1, 27/03/2026, Grupo 10, UCB.
