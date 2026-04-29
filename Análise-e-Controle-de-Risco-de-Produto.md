@@ -810,14 +810,14 @@ O RPN (Risk Priority Number) é calculado como RPN = S x O x D. Quanto maior o R
 | Modo de Falha | Ausência de bloqueio após múltiplas tentativas de login incorretas |
 | Efeito | Ataque de força bruta e comprometimento de contas de cuidadores |
 | Causa | Lógica de bloqueio não implementada no back-end |
-| Controle de Prevenção | Cenário 3 HU-02 prevê bloqueio de 15 min após 5 tentativas |
+| Controle de Prevenção | Cenário 3 HU-02 prevê bloqueio do login por 30 min após 5 tentativas, com timer resetado a cada nova tentativa durante o bloqueio |
 | Controle de Detecção | Testes manuais de tentativas repetidas |
 | Severidade (S) | 8 |
 | Ocorrência (O) | 4 |
 | Detecção (D) | 4 |
 | RPN | 128 |
 | Risco | ALTO |
-| Ação Recomendada | Implementar contador de tentativas falhas com bloqueio temporário de 15 min e logar evento no AuditLog |
+| Ação Recomendada | Implementar contador de tentativas falhas com bloqueio temporário do login por 30 min, resetando o timer a cada nova tentativa durante o bloqueio, e logar evento no AuditLog |
 | Responsável | Dev Back-end |
 | Prazo | Sprint 1 |
 | RPN Pós-Ação | 32 |
