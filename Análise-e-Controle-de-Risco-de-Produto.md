@@ -873,7 +873,7 @@ O RPN (Risk Priority Number) é calculado como RPN = S x O x D. Quanto maior o R
 | Modo de Falha | Código de convite expirado ou inválido aceito pelo sistema |
 | Efeito | Ingresso não autorizado ao workspace e comprometimento de dados de saúde |
 | Causa | Ausência de verificação do campo expires_at antes de adicionar membro |
-| Controle de Prevenção | RN-004 expiração de 24h e RN-005 reutilização proibida |
+| Controle de Prevenção | RN-004 expiração de 1h e RN-005 reutilização proibida |
 | Controle de Detecção | Testes com códigos expirados e inexistentes (Cenários 2 e 3 HU-03) |
 | Severidade (S) | 8 |
 | Ocorrência (O) | 3 |
