@@ -4,9 +4,9 @@
 
 **RdN3** — Um usuário pode participar de múltiplos workspaces com a mesma conta, assumindo papéis diferentes em cada um. Por exemplo, pode ser administrador no workspace de um familiar e membro em outro.
 
-**RdN4** — O acesso a um workspace só é possível mediante convite. O ingresso ocorre por meio de um código de convite multiuso gerado pelo administrador, com prazo de expiração definido no momento da geração.
+**RdN4** — O acesso a um workspace só é possível mediante convite. O ingresso ocorre por meio de um código de convite multiuso gerado pelo administrador, com prazo de expiração de 1 hora definido no momento da geração.
 
-**RdN5** — Um código de convite expirado não pode ser utilizado para ingresso. O administrador deve gerar um novo código para liberar o acesso.
+**RdN5** — Um código de convite expirado após 1 hora não pode ser utilizado para ingresso. O administrador deve gerar um novo código para liberar o acesso.
 
 **RdN6** — Registros de diário excluídos não são removidos fisicamente do banco de dados. A exclusão é lógica: o registro recebe o status `deleted` e tem o timestamp da exclusão registrado.
 
