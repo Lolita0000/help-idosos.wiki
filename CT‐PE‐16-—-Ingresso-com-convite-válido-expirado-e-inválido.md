@@ -16,14 +16,14 @@
 
 | Classe | Tipo | Código | Resultado Esperado |
 |--------|------|--------|-------------------|
-| Classe 1 | Válida | Código válido e dentro do prazo | Ingresso realizado |
-| Classe 2 | Inválida | Código expirado (mais de 24h) | Mensagem de expiração |
+| Classe 1 | Válida | Código válido e dentro do prazo de 1 hora | Ingresso realizado |
+| Classe 2 | Inválida | Código expirado (mais de 1 hora) | Mensagem de expiração |
 | Classe 3 | Inválida | Código inexistente | Mensagem de código inválido |
 
 ### Casos de Teste
 
 | Caso | Código | Resultado Esperado | Resultado Obtido | Estado |
 |------|--------|--------------------|------------------|--------|
-| 1 | Válido dentro do prazo | Ingresso realizado | Ingresso realizado | P |
-| 2 | Expirado | Mensagem de expiração | Mensagem exibida | P |
+| 1 | Válido dentro do prazo de 1 hora | Ingresso realizado | Ingresso realizado | P |
+| 2 | Expirado (mais de 1 hora) | Mensagem de expiração | Mensagem exibida | P |
 | 3 | Inexistente | Mensagem de inválido | Mensagem exibida | P |
