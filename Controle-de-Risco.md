@@ -364,9 +364,9 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 
 | Campo | Descrição |
 |-------|-----------|
-| Descrição do Teste | Realizar 5 tentativas consecutivas de login com senha incorreta e verificar se a conta é bloqueada por 15 minutos. Após o bloqueio tentar novamente e verificar se o sistema impede o acesso |
+| Descrição do Teste | Realizar 5 tentativas consecutivas de login com senha incorreta e verificar se o login é bloqueado por 30 minutos. Tentar novamente durante o bloqueio e verificar se o timer é resetado para 30 minutos |
 | Tipo de Teste | Teste funcional manual |
-| Critério de Aceitação | Conta bloqueada após 5 tentativas incorretas e desbloqueada automaticamente após 15 minutos |
+| Critério de Aceitação | Login bloqueado após 5 tentativas incorretas por 30 minutos, com timer resetado a cada nova tentativa durante o bloqueio |
 | Referência ao Modo de Falha | Modo de Falha 36 - Sem bloqueio por força bruta (RPN=128) |
 
 ### CT-37 – Teste de Destaque Visual de Entradas do Sujeito
