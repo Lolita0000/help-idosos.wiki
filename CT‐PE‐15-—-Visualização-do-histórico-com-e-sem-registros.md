@@ -28,4 +28,4 @@
 | 1 | Com registros ativos | Lista exibida | Lista exibida | P |
 | 2 | Sem registros | Mensagem de vazio | Mensagem exibida | P |
 | 3 | Registros deletados | Não aparecem | Não exibidos | P |
-| 4 | Não membro | HTTP 401 | HTTP 403 retornado | P |
+| 4 | Não membro | HTTP 401 | HTTP 401 retornado | P |
