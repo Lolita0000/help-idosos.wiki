@@ -19,7 +19,7 @@
 | Classe 1 | Válida | Workspace com registros ativos | Lista de registros exibida |
 | Classe 2 | Válida | Workspace sem registros | Mensagem de histórico vazio |
 | Classe 3 | Inválida | Registro com status deleted | Não aparece no histórico |
-| Classe 4 | Inválida | Usuário não membro | HTTP 403 retornado |
+| Classe 4 | Inválida | Usuário não membro | HTTP 401 retornado |
 
 ### Casos de Teste
 
@@ -28,4 +28,4 @@
 | 1 | Com registros ativos | Lista exibida | Lista exibida | P |
 | 2 | Sem registros | Mensagem de vazio | Mensagem exibida | P |
 | 3 | Registros deletados | Não aparecem | Não exibidos | P |
-| 4 | Não membro | HTTP 403 | HTTP 403 retornado | P |
+| 4 | Não membro | HTTP 401 | HTTP 403 retornado | P |
