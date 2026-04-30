@@ -6,7 +6,7 @@
 ## 1. Introdução
 
 Este documento apresenta a visão geral do projeto Elo de Cuidado, uma aplicação desenvolvida para ajudar famílias a organizarem o acompanhamento da saúde de idosos. 
-
+ 
 A proposta do sistema é funcionar como um diário de saúde compartilhado, no qual diferentes membros de uma família podem registrar observações importantes ao longo do tempo, como sintomas, medicamentos administrados ou acontecimentos relacionados à saúde do familiar acompanhado.
 
 O desenvolvimento deste software surge da necessidade de melhorar a comunicação e a organização entre familiares que dividem a responsabilidade de cuidar de um idoso. Muitas vezes, essas informações ficam espalhadas em conversas, anotações ou na memória das pessoas, o que pode gerar confusão ou esquecimento.
