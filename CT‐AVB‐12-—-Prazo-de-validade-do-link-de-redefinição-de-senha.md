@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar se o link de redefinição de senha expira corretamente após 1 hora conforme especificado.
+Verificar se o link de redefinição de senha expira corretamente após 1 hora conforme especificado. 
 
 ### Valores de Borda
 
