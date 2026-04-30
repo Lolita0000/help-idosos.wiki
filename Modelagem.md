@@ -10,7 +10,7 @@ Os casos de teste foram modelados utilizando três técnicas de teste de caixa p
 | Partição de Equivalência | PE | Divide os dados em classes válidas e inválidas |
 | Análise de Valor de Borda | AVB | Testa os valores nos limites das partições |
 | Tabela de Decisão | TD | Mapeia combinações de condições e ações esperadas |
-Cada integrante é responsável por 6 casos de teste (2 por técnica), totalizando 54 casos no total.
+Cada integrante é responsável por 6 casos de teste (2 por técnica), totalizando 54 casos no total. 
 ---
 ## 2. Páginas de Modelagem por Integrante
 | Integrante | Casos de Teste |
