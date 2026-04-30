@@ -15,12 +15,12 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 
 ---
 
-## Responsável: Pedro Antônio Aires Coelho
+## Responsável: Pedro Antônio Aires Coelho.
 
 ### CT-01 – Teste de Validação do Token JWT
 
 | Campo | Descrição |
-|-------|-----------|
+|-------|----------|
 | Descrição do Teste | Tentar acessar rotas protegidas do sistema sem token de autenticação ou com token expirado e verificar se o sistema retorna erro HTTP 401 e bloqueia o acesso |
 | Tipo de Teste | Teste de segurança manual via Swagger e navegador |
 | Critério de Aceitação | 100% das rotas protegidas devem retornar HTTP 401 quando acessadas sem token válido |
