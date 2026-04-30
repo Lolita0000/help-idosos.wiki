@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar se o sistema gera o PDF dentro do limite de 10 segundos definido na especificação.
+Verificar se o sistema gera o PDF dentro do limite de 10 segundos definido na especificação. 
 
 ### Valores de Borda
 
