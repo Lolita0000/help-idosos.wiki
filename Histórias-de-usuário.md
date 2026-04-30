@@ -12,7 +12,7 @@ Pessoa da família que acompanha a saúde do idoso. Pode visualizar registros e 
 Familiar que foi adicionado ao workspace por meio de um convite. Possui acesso para registrar e consultar informações.
 
 **Cuidador**  
-Profissional responsável pelo cuidado direto do idoso. Registra informações diárias como medicação, humor e observações gerais.
+Profissional responsável pelo cuidado direto do idoso. Registra informações diárias como medicação, humor e observações gerais. 
 
 **Membro do Workspace**  
 Usuário genérico com acesso ao workspace. Pode registrar e editar informações no diário.
