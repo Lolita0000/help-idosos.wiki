@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar o comportamento do sistema nos limites de tamanho do nome do workspace.
+Verificar o comportamento do sistema nos limites de tamanho do nome do workspace. 
 
 ### Valores de Borda
 
