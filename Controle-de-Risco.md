@@ -1,7 +1,7 @@
 # Controle de Risco
 
 **Projeto:** Elo de Cuidado
-**Grupo:** 10 — UCB 2026
+**Grupo:** 10 — UCB 2026 
 
 ---
 
