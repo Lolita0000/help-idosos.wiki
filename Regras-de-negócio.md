@@ -8,7 +8,7 @@
 
 **RdN5** — Um código de convite expirado após 1 hora não pode ser utilizado para ingresso. O administrador deve gerar um novo código para liberar o acesso.
 
-**RdN6** — Registros de diário excluídos não são removidos fisicamente do banco de dados. A exclusão é lógica: o registro recebe o status `deleted` e tem o timestamp da exclusão registrado.
+**RdN6** — Registros de diário excluídos não são removidos fisicamente do banco de dados. A exclusão é lógica: o registro recebe o status `deleted` e tem o timestamp da exclusão registrado. 
 
 **RdN7** — Somente o autor do registro ou o administrador do workspace podem excluir uma entrada do diário.
 
