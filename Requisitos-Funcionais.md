@@ -5,7 +5,7 @@
 ##  ALTA PRIORIDADE
 
 ### RF01 - Autenticação de Usuário
-**Descrição:** O sistema deve permitir a autenticação de usuários por e-mail e senha.  
+**Descrição:** O sistema deve permitir a autenticação de usuários por e-mail e senha.   
 **Classificação:** Funcional  
 **Referência:** RdN: RN-003 | HdU: HU-02  
 
