@@ -7,7 +7,7 @@
 
 ## 1. Introdução
 
-Esta página define o template padrão e as instruções para criação de casos de teste do sistema Elo de Cuidado. Todos os casos de teste documentados na wiki devem seguir este modelo.
+Esta página define o template padrão e as instruções para criação de casos de teste do sistema Elo de Cuidado. Todos os casos de teste documentados na wiki devem seguir este modelo. 
 
 As técnicas de teste de caixa preta utilizadas são:
 
