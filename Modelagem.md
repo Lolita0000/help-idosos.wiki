@@ -33,7 +33,7 @@ Cada integrante é responsável por 6 casos de teste (2 por técnica), totalizan
 | Tabela de Decisão | 18 | CT-TD-01 a CT-TD-18 |
 | Total | 54 | — |
 ---
-## 4. Resumo por Estado
+## 4. Resumo por estado
 | Estado | Quantidade |
 |--------|-----------|
 | P — Pendente | 54 |
