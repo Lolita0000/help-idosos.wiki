@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar se o sistema respeita o limite de indisponibilidade de 1h45min por ano (SLA de 99,98%).
+Verificar se o sistema respeita o limite de indisponibilidade de 1h45min por ano (SLA de 99,98%). 
 
 ### Valores de Borda
 
