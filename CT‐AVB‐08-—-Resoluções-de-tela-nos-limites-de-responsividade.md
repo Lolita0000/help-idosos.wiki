@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar o comportamento da interface nos limites mínimos de resolução de tela suportados.
+Verificar o comportamento da interface nos limites mínimos de resolução de tela suportados. 
 
 ### Valores de Borda
 
