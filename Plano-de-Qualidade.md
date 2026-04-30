@@ -6,7 +6,7 @@
 
 ### 1.1 Adequação funcional
 
-**Justificativa:** o sistema precisa cumprir corretamente o registro de observações, controle de acesso por perfil, geração de PDF e rastreabilidade de ações. Desvios funcionais comprometem a confiança do usuário que depende do app para seus registros médicos e relacionados.
+**Justificativa:** o sistema precisa cumprir corretamente o registro de observações, controle de acesso por perfil, geração de PDF e rastreabilidade de ações. Desvios funcionais comprometem a confiança do usuário que depende do app para seus registros médicos e relacionados. 
 
 | Meta | Critério |
 |---|---|
