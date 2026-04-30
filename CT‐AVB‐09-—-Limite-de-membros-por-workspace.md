@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar o comportamento do sistema nos limites de quantidade de membros por workspace.
+Verificar o comportamento do sistema nos limites de quantidade de membros por workspace. 
 
 ### Valores de Borda
 
