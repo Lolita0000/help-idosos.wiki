@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar o comportamento do sistema exatamente no limite de 150ms de tempo de resposta.
+Verificar o comportamento do sistema exatamente no limite de 150ms de tempo de resposta. 
 
 ### Valores de Borda
 
