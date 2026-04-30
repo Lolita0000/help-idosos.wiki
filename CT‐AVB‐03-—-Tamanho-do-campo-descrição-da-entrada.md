@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar o comportamento do sistema nos limites de tamanho do campo descrição.
+Verificar o comportamento do sistema nos limites de tamanho do campo descrição. 
 
 ### Valores de Borda
 
