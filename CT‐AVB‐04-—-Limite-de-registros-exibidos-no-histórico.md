@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar o comportamento da paginação do histórico nos limites de quantidade de registros.
+Verificar o comportamento da paginação do histórico nos limites de quantidade de registros. 
 
 ### Valores de Borda
 
