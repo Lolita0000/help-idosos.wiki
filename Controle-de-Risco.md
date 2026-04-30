@@ -22,9 +22,9 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 | Campo | Descrição |
 |-------|----------|
 | Descrição do Teste | Tentar acessar rotas protegidas do sistema sem token de autenticação ou com token expirado e verificar se o sistema retorna erro HTTP 401 e bloqueia o acesso |
-| Tipo de Teste | Teste de segurança manual via Swagger e navegador |
-| Critério de Aceitação | 100% das rotas protegidas devem retornar HTTP 401 quando acessadas sem token válido |
-| Referência ao Modo de Falha | Modo de Falha 1 — Token JWT não validado (RPN=81) |
+| Tipo de Teste | Teste de segurança manual via Swagger e navegador. |
+| Critério de Aceitação | 100% das rotas protegidas devem retornar HTTP 401 quando acessadas sem token válido. |
+| Referência ao Modo de Falha | Modo de Falha 1 — Token JWT não validado (RPN=81). |
 
 ### CT-02 – Teste de Cadastro com E-mail Duplicado
 
