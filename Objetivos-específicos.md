@@ -4,7 +4,7 @@
 
 **OE3** — Permitir o ingresso de novos membros em um workspace por meio de código de convite com prazo de expiração.
 
-**OE4** — Permitir o registro de observações de saúde no formato de diário, com categorização por label.
+**OE4** — Permitir o registro de observações de saúde no formato de diário, com categorização por label. 
 
 **OE5** — Permitir a exclusão lógica de registros, mantendo os dados no banco com status de exclusão e data.
 
