@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar se o sistema bloqueia a conta após exatamente 5 tentativas incorretas de login.
+Verificar se o sistema bloqueia a conta após exatamente 5 tentativas incorretas de login. 
 
 ### Valores de Borda
 
