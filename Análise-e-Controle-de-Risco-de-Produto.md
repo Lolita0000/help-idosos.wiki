@@ -4,7 +4,7 @@
 **Grupo:** 10 — UCB 2026
 **Referências:** CARPINETTI (2016); LOZADA; AFFONSO; PEZZATTO (2018)
 
----
+--- 
 
 ## 1. Introdução
 
