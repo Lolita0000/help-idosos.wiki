@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar o comportamento do sistema nos limites do prazo de validade do código de convite (24 horas).
+Verificar o comportamento do sistema nos limites do prazo de validade do código de convite (24 horas). 
 
 ### Valores de Borda
 
