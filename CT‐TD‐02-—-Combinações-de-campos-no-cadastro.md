@@ -6,11 +6,11 @@
 | Título | Combinações de campos no cadastro |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Aceite |
-| Referência | T6 — Cadastrar usuário com dados válidos |
-| Requisito | R2 — HU-02 Cadastrar e autenticar usuário |
-| Modo de Falha | F2 — Cadastro com e-mail duplicado |
+| Referência | T6 - Cadastrar usuário com dados válidos |
+| Requisito | R2 - HU-02 Cadastrar e autenticar usuário |
+| Modo de Falha | F2 - Cadastro com e-mail duplicado |
 | Responsável | Pedro Antônio Aires Coelho |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Objetivo
 Verificar o comportamento do sistema para todas as combinações de preenchimento dos campos de cadastro.
