@@ -6,11 +6,11 @@
 | Título | Combinações de carga e desempenho do sistema |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Controle de Falha |
-| Referência | TF43 — Carga com 1000 usuários simultâneos |
-| Requisito | R4 — HU-04 Registrar entrada no diário |
-| Modo de Falha | F43 — Escalabilidade insuficiente |
+| Referência | TF43 - Carga com 1000 usuários simultâneos |
+| Requisito | R4 - HU-04 Registrar entrada no diário |
+| Modo de Falha | F43 - Escalabilidade insuficiente |
 | Responsável | Maria Sabrina Pinho dos Santos |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Tabela de Decisão
 
