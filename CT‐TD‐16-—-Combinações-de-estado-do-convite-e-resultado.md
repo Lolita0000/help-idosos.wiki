@@ -6,11 +6,11 @@
 | Título | Combinações de estado do convite e resultado de ingresso |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Controle de Falha |
-| Referência | TF39 — Código de convite expirado |
-| Requisito | R3 — HU-03 Entrar por convite |
-| Modo de Falha | F39 — Código de convite expirado aceito |
+| Referência | TF39 - Código de convite expirado |
+| Requisito | R3 - HU-03 Entrar por convite |
+| Modo de Falha | F39 - Código de convite expirado aceito |
 | Responsável | Letícia Rodrigues de Souza |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Tabela de Decisão
 
