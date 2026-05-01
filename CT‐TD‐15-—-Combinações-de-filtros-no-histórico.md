@@ -6,11 +6,11 @@
 | Título | Combinações de filtros no histórico |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Aceite |
-| Referência | T38 — Filtrar histórico por categoria |
-| Requisito | R8 — HU-08 Visualizar histórico |
-| Modo de Falha | F9 — Filtro por categoria incorreto |
+| Referência | T38 - Filtrar histórico por categoria |
+| Requisito | R8 - HU-08 Visualizar histórico |
+| Modo de Falha | F9 - Filtro por categoria incorreto |
 | Responsável | Letícia Rodrigues de Souza |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Tabela de Decisão
 
