@@ -6,11 +6,11 @@
 | Título | Combinações de papel na exclusão de conta LGPD |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Aceite |
-| Referência | T23 — Exclusão bloqueada para admin com membros |
-| Requisito | R5 — HU-05 Solicitar exclusão de dados LGPD |
-| Modo de Falha | F29 — Admin sem transferência |
+| Referência | T23 - Exclusão bloqueada para admin com membros |
+| Requisito | R5 - HU-05 Solicitar exclusão de dados LGPD |
+| Modo de Falha | F29 - Admin sem transferência |
 | Responsável | Jair Ramos Santos |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Objetivo
 Verificar o comportamento do sistema para diferentes combinações de papel de usuário no fluxo de exclusão de conta.
