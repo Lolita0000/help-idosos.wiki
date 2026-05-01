@@ -6,11 +6,11 @@
 | Título | Combinações de papel e permissão de exclusão |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Controle de Falha |
-| Referência | TF33 — Exclusão por membro sem permissão |
-| Requisito | R7 — HU-07 Excluir registro |
-| Modo de Falha | F33 — Membro comum exclui registro alheio |
+| Referência | TF33 - Exclusão por membro sem permissão |
+| Requisito | R7 - HU-07 Excluir registro |
+| Modo de Falha | F33 - Membro comum exclui registro alheio |
 | Responsável | Derick Rangel Cordeiro de Oliveira |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Tabela de Decisão
 
