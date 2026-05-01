@@ -6,11 +6,11 @@
 | Título | Combinações de papel e permissão de acesso ao workspace |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Controle de Falha |
-| Referência | TF21 — Acesso a workspace não autorizado |
-| Requisito | R1 — HU-01 Criar workspace |
-| Modo de Falha | F21 — Acesso a workspace não autorizado |
+| Referência | TF21 - Acesso a workspace não autorizado |
+| Requisito | R1 - HU-01 Criar workspace |
+| Modo de Falha | F21 - Acesso a workspace não autorizado |
 | Responsável | Flavio Oliveira Morais Leite |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Objetivo
 Verificar todas as combinações de papel de usuário e resultado de acesso ao workspace.
