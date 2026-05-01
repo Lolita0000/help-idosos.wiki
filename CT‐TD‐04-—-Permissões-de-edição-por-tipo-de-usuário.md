@@ -6,11 +6,11 @@
 | Título | Permissões de edição por tipo de usuário |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Controle de Falha |
-| Referência | TF10 — Registro no AuditLog |
-| Requisito | R6 — HU-06 Editar registro |
-| Modo de Falha | F10 — AuditLog incompleto |
+| Referência | TF10 - Registro no AuditLog |
+| Requisito | R6 - HU-06 Editar registro |
+| Modo de Falha | F10 - AuditLog incompleto |
 | Responsável | Gabriel Eduardo Barbosa da Silva |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Tabela de Decisão
 
