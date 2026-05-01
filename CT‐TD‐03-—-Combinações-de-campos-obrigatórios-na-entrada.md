@@ -6,11 +6,11 @@
 | Título | Combinações de campos obrigatórios na entrada do diário |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Aceite |
-| Referência | T17 — Registrar entrada sem campos obrigatórios |
-| Requisito | R4 — HU-04 Registrar entrada no diário |
-| Modo de Falha | F40 — Entrada com campos em branco |
+| Referência | T17 - Registrar entrada sem campos obrigatórios |
+| Requisito | R4 - HU-04 Registrar entrada no diário |
+| Modo de Falha | F40 - Entrada com campos em branco |
 | Responsável | Gabriel Eduardo Barbosa da Silva |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Tabela de Decisão
 
