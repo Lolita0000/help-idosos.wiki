@@ -6,11 +6,11 @@
 | Título | Combinações de autor e permissão de edição |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Controle de Falha |
-| Referência | TF31 — Edição por não-autor |
-| Requisito | R6 — HU-06 Editar registro |
-| Modo de Falha | F31 — Edição por não-autor |
+| Referência | TF31 - Edição por não-autor |
+| Requisito | R6 - HU-06 Editar registro |
+| Modo de Falha | F31 - Edição por não-autor |
 | Responsável | Derick Rangel Cordeiro de Oliveira |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Tabela de Decisão
 
