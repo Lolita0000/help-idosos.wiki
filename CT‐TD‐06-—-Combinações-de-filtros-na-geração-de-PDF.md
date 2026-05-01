@@ -6,11 +6,11 @@
 | Título | Combinações de filtros na geração de PDF |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Aceite |
-| Referência | T43 — PDF disponibilizado para download |
-| Requisito | R9 — HU-09 Gerar PDF |
-| Modo de Falha | F11 — PDF com dados de workspace errado |
+| Referência | T43 - PDF disponibilizado para download |
+| Requisito | R9 - HU-09 Gerar PDF |
+| Modo de Falha | F11 - PDF com dados de workspace errado |
 | Responsável | Anna Julia Curcio Marques |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Objetivo
 Verificar o comportamento do sistema para todas as combinações de filtros e condições na geração do relatório PDF.
