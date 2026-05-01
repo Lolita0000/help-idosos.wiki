@@ -6,11 +6,11 @@
 | Título | Combinações de e-mail e senha no login |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Aceite |
-| Referência | T7 — Login com credenciais válidas |
-| Requisito | R2 — HU-02 Cadastrar e autenticar usuário |
-| Modo de Falha | F1 — Token JWT não validado |
+| Referência | T7 - Login com credenciais válidas |
+| Requisito | R2 - HU-02 Cadastrar e autenticar usuário |
+| Modo de Falha | F1 - Token JWT não validado |
 | Responsável | Pedro Antônio Aires Coelho |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Objetivo
 Verificar todas as combinações possíveis de e-mail e senha no processo de login.
