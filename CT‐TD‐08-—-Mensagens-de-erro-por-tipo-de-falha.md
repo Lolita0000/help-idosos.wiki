@@ -6,11 +6,11 @@
 | Título | Mensagens de erro por tipo de falha |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Controle de Falha |
-| Referência | TF19 — Mensagens de erro ao usuário |
-| Requisito | R4 — HU-04 Registrar entrada no diário |
-| Modo de Falha | F19 — Mensagens de erro genéricas |
+| Referência | TF19 - Mensagens de erro ao usuário |
+| Requisito | R4 - HU-04 Registrar entrada no diário |
+| Modo de Falha | F19 - Mensagens de erro genéricas |
 | Responsável | Ana Luiza Rodrigues Machado |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Objetivo
 Verificar se o sistema exibe mensagens de erro específicas e orientativas para cada tipo de falha.
