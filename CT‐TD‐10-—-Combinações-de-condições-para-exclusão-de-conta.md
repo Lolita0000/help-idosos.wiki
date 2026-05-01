@@ -6,11 +6,11 @@
 | Título | Combinações de condições para exclusão de conta |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Aceite |
-| Referência | T21 — Solicitar exclusão de dados com confirmação |
-| Requisito | R5 — HU-05 Solicitar exclusão de dados LGPD |
-| Modo de Falha | F28 — LGPD dados incompletos |
+| Referência | T21 - Solicitar exclusão de dados com confirmação |
+| Requisito | R5 - HU-05 Solicitar exclusão de dados LGPD |
+| Modo de Falha | F28 - LGPD dados incompletos |
 | Responsável | Flavio Oliveira Morais Leite |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Objetivo
 Verificar todas as combinações de condições que afetam o fluxo de exclusão de conta.
