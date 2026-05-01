@@ -13,7 +13,7 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar o comportamento do sistema nos limites de tamanho de senha aceitos. 
+Verificar o comportamento do sistema nos limites de tamanho de senha aceitos
 
 ### Valores de Borda
 
