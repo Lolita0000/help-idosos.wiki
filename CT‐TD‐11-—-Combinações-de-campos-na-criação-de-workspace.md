@@ -6,11 +6,11 @@
 | Título | Combinações de campos na criação de workspace |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Aceite |
-| Referência | T2 — Criar workspace sem sujeito |
-| Requisito | R1 — HU-01 Criar workspace |
-| Modo de Falha | F26 — Workspace sem sujeito acompanhado |
+| Referência | T2 - Criar workspace sem sujeito |
+| Requisito | R1 - HU-01 Criar workspace |
+| Modo de Falha | F26 - Workspace sem sujeito acompanhado |
 | Responsável | Jair Ramos Santos |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Objetivo
 Verificar o comportamento do sistema para todas as combinações de preenchimento dos campos obrigatórios na criação do workspace.
