@@ -6,11 +6,11 @@
 | Título | Combinações de validade do código de convite |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Aceite |
-| Referência | T12 — Ingressar com convite expirado |
-| Requisito | R3 — HU-03 Entrar por convite |
-| Modo de Falha | F14 — Convite gerado por não-admin |
+| Referência | T12 - Ingressar com convite expirado |
+| Requisito | R3 - HU-03 Entrar por convite |
+| Modo de Falha | F14 - Convite gerado por não-admin |
 | Responsável | Anna Julia Curcio Marques |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Objetivo
 Verificar todas as combinações possíveis de estado do código de convite e o resultado esperado do sistema.
