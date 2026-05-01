@@ -6,11 +6,11 @@
 | Título | Combinações de acesso de membro removido |
 | Técnica | Tabela de Decisão |
 | Tipo | Teste de Controle de Falha |
-| Referência | TF41 — Acesso de membro removido |
-| Requisito | R1 — HU-01 Criar workspace |
-| Modo de Falha | F41 — Membro removido acessa workspace |
+| Referência | TF41 - Acesso de membro removido |
+| Requisito | R1 - HU-01 Criar workspace |
+| Modo de Falha | F41 - Membro removido acessa workspace |
 | Responsável | Maria Sabrina Pinho dos Santos |
-| Estado | P — Pendente |
+| Estado | P - Pendente |
 
 ### Tabela de Decisão
 
