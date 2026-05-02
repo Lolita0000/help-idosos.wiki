@@ -409,20 +409,20 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 
 ## Responsável: Maria Sabrina Pinho dos Santos
 
-### CT-41 – Teste de Acesso de Membro Removido
+### CT-41 - Teste de Acesso de Membro Removido
+
+| Campo | Descrição |
+|-------|----------|
+| Descrição do Teste | Remover um membro do workspace e em seguida usar o token JWT desse membro para tentar acessar os dados do workspace via Swagger e verificar se o sistema bloqueia o acesso | 
+| Tipo de Teste | Teste de controle de acesso via Swagger | 
+| Critério de Aceitação | Membro removido não deve conseguir acessar nenhum dado do workspace após a remoção. | 
+| Referência ao Modo de Falha | Modo de Falha 41 - Membro removido acessa workspace (RPN=81) | 
+
+### CT- 42 – Teste de PDF sem Registros Deletados.
 
 | Campo | Descrição |
 |-------|-----------|
-| Descrição do Teste | Remover um membro do workspace e em seguida usar o token JWT desse membro para tentar acessar os dados do workspace via Swagger e verificar se o sistema bloqueia o acesso |
-| Tipo de Teste | Teste de controle de acesso via Swagger |
-| Critério de Aceitação | Membro removido não deve conseguir acessar nenhum dado do workspace após a remoção |
-| Referência ao Modo de Falha | Modo de Falha 41 - Membro removido acessa workspace (RPN=81) |
-
-### CT-42 – Teste de PDF sem Registros Deletados
-
-| Campo | Descrição |
-|-------|-----------|
-| Descrição do Teste | Excluir alguns registros do workspace e em seguida gerar o relatório PDF. Verificar se os registros excluídos não aparecem no PDF gerado |
+| Descrição do Teste | Excluir alguns registros do workspace e em seguida gerar o relatório PDF. Verificar se os registros excluídos não aparecem no PDF gerado. |
 | Tipo de Teste | Teste funcional manual |
 | Critério de Aceitação | Registros com status deleted não devem aparecer em nenhum relatório PDF gerado |
 | Referência ao Modo de Falha | Modo de Falha 42 - PDF com registros deletados (RPN=63) |
@@ -431,43 +431,41 @@ Esta página descreve as ações de controle baseadas em testes definidas a part
 
 | Campo | Descrição |
 |-------|-----------|
-| Descrição do Teste | Simular 1000 acessos simultâneos ao sistema usando ferramenta de teste de carga e verificar se o tempo de resposta permanece dentro do limite definido no RNF-001 e se o sistema não apresenta erros ou quedas |
-| Tipo de Teste | Teste de carga e escalabilidade |
-| Critério de Aceitação | Sistema mantém tempo de resposta dentro do limite com até 1000 usuários simultâneos sem erros |
-| Referência ao Modo de Falha | Modo de Falha 43 - Escalabilidade insuficiente (RPN=112) |
+| Descrição do Teste | Simular 1000 acessos simultâneos ao sistema usando ferramenta de teste de carga e verificar se o tempo de resposta permanece dentro do limite definido no RNF-001 e se o sistema não apresenta erros ou quedas. |
+| Tipo de Teste | Teste de carga e escalabilidade. |
+| Critério de Aceitação | Sistema mantém tempo de resposta dentro do limite com até 1000 usuários simultâneos sem erros. |
+| Referência ao Modo de Falha | Modo de Falha 43 - Escalabilidade insuficiente (RPN=112) | 
 
-### CT-44 – Teste de Feedback de Erro de Validação ao Usuário
+### CT-44 – Teste de Feedback de Erro de Validação ao Usuário     
 
-| Campo | Descrição |
-|-------|-----------|
-| Descrição do Teste | Provocar erros de validação no back-end e verificar se o front-end exibe mensagem de erro específica e compreensível para o usuário em vez de exibir mensagem genérica ou nenhuma mensagem |
+| Campo | Descrição |             
+|-------|-----------|        
+| Descrição do Teste | Provocar erros de validação no back-end e verificar se o front-end exibe mensagem de erro específica e compreensível para o usuário em vez de exibir mensagem genérica ou nenhuma mensagem. |
 | Tipo de Teste | Teste de usabilidade manual |
 | Critério de Aceitação | Todo erro de validação da API deve ser traduzido em mensagem clara e orientativa para o usuário no front-end |
-| Referência ao Modo de Falha | Modo de Falha 44 - Erro de validação sem feedback (RPN=72) |
+| Referência ao Modo de Falha | Modo de Falha 44 - Erro de validação sem feedback (RPN=72) |              
 
-### CT-45 – Teste de Backup Automático do Banco de Dados
+### CT-45 – Teste de Backup Automático do Banco de Dados              
 
-| Campo | Descrição |
+| Campo | Descrição |              
 |-------|-----------|
-| Descrição do Teste | Verificar se a rotina de backup automático do MariaDB está configurada e funcionando. Simular perda de dados e testar se o sistema consegue ser restaurado a partir do backup mais recente |
-| Tipo de Teste | Teste de infraestrutura e recuperação de desastres |
-| Critério de Aceitação | Backup automático deve ser gerado periodicamente e permitir restauração completa dos dados |
-| Referência ao Modo de Falha | Modo de Falha 45 - Backup automático não configurado (RPN=135) |
-
----
+| Descrição do Teste | Verificar se a rotina de backup automático do MariaDB está configurada e funcionando. Simular perda de dados e testar se o sistema consegue ser restaurado a partir do backup mais recente |           
+| Tipo de Teste | Teste de infraestrutura e recuperação de desastres |                         
+| Critério de Aceitação | Backup automático deve ser gerado periodicamente e permitir restauração completa dos dados. |
+| Referência ao Modo de Falha | Modo de Falha 45 - Backup automático não configurado (RPN=135) | 
 
 ## 3. Resumo das Ações de Controle
 
 | Código | Responsável | Teste | Modo de Falha Controlado | RPN |
-|--------|-------------|-------|--------------------------|-----|
-| CT-01 | Pedro | Validação do Token JWT | 1 — Token JWT não validado | 81 |
+|--------|-------------|-------|----------------------------|-----|
+| CT-01 | Pedro | Validação do Token JWT | 1 — Token JWT não validado | 81 | 
 | CT-02 | Pedro | Cadastro com e-mail duplicado | 2 — Cadastro com e-mail duplicado | 84 |
-| CT-03 | Pedro | Senha fraca no cadastro | 3 — Senha fraca aceita | 140 |
-| CT-04 | Pedro | Token após logout | 4 — Sessão não encerrada após logout | 128 |
-| CT-05 | Pedro | Alteração de dados sem confirmação | 5 — Dados de perfil sem confirmação | 84 |
+| CT-03 | Pedro | Senha fraca no cadastro | 3 — Senha fraca aceita | 140 | 
+| CT-04 | Pedro | Token após logout | 4 — Sessão não encerrada após logout. | 128 |
+| CT-05 | Pedro | Alteração de dados sem confirmação | 5 — Dados de perfil sem confirmação. | 84 |
 | CT-06 | Gabriel | Autoria do registro | 6 — author_id incorreto | 72 |
 | CT-07 | Gabriel | Categoria inválida na entrada | 7 — Categoria de entrada inválida | 54 |
-| CT-08 | Gabriel | Registros deletados no histórico | 8 — Histórico exibe registros deletados | 42 |
+| CT-08 | Gabriel | Registros deletados no histórico | 8 — Histórico exibe registros deletados. | 42 |
 | CT-09 | Gabriel | Filtro por categoria | 9 — Filtro por categoria incorreto | 36 |
 | CT-10 | Gabriel | Registro no AuditLog | 10 — AuditLog incompleto | 128 |
 | CT-11 | Anna | PDF com dados corretos | 11 — PDF com dados errados | 54 |
