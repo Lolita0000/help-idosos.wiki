@@ -15,7 +15,7 @@
 ### Objetivo
 Verificar se a interface do sistema se adapta corretamente a diferentes resoluções de tela.
 
-### Partições de Equivalência
+### Partições de Equivalência:
 
 | Classe | Tipo | Resolução | Resultado Esperado |
 |--------|------|-----------|-------------------|
