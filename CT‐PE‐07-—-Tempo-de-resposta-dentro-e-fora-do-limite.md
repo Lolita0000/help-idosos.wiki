@@ -12,7 +12,7 @@
 | Responsável | Ana Luiza Rodrigues Machado |
 | Estado | P — Pendente |
 
-### Objetivo
+### Objetivo:
 Verificar se o sistema responde dentro do limite de 150ms para as operações principais.
 
 ### Partições de Equivalência
