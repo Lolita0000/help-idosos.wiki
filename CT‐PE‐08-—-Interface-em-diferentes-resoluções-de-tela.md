@@ -24,7 +24,7 @@ Verificar se a interface do sistema se adapta corretamente a diferentes resoluç
 | Classe 3 | Válida | 360x640 (mobile) | Interface responsiva |
 | Classe 4 | Inválida | Abaixo de 320px | Interface pode ter problemas |
 
-### Casos de Teste
+### Casos de Teste:
 
 | Caso | Resolução | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-------------------|------------------|--------|
