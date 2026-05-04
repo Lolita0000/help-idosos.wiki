@@ -12,10 +12,10 @@
 | Responsável | Ana Luiza Rodrigues Machado |
 | Estado | P — Pendente |
 
-### Objetivo
+### Objetivo:
 Verificar o comportamento da interface nos limites mínimos de resolução de tela suportados. 
 
-### Valores de Borda
+### Valores de Borda:
 
 | Limite | Resolução | Resultado Esperado |
 |--------|-----------|-------------------|
