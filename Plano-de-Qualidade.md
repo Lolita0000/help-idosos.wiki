@@ -83,11 +83,11 @@
 
 ### 2.1 Adequação funcional
 
-**Métricas:** percentual de histórias de usuário implementadas; ausência de comportamento divergente das regras documentadas.
+**Métricas:** percentual de histórias de usuário implementadas corretamente; percentual de casos de teste aprovados sem divergência em relação às regras de negócio documentadas; quantidade de funcionalidades rastreáveis aos requisitos definidos no escopo do projeto.
 
-**Procedimento:** execução de testes manuais baseados nas histórias de usuário definidas, verificando se cada critério de aceitação é satisfeito. O registro dos resultados será através de um checklist vinculado à documentação.
+**Procedimento:** execução de testes manuais baseados nas histórias de usuário e critérios de aceitação definidos na documentação do projeto. Cada funcionalidade será validada individualmente, verificando se o comportamento observado corresponde às regras de negócio especificadas. Os resultados serão registrados em checklist vinculado às histórias de usuário e aos requisitos do sistema.
 
-**Forma de medição:** cada fluxo principal do sistema será executado múltiplas vezes em ambiente controlado. Será contabilizada a quantidade de histórias de usuário implementadas corretamente, o número de testes aprovados e a quantidade de funcionalidades associadas aos requisitos definidos no escopo do projeto. Os resultados serão avaliados em percentual sobre o total de funcionalidades planejadas.
+**Forma de medição:** os fluxos principais do sistema serão executados múltiplas vezes em ambiente controlado. Será contabilizada a quantidade de histórias de usuário implementadas corretamente, o número de casos de teste aprovados e a quantidade de funcionalidades associadas aos requisitos previstos no escopo. Os resultados serão calculados em percentual sobre o total de funcionalidades planejadas.
 
 **Critério de aprovação:**
 
@@ -99,13 +99,11 @@
 
 ###  2.2 Segurança
 
-**Metricas:** cobertura dos fluxos de autenticação e autorização por testes; presença de registros em `AuditLog` para ações sensíveis.
+**Métricas:** percentual de cobertura dos fluxos de autenticação e autorização por testes; quantidade de tentativas de acesso indevido corretamente bloqueadas; percentual de ações sensíveis registradas no AuditLog.
 
-**Procedimento:** testes manuais de acesso indevido (como por exemplo um membro tentando acessar um workspace do qual não faz parte); verificação de registros de auditoria após operações sensíveis; revisão de código focada em endpoints sem autenticação.
+**Procedimento:** realização de testes manuais de acesso indevido, como tentativas de um membro acessar um workspace do qual não faz parte, acesso a endpoints protegidos sem autenticação válida e execução de operações sem permissão adequada. Após operações sensíveis, será realizada verificação da existência de registros correspondentes no AuditLog. Também será feita revisão de código focada em endpoints protegidos e validações de autenticação.
 
-**Método recomendável mas inviável no contexto do projeto:** realização de *penetration testing* por um profissional especializado.
-
-**Forma de medição:** cada fluxo sensível será executado ao menos 5 vezes em ambiente controlado. Será contabilizada a quantidade de acessos indevidos corretamente bloqueados e a quantidade de ações registradas em auditoria. O resultado será calculado em percentual sobre o total de testes executados.
+**Forma de medição:** cada fluxo sensível será executado ao menos 5 vezes em ambiente controlado. Será contabilizada a quantidade de acessos indevidos corretamente bloqueados e a quantidade de ações registradas em auditoria. Os resultados serão calculados em percentual sobre o total de testes executados.
 
 **Critério de aprovação:**
 
@@ -113,45 +111,37 @@
 - 100% das ações sensíveis devem possuir registro correspondente no AuditLog;
 - nenhum endpoint protegido deve permitir acesso sem autenticação válida.
 
+**Método recomendável mas inviável no contexto do projeto:** realização de penetration testing por profissional especializado em segurança da informação.
+
 ---
 
 ### 2.3 Manutenibilidade
 
-**Métricas:** cobertura de testes unitários nos serviços de backend; aderência
-à separação de camadas identificável por revisão de código.
+**Métricas:** percentual de cobertura de testes unitários nos serviços de backend; quantidade de violações identificadas na separação de camadas durante revisão de código; impacto de alterações simples na estrutura do sistema.
 
-**Ferramentas:** xUnit para testes unitários no ASP.NET; revisão de código via
-pull requests com ao menos um aprovador antes do merge.
+**Ferramentas:** xUnit para testes unitários no ASP.NET; revisão de código via pull requests com ao menos um aprovador antes do merge.
 
-**Método recomendável mas inviável no contexto do projeto:** análise estática
-automatizada de métricas de código (complexidade ciclomática, acoplamento,
-coesão) com ferramentas como SonarQube integradas ao pipeline de CI/CD.
+**Procedimento:** execução automatizada dos testes unitários para cálculo da cobertura dos serviços de backend e realização de revisões manuais do código-fonte para validação da organização arquitetural do sistema. Durante as revisões será verificado se os componentes permanecem corretamente separados entre as camadas controller, service e repository.
 
-**Forma de medição:** a cobertura será medida através dos relatórios gerados pela ferramenta de testes unitários, calculando o percentual de métodos e serviços executados durante os testes. A aderência arquitetural será validada por revisão manual do código-fonte, contabilizando possíveis violações da separação de responsabilidades entre camadas.
+**Forma de medição:** a cobertura será medida através dos relatórios gerados pela ferramenta de testes unitários, calculando o percentual de métodos e serviços executados durante os testes. A aderência arquitetural será validada por inspeção manual do código-fonte, contabilizando possíveis violações da separação de responsabilidades entre camadas. Também será observado o impacto estrutural necessário para implementação de alterações simples, como adição de novos labels de entry.
 
 **Critério de aprovação:**
 
 - cobertura mínima de 85% dos serviços de backend por testes unitários;
 - ausência de violações críticas da arquitetura em camadas;
-- alterações simples, como adição de novos labels de entry, realizadas sem necessidade de modificação extensa em múltiplos arquivos.
+- alterações simples realizadas sem necessidade de modificação extensa em múltiplos arquivos.
+
+**Método recomendável mas inviável no contexto do projeto:** análise estática automatizada de métricas de código, como complexidade ciclomática, acoplamento e coesão, utilizando ferramentas como SonarQube integradas ao pipeline de CI/CD.
 
 ---
 
 ### 2.4 Usabilidade
 
-**Métricas:** tempo para completar fluxos principais; taxa de erro em primeira
-tentativa.
+**Métricas:** tempo necessário para completar os fluxos principais; taxa de erros cometidos na primeira tentativa; percentual de usuários que conseguem concluir as tarefas sem auxílio externo.
 
-**Procedimento:** sessões de teste com usuários reais, observando a execução
-dos fluxos de criação de workspace, ingresso via código e registro de entry.
-Coleta informal de feedback.
+**Procedimento:** realização de sessões de teste com usuários reais, observando a execução dos fluxos de criação de workspace, ingresso via código e registro de entry. Durante os testes serão registrados o tempo necessário para conclusão das tarefas, os erros cometidos pelos participantes e dificuldades identificadas durante a utilização do sistema. Também será realizada coleta informal de feedback sobre clareza da interface e facilidade de uso.
 
-**Método recomendável mas inviável no contexto do projeto:** testes de usabilidade
-formais com protocolo *think aloud* aplicados com amostra representativa do
-público alvo, incluindo idosos, com análise quantitativa de métricas de
-eficiência e satisfação via escala SUS (*System Usability Scale*).
-
-**Forma de medição:** cada participante executará os fluxos principais individualmente em ambiente controlado. O tempo será medido manualmente com cronômetro desde o início até a conclusão da tarefa. Será contabilizada a quantidade de erros cometidos e a necessidade de auxílio externo durante a execução.
+**Forma de medição:** cada participante executará os fluxos principais individualmente em ambiente controlado. O tempo será medido manualmente com cronômetro desde o início até a conclusão de cada tarefa. Será contabilizada a quantidade de erros cometidos, tentativas necessárias para conclusão dos fluxos e necessidade de auxílio externo durante a execução.
 
 **Critério de aprovação:**
 
@@ -159,20 +149,15 @@ eficiência e satisfação via escala SUS (*System Usability Scale*).
 - pelo menos 90% dos participantes devem concluir os fluxos principais sem auxílio externo na segunda tentativa;
 - 100% dos formulários críticos devem impedir envio com campos obrigatórios vazios.
 
+**Método recomendável mas inviável no contexto do projeto:** testes de usabilidade formais utilizando protocolo think aloud com amostra representativa do público alvo, incluindo idosos, acompanhados de análise quantitativa de eficiência, eficácia e satisfação através da escala SUS (System Usability Scale).
+
 ---
 
 ### 2.5 Confiabilidade
 
-**Métricas:** número de falhas críticas identificadas em validação; comportamento
-do sistema após reinicialização dos containers.
+**Métricas:** número de falhas críticas identificadas durante validação; percentual de dados preservados após reinicialização dos containers; persistência correta de registros de auditoria e soft deletes.
 
-**Procedimento:** execução dos fluxos principais repetidamente em ambiente
-Dockerizado, verificando a consistência dos dados após reinicialização. Validação
-de que soft deletes e registros de auditoria persistem corretamente.
-
-**Método recomendável mas inviável no contexto do projeto:** testes de carga e
-*chaos engineering* simulando falhas de infra (queda de container,
-indisponibilidade do banco) para validar comportamento de recuperação.
+**Procedimento:** execução repetida dos fluxos principais do sistema em ambiente Dockerizado, incluindo autenticação, criação de workspace, registro de entry, edição e remoção lógica de dados. Após as operações, os containers serão reinicializados para verificação da consistência e persistência das informações armazenadas.
 
 **Forma de medição:** os fluxos principais serão executados múltiplas vezes em ambiente controlado. Após cada reinicialização dos containers, será verificado se os dados previamente persistidos permanecem íntegros no banco de dados, incluindo registros de auditoria e soft deletes. Também será contabilizada a ocorrência de falhas críticas que impeçam a continuidade normal do sistema.
 
@@ -181,6 +166,8 @@ indisponibilidade do banco) para validar comportamento de recuperação.
 - ausência de falhas críticas nos fluxos principais durante os testes de validação;
 - 100% dos dados confirmados pelo backend preservados após reinicialização dos containers;
 - registros de auditoria e soft deletes persistindo corretamente após reinicialização do ambiente.
+
+**Método recomendável mas inviável no contexto do projeto:** testes de carga e chaos engineering simulando falhas de infraestrutura, como queda de containers e indisponibilidade do banco de dados, para validação do comportamento de recuperação do sistema.
 
 ---
 
