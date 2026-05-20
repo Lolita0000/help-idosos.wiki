@@ -87,6 +87,14 @@
 
 **Procedimento:** execução de testes manuais baseados nas histórias de usuário definidas, verificando se cada critério de aceitação é satisfeito. O registro dos resultados será através de um checklist vinculado à documentação.
 
+**Forma de medição:** cada fluxo principal do sistema será executado múltiplas vezes em ambiente controlado. Será contabilizada a quantidade de histórias de usuário implementadas corretamente, o número de testes aprovados e a quantidade de funcionalidades associadas aos requisitos definidos no escopo do projeto. Os resultados serão avaliados em percentual sobre o total de funcionalidades planejadas.
+
+**Critério de aprovação:**
+
+- 100% das histórias de usuário previstas implementadas e verificáveis;
+- pelo menos 95% dos casos de teste executados sem divergência em relação às regras de negócio documentadas;
+- 100% das funcionalidades implementadas rastreáveis aos requisitos definidos no escopo.
+
 ---
 
 ###  2.2 Segurança
