@@ -11,8 +11,8 @@
 | Meta | Critério |
 |---|---|
 | Completude funcional | 100% das histórias de usuário definidas implementadas e verificáveis |
-| Correção funcional | ausência de comportamentos divergentes das regras de negócio documentadas |
-| Adequação funcional | nenhuma funcionalidade implementada fora do escopo definido |
+| Correção funcional | 95% dos casos de teste executados sem comportamento divergente das regras de negócio documentadas |
+| Adequação funcional | 100% das funcionalidades implementadas rastreáveis a um requisito definido no escopo |
 
 ---
 
