@@ -126,6 +126,7 @@ ENTÃO o sistema atualiza a senha
 
 **Critério de Aceitação (Gherkin):**  
 DADO que o usuário está autenticado e deseja excluir sua conta permanentemente
+
 QUANDO confirma a ação  
 ENTÃO o sistema remove todos os dados  
 
