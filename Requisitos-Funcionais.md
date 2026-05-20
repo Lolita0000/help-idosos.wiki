@@ -139,7 +139,7 @@ ENTÃO o sistema remove todos os dados
 **Referência:** RdN: AuditLog | HdU: HU-11  
 
 **Critério de Aceitação (Gherkin):**  
-DADO que uma ação é realizada  
+DADO que o usuário está autenticado no sistema e possui permissão para realizar ações sensíveis  
 QUANDO ocorre edição ou exclusão  
 ENTÃO o sistema registra usuário, ação e data  
 
