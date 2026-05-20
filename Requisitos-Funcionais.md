@@ -140,6 +140,7 @@ ENTÃO o sistema remove todos os dados
 
 **Critério de Aceitação (Gherkin):**  
 DADO que o usuário está autenticado e realiza uma ação sensível no sistema
+
 QUANDO ocorre edição ou exclusão  
 ENTÃO o sistema registra usuário, ação e data  
 
