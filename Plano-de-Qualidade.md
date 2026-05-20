@@ -97,6 +97,14 @@
 
 **Método recomendável mas inviável no contexto do projeto:** realização de *penetration testing* por um profissional especializado.
 
+**Forma de medição:** cada fluxo sensível será executado ao menos 5 vezes em ambiente controlado. Será contabilizada a quantidade de acessos indevidos corretamente bloqueados e a quantidade de ações registradas em auditoria. O resultado será calculado em percentual sobre o total de testes executados.
+
+**Critério de aprovação:**
+
+- 100% das tentativas de acesso indevido devem retornar erro de autorização ou autenticação;
+- 100% das ações sensíveis devem possuir registro correspondente no AuditLog;
+- nenhum endpoint protegido deve permitir acesso sem autenticação válida.
+
 ---
 
 ### 2.3 Manutenibilidade
