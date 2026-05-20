@@ -119,6 +119,14 @@ pull requests com ao menos um aprovador antes do merge.
 automatizada de métricas de código (complexidade ciclomática, acoplamento,
 coesão) com ferramentas como SonarQube integradas ao pipeline de CI/CD.
 
+**Forma de medição:** a cobertura será medida através dos relatórios gerados pela ferramenta de testes unitários, calculando o percentual de métodos e serviços executados durante os testes. A aderência arquitetural será validada por revisão manual do código-fonte, contabilizando possíveis violações da separação de responsabilidades entre camadas.
+
+**Critério de aprovação:**
+
+- cobertura mínima de 85% dos serviços de backend por testes unitários;
+- ausência de violações críticas da arquitetura em camadas;
+- alterações simples, como adição de novos labels de entry, realizadas sem necessidade de modificação extensa em múltiplos arquivos.
+
 ---
 
 ### 2.4 Usabilidade
