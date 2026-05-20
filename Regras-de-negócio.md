@@ -20,6 +20,6 @@
 
 **RdN11** — Toda ação sensível realizada no sistema como exclusão e alteração de registros e remoção de membros deve ser registrada na tabela de auditoria com identificação do usuário, entidade afetada e timestamp.
 
-**RdN12** — O sistema deve suportar a exclusão completa e irreversível de todos os dados vinculados a um usuário mediante solicitação formal, em conformidade com o direito ao esquecimento previsto na LGPD.
+**RdN12** — O usuário acessa as configurações da sua conta e clica no botão de exclusão permanente. O sistema remove todos os dados vinculados ao usuário de forma irreversível e exibe uma confirmação de que a exclusão foi concluída.
 
 **RdN13** — Ao deletar um workspace ou quando o administrador sai, todos os dados associados ao workspace são removidos permanentemente.
