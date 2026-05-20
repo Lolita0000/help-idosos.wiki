@@ -74,7 +74,7 @@
 
 | Meta | Critério |
 |---|---|
-| Comportamento temporal | endpoints principais respondem em até 500ms em condições normais |
+| Comportamento temporal | 95% das requisições dos endpoints principais devem retornar resposta HTTP em até 500ms, considerando o intervalo entre o envio da requisição pelo cliente e o recebimento da resposta do backend em ambiente local controlado |
 | Utilização de recursos | ausência de memory leaks identificáveis em sessão de uso contínuo de 30 minutos |
 
 ---
@@ -186,20 +186,18 @@ indisponibilidade do banco) para validar comportamento de recuperação.
 
 ### 2.6 Eficiência de Desempenho
 
-**Métricas:** tempo de resposta dos endpoints principais medido em ambiente local.
+**Métricas:** tempo de resposta dos endpoints principais medido em ambiente local controlado, considerando o intervalo entre o envio da requisição pelo cliente e o recebimento da resposta HTTP do backend.
 
-**Ferramentas:** aba Network do DevTools do navegador para medição de tempo de
-resposta; Swagger para testes diretos nos endpoints da API.
-
-**Método recomendável mas inviável no contexto do projeto:** testes de carga
-simulando múltiplos usuários simultâneos com ferramentas como k6 ou JMeter,
-estabelecendo baseline de desempenho e verificando gargalos antes da
-implantação.
+**Ferramentas:** aba Network do DevTools do navegador para medição de tempo de resposta; Swagger para testes diretos nos endpoints da API.
 
 **Forma de medição:** cada endpoint principal será executado ao menos 10 vezes consecutivas em condições normais de uso. A primeira execução poderá ser desconsiderada devido ao carregamento inicial da aplicação. Será utilizada a média aritmética dos tempos restantes para avaliação do desempenho. O consumo de memória será monitorado durante sessão contínua de aproximadamente 30 minutos.
+
+**Procedimento:** os testes serão realizados em ambiente local Dockerizado utilizando localhost, reduzindo interferências de internet externa e variações de rede. Durante os testes serão observados os tempos de resposta das requisições e o comportamento do consumo de memória da aplicação.
 
 **Critério de aprovação:**
 
 - pelo menos 95% das requisições dos endpoints principais devem responder em até 500ms em ambiente local controlado;
 - ausência de crescimento contínuo de memória caracterizando possíveis memory leaks durante o período de teste;
 - estabilidade dos tempos de resposta sem variações críticas durante execuções consecutivas.
+
+**Método recomendável mas inviável no contexto do projeto:** testes de carga simulando múltiplos usuários simultâneos com ferramentas como k6 ou JMeter, estabelecendo baseline de desempenho e verificando gargalos antes da implantação.
