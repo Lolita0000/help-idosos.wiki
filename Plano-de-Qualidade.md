@@ -143,6 +143,14 @@ formais com protocolo *think aloud* aplicados com amostra representativa do
 público alvo, incluindo idosos, com análise quantitativa de métricas de
 eficiência e satisfação via escala SUS (*System Usability Scale*).
 
+**Forma de medição:** cada participante executará os fluxos principais individualmente em ambiente controlado. O tempo será medido manualmente com cronômetro desde o início até a conclusão da tarefa. Será contabilizada a quantidade de erros cometidos e a necessidade de auxílio externo durante a execução.
+
+**Critério de aprovação:**
+
+- usuários novos devem conseguir registrar uma entry em até 3 minutos;
+- pelo menos 90% dos participantes devem concluir os fluxos principais sem auxílio externo na segunda tentativa;
+- 100% dos formulários críticos devem impedir envio com campos obrigatórios vazios.
+
 ---
 
 ### 2.5 Confiabilidade
