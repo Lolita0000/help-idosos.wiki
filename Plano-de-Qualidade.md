@@ -187,3 +187,11 @@ resposta; Swagger para testes diretos nos endpoints da API.
 simulando múltiplos usuários simultâneos com ferramentas como k6 ou JMeter,
 estabelecendo baseline de desempenho e verificando gargalos antes da
 implantação.
+
+**Forma de medição:** cada endpoint principal será executado ao menos 10 vezes consecutivas em condições normais de uso. A primeira execução poderá ser desconsiderada devido ao carregamento inicial da aplicação. Será utilizada a média aritmética dos tempos restantes para avaliação do desempenho. O consumo de memória será monitorado durante sessão contínua de aproximadamente 30 minutos.
+
+**Critério de aprovação:**
+
+- pelo menos 95% das requisições dos endpoints principais devem responder em até 500ms em ambiente local controlado;
+- ausência de crescimento contínuo de memória caracterizando possíveis memory leaks durante o período de teste;
+- estabilidade dos tempos de resposta sem variações críticas durante execuções consecutivas.
