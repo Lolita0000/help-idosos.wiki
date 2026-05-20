@@ -166,6 +166,14 @@ de que soft deletes e registros de auditoria persistem corretamente.
 *chaos engineering* simulando falhas de infra (queda de container,
 indisponibilidade do banco) para validar comportamento de recuperação.
 
+**Forma de medição:** os fluxos principais serão executados múltiplas vezes em ambiente controlado. Após cada reinicialização dos containers, será verificado se os dados previamente persistidos permanecem íntegros no banco de dados, incluindo registros de auditoria e soft deletes. Também será contabilizada a ocorrência de falhas críticas que impeçam a continuidade normal do sistema.
+
+**Critério de aprovação:**
+
+- ausência de falhas críticas nos fluxos principais durante os testes de validação;
+- 100% dos dados confirmados pelo backend preservados após reinicialização dos containers;
+- registros de auditoria e soft deletes persistindo corretamente após reinicialização do ambiente.
+
 ---
 
 ### 2.6 Eficiência de Desempenho
