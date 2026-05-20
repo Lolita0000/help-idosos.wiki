@@ -125,7 +125,7 @@ ENTÃO o sistema atualiza a senha
 **Referência:** RdN: LGPD | HdU: HU-05  
 
 **Critério de Aceitação (Gherkin):**  
-DADO que o usuário solicita exclusão  
+DADO que o usuário está autenticado e deseja excluir sua conta permanentemente
 QUANDO confirma a ação  
 ENTÃO o sistema remove todos os dados  
 
@@ -139,7 +139,7 @@ ENTÃO o sistema remove todos os dados
 **Referência:** RdN: AuditLog | HdU: HU-11  
 
 **Critério de Aceitação (Gherkin):**  
-DADO que o usuário está autenticado n sistema
+DADO que o usuário está autenticado e realiza uma ação sensível no sistema 
 QUANDO ocorre edição ou exclusão  
 ENTÃO o sistema registra usuário, ação e data  
 
