@@ -12,14 +12,23 @@
 | Responsável | Derick Rangel Cordeiro de Oliveira |
 | Estado | P — Pendente |
 
+### Partições de Equivalência
+
+| Partição | Descrição | Resultado Esperado |
+|----------|-----------|--------------------|
+| Inválida inferior | Conteúdo vazio (0 caracteres) | Sistema rejeita, campo obrigatório |
+| Válida | Conteúdo entre 1 e 2000 caracteres | Sistema aceita a edição |
+| Inválida superior | Conteúdo com mais de 2000 caracteres | Sistema rejeita a edição |
+
 ### Valores de Borda
 
-| Limite | Caracteres | Resultado Esperado |
-|--------|-----------|-------------------|
-| Mínimo válido | 1 | Edição aceita |
-| Máximo válido | 2000 | Edição aceita |
-| Acima do máximo | 2001 | Edição rejeitada |
-| Em branco | 0 | Campo obrigatório |
+| Partição | Valor | Resultado Esperado |
+|----------|-------|--------------------|
+| Inválida inferior | 0 caracteres | Campo obrigatório |
+| Válida | 1 caractere | Edição aceita |
+| Válida | 2000 caracteres | Edição aceita |
+| Inválida superior | 2001 caracteres | Edição rejeitada |
+| Inválida superior | 2002 caracteres | Edição rejeitada |
 
 ### Casos de Teste
 
@@ -29,3 +38,4 @@
 | 2 | 1 | Edição aceita | A verificar | P |
 | 3 | 2000 | Edição aceita | A verificar | P |
 | 4 | 2001 | Edição rejeitada | A verificar | P |
+| 5 | 2002 | Edição rejeitada | A verificar | P |
