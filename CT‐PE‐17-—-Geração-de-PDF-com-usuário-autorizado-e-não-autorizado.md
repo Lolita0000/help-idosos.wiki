@@ -16,9 +16,9 @@
 
 | Classe | Tipo | Usuário | Resultado Esperado |
 |--------|------|---------|-------------------|
-| Classe 1 | Válida | Membro do workspace | PDF gerado com dados corretos |
-| Classe 2 | Inválida | Não membro | HTTP 403 retornado |
-| Classe 3 | Inválida | Membro de outro workspace | HTTP 403 retornado |
+| Classe 1 | Válida — usuário possui vínculo ativo como membro do workspace cujo PDF está sendo gerado | Membro do workspace | PDF gerado com dados corretos |
+| Classe 2 | Inválida — usuário autenticado mas sem vínculo com nenhum workspace | Não membro | HTTP 403 retornado |
+| Classe 3 | Inválida — usuário é membro de outro workspace e tenta gerar PDF de um workspace do qual não faz parte | Membro de outro workspace | HTTP 403 retornado |
 
 ### Casos de Teste
 
