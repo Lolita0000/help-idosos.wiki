@@ -19,10 +19,11 @@ Verificar se o filtro por categoria exibe apenas os registros correspondentes.
 
 | Classe | Tipo | Filtro | Resultado Esperado |
 |--------|------|--------|-------------------|
-| Classe 1 | Válida | Medicação | Exibe apenas registros de Medicação |
-| Classe 2 | Válida | Consulta | Exibe apenas registros de Consulta |
-| Classe 3 | Válida | Sem filtro | Exibe todos os registros ativos |
-| Classe 4 | Válida | Categoria sem registros | Exibe mensagem de ausência de dados |
+| Classe 1 | Válida — categoria selecionada possui registros ativos no histórico | Medicação | Exibe apenas registros de Medicação |
+| Classe 2 | Válida — categoria selecionada possui registros ativos no histórico | Consulta | Exibe apenas registros de Consulta |
+| Classe 3 | Válida — nenhuma categoria selecionada, filtro em branco | Sem filtro | Exibe todos os registros ativos |
+| Classe 4 | Válida — categoria selecionada não possui registros ativos no histórico | Categoria sem registros | Exibe mensagem de ausência de dados |
+
 
 ### Casos de Teste
 
