@@ -19,10 +19,10 @@ Verificar se o sistema aceita apenas códigos de convite válidos e dentro do pr
 
 | Classe | Tipo | Código | Resultado Esperado |
 |--------|------|--------|-------------------|
-| Classe 1 | Válida | Código válido dentro do prazo | Usuário adicionado ao workspace |
-| Classe 2 | Inválida | Código expirado | Mensagem de código expirado |
-| Classe 3 | Inválida | Código inexistente | Mensagem de código inválido |
-| Classe 4 | Inválida | Campo em branco | Mensagem de campo obrigatório |
+| Classe 1 | Válida — código existe no sistema e está dentro do prazo de 24 horas | Código válido dentro do prazo | Usuário adicionado ao workspace |
+| Classe 2 | Inválida — código existe no sistema mas ultrapassou o prazo de 24 horas | Código expirado | Mensagem de código expirado |
+| Classe 3 | Inválida — código não existe na base de dados do sistema | Código inexistente | Mensagem de código inválido |
+| Classe 4 | Inválida — campo de código não preenchido | Campo em branco | Mensagem de campo obrigatório |
 
 ### Casos de Teste
 
