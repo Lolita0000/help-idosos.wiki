@@ -19,9 +19,9 @@ Verificar se o sistema responde dentro do limite de 150ms para as operações pr
 
 | Classe | Tipo | Tempo | Resultado Esperado |
 |--------|------|-------|-------------------|
-| Classe 1 | Válida | Até 150ms | Operação dentro do limite aceitável |
-| Classe 2 | Inválida | Entre 151ms e 500ms | Operação fora do limite aceitável |
-| Classe 3 | Inválida | Acima de 500ms | Timeout ou degradação crítica |
+| Classe 1 | Válida — tempo de resposta dentro do limite definido pelo RNF-001 | Até 150ms | Operação dentro do limite aceitável |
+| Classe 2 | Inválida — tempo de resposta acima do limite mas sem timeout | Entre 151ms e 500ms | Operação fora do limite aceitável |
+| Classe 3 | Inválida — tempo de resposta com degradação crítica ou timeout | Acima de 500ms | Timeout ou degradação crítica |
 
 ### Casos de Teste
 
