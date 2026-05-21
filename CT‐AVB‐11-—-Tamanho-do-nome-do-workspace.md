@@ -15,14 +15,23 @@
 ### Objetivo
 Verificar o comportamento do sistema nos limites de tamanho do nome do workspace. 
 
+### Partições de Equivalência
+
+| Partição | Descrição | Resultado Esperado |
+|----------|-----------|--------------------|
+| Inválida inferior | Nome vazio (0 caracteres) | Sistema rejeita, campo obrigatório |
+| Válida | Nome entre 1 e 100 caracteres | Sistema aceita e cria o workspace |
+| Inválida superior | Nome com mais de 100 caracteres | Sistema rejeita o nome |
+
 ### Valores de Borda
 
-| Limite | Tamanho | Resultado Esperado |
-|--------|---------|-------------------|
-| Abaixo do mínimo | 0 caracteres | Campo obrigatório |
-| Mínimo válido | 1 caractere | Workspace aceito |
-| Máximo válido | 100 caracteres | Workspace aceito |
-| Acima do máximo | 101 caracteres | Nome rejeitado |
+| Partição | Valor | Resultado Esperado |
+|----------|-------|--------------------|
+| Inválida inferior | 0 caracteres | Campo obrigatório |
+| Válida | 1 caractere | Workspace criado |
+| Válida | 100 caracteres | Workspace criado |
+| Inválida superior | 101 caracteres | Nome rejeitado |
+| Inválida superior | 102 caracteres | Nome rejeitado |
 
 ### Casos de Teste
 
@@ -32,3 +41,4 @@ Verificar o comportamento do sistema nos limites de tamanho do nome do workspace
 | 2 | P | 1 | Workspace criado | A verificar | P |
 | 3 | Nome com 100 chars | 100 | Workspace criado | A verificar | P |
 | 4 | Nome com 101 chars | 101 | Nome rejeitado | A verificar | P |
+| 5 | Nome com 102 chars | 102 | Nome rejeitado | A verificar | P |
