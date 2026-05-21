@@ -16,9 +16,9 @@
 
 | Classe | Tipo | Usuário | Resultado Esperado |
 |--------|------|---------|-------------------|
-| Classe 1 | Válida | Autor do registro | Edição realizada com sucesso |
-| Classe 2 | Inválida | Membro não autor | HTTP 403 retornado |
-| Classe 3 | Inválida | Administrador | HTTP 403 retornado |
+| Classe 1 | Válida — usuário é o autor do registro que está tentando editar | Autor do registro | Edição realizada com sucesso |
+| Classe 2 | Inválida — usuário é membro do workspace mas não é o autor do registro | Membro não autor | HTTP 403 retornado |
+| Classe 3 | Inválida — usuário é administrador do workspace mas não é o autor do registro | Administrador | HTTP 403 retornado |
 
 ### Casos de Teste
 
