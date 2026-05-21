@@ -12,15 +12,21 @@
 | Responsável | Gabriel Eduardo Barbosa da Silva |
 | Estado | P - Pendente |
 
+### Objetivo
+Verificar o comportamento do sistema para todas as combinações de preenchimento dos campos obrigatórios na criação de uma entrada no diário.
+
+### Condição Inicial
+Usuário autenticado e membro do workspace "Cuidados da Vovó Rosa", com o modal de nova entrada aberto e todos os campos em branco.
+
 ### Tabela de Decisão
 
 | Condição | Regra 1 | Regra 2 | Regra 3 | Regra 4 |
 |----------|---------|---------|---------|---------|
-| Título preenchido | Sim | Não | Sim | Não |
-| Descrição preenchida | Sim | Sim | Não | Não |
-| Categoria selecionada | Sim | Sim | Sim | Não |
+| Título | "Administração de insulina" | (em branco) | "Administração de insulina" | (em branco) |
+| Descrição | "Aplicado 10 UI de insulina às 08h00" | "Aplicado 10 UI de insulina às 08h00" | (em branco) | (em branco) |
+| Categoria | "Medicação" | "Medicação" | "Medicação" | (em branco) |
 | Entrada salva | Sim | Não | Não | Não |
-| Mensagem de erro | Não | Sim | Sim | Sim |
+| Mensagem de erro | Não | Sim — campo título obrigatório | Sim — campo descrição obrigatório | Sim — todos os campos obrigatórios |
 
 ### Casos de Teste
 
