@@ -15,14 +15,14 @@
 ### Objetivo
 Verificar se a interface do sistema se adapta corretamente a diferentes resoluções de tela.
 
-### Partições de Equivalência:
+### Partições de Equivalência
 
 | Classe | Tipo | Resolução | Resultado Esperado |
 |--------|------|-----------|-------------------|
-| Classe 1 | Válida | 1920x1080 (desktop) | Interface correta |
-| Classe 2 | Válida | 768x1024 (tablet) | Interface responsiva |
-| Classe 3 | Válida | 360x640 (mobile) | Interface responsiva |
-| Classe 4 | Inválida | Abaixo de 320px | Interface pode ter problemas |
+| Classe 1 | Válida — resolução de desktop acima do mínimo suportado | 1920x1080 (desktop) | Interface correta |
+| Classe 2 | Válida — resolução de tablet acima do mínimo suportado | 768x1024 (tablet) | Interface responsiva |
+| Classe 3 | Válida — resolução de mobile igual ao mínimo suportado de 320px | 360x640 (mobile) | Interface responsiva |
+| Classe 4 | Inválida — resolução abaixo do mínimo suportado de 320px de largura | Abaixo de 320px | Interface apresenta problemas de layout |
 
 ### Casos de Teste:
 
