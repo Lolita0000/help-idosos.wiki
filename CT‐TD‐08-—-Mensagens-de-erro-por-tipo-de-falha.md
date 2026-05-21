@@ -13,27 +13,47 @@
 | Estado | P - Pendente |
 
 ### Objetivo
-Verificar se o sistema exibe mensagens de erro específicas e orientativas para cada tipo de falha.
+Verificar se o sistema exibe mensagens de erro específicas, claras e orientativas para diferentes tipos de falha durante o registro de entradas no diário.
 
 ### Condição Inicial
-Usuário autenticado no sistema acessando o modal de nova entrada no workspace "Cuidados da Vovó Rosa". Cada regra simula um tipo diferente de falha durante a tentativa de salvar uma entrada.
+
+Usuário autenticado no sistema com as seguintes credenciais:
+
+- Nome: `Carlos Silva`
+- E-mail: `carlos@elodecuidado.com`
+
+Workspace previamente cadastrado:
+
+- Nome do workspace: `Cuidados da Vovó Rosa`
+- Código de convite: `VOVO123`
+
+Registro previamente existente no sistema:
+
+- ID da entry: `ENT-045`
+- Autor da entry: `Maria Oliveira`
+- Categoria: `Medicação`
+- Título: `Remédio da manhã`
+
+O usuário `Carlos Silva` possui perfil de membro comum e não possui permissão para editar entradas criadas por outros usuários.
+
+O modal de criação de entrada encontra-se aberto no momento da execução do teste.
 
 ### Tabela de Decisão
 
 | Condição | Regra 1 | Regra 2 | Regra 3 | Regra 4 |
 |----------|---------|---------|---------|---------|
-| Ação realizada | Clicar em "Salvar Entrada" com campo "Título" em branco | Inserir "CategoriaInvalida" no campo categoria via requisição direta | Tentar editar registro de outro membro via requisição direta | Simular queda do servidor durante salvamento |
+| Ação realizada | Clicar em "Salvar Entrada" deixando o campo "Título" vazio | Enviar requisição `POST /entries` com `"categoria": "CategoriaInvalida"` | Enviar requisição `PUT /entries/ENT-045` tentando editar entry de outro usuário | Simular indisponibilidade do backend durante salvamento |
 | Campo obrigatório vazio | Sim | Não | Não | Não |
-| Valor fora do formato | Não | Sim | Não | Não |
+| Valor fora do formato esperado | Não | Sim | Não | Não |
 | Erro de autorização | Não | Não | Sim | Não |
-| Erro de servidor | Não | Não | Não | Sim |
+| Erro interno do servidor | Não | Não | Não | Sim |
 | Mensagem exibida | "Este campo é obrigatório." | "Categoria inválida." | "Você não tem permissão para editar este registro." | "Erro interno do servidor. Tente novamente." |
 
 ### Casos de Teste
 
 | Caso | Tipo de Erro | Resultado Esperado | Resultado Obtido | Estado |
-|------|-------------|-------------------|------------------|--------|
-| Regra 1 | Campo "Título" vazio | Mensagem "Este campo é obrigatório." | A verificar | P |
-| Regra 2 | Categoria inválida via requisição | Mensagem "Categoria inválida." | A verificar | P |
-| Regra 3 | Edição de registro alheio via requisição | Mensagem "Você não tem permissão para editar este registro." | A verificar | P |
-| Regra 4 | Erro de servidor durante salvamento | Mensagem "Erro interno do servidor. Tente novamente." | A verificar | P |
+|------|--------------|-------------------|------------------|--------|
+| Regra 1 | Campo "Título" vazio | Sistema exibe a mensagem "Este campo é obrigatório." e impede o salvamento | A verificar | P |
+| Regra 2 | Categoria inválida enviada via requisição | Sistema exibe a mensagem "Categoria inválida." e rejeita a requisição | A verificar | P |
+| Regra 3 | Tentativa de edição de entry de outro usuário | Sistema exibe a mensagem "Você não tem permissão para editar este registro." | A verificar | P |
+| Regra 4 | Falha interna durante salvamento | Sistema exibe a mensagem "Erro interno do servidor. Tente novamente." | A verificar | P |
