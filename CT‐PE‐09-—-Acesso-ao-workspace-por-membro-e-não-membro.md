@@ -19,10 +19,10 @@ Verificar se o sistema permite acesso apenas a membros ativos do workspace e blo
 
 | Classe | Tipo | Usuário | Resultado Esperado |
 |--------|------|---------|-------------------|
-| Classe 1 | Válida | Membro ativo do workspace | Acesso permitido |
-| Classe 2 | Válida | Administrador do workspace | Acesso permitido |
-| Classe 3 | Inválida | Usuário não membro | HTTP 403 retornado |
-| Classe 4 | Inválida | Membro removido | HTTP 403 retornado |
+| Classe 1 | Válida — usuário possui vínculo ativo como membro do workspace | Membro ativo do workspace | Acesso permitido |
+| Classe 2 | Válida — usuário possui vínculo ativo como administrador do workspace | Administrador do workspace | Acesso permitido |
+| Classe 3 | Inválida — usuário autenticado mas sem vínculo com o workspace | Usuário não membro | HTTP 403 retornado |
+| Classe 4 | Inválida — usuário teve seu vínculo com o workspace removido | Membro removido | HTTP 403 retornado |
 
 ### Casos de Teste
 
