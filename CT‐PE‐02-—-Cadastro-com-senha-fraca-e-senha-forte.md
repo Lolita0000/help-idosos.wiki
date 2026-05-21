@@ -19,10 +19,10 @@ Verificar se o sistema rejeita senhas fracas e aceita apenas senhas que atendam 
 
 | Classe | Tipo | Senha | Resultado Esperado |
 |--------|------|-------|-------------------|
-| Classe 1 | Válida | Senha@2026 | Cadastro realizado com sucesso |
-| Classe 2 | Inválida | 123456 | Sistema rejeita e exibe mensagem de senha fraca |
-| Classe 3 | Inválida | abc | Sistema rejeita por tamanho insuficiente |
-| Classe 4 | Inválida | (em branco) | Campo destacado como obrigatório |
+| Classe 1 | Válida — senha com mínimo de 8 caracteres contendo letras maiúsculas, minúsculas, números e caractere especial | Senha@2026 | Cadastro realizado com sucesso |
+| Classe 2 | Inválida — senha sem caracteres especiais e sem letras maiúsculas | 123456 | Sistema rejeita e exibe mensagem de senha fraca |
+| Classe 3 | Inválida — senha com menos de 8 caracteres | abc | Sistema rejeita por tamanho insuficiente |
+| Classe 4 | Inválida — campo de senha não preenchido | (em branco) | Campo destacado como obrigatório |
 
 ### Casos de Teste
 
