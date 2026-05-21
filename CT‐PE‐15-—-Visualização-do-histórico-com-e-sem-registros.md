@@ -16,10 +16,11 @@
 
 | Classe | Tipo | Situação | Resultado Esperado |
 |--------|------|----------|-------------------|
-| Classe 1 | Válida | Workspace com registros ativos | Lista de registros exibida |
-| Classe 2 | Válida | Workspace sem registros | Mensagem de histórico vazio |
-| Classe 3 | Inválida | Registro com status deleted | Não aparece no histórico |
-| Classe 4 | Inválida | Usuário não membro | HTTP 401 retornado |
+| Classe 1 | Válida — workspace possui registros com status ativo | Workspace com registros ativos | Lista de registros exibida |
+| Classe 2 | Válida — workspace não possui nenhum registro ativo | Workspace sem registros | Mensagem de histórico vazio |
+| Classe 3 | Inválida — registro possui status deleted e não deve ser exibido no histórico | Registro com status deleted | Não aparece no histórico |
+| Classe 4 | Inválida — usuário não autenticado ou sem vínculo com o workspace tenta acessar o histórico | Usuário não membro | HTTP 401 retornado |
+
 
 ### Casos de Teste
 
