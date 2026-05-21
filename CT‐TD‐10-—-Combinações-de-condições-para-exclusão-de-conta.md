@@ -28,11 +28,11 @@ Todos os usuários estão autenticados e acessam "Minha Conta" > "Privacidade e 
 | Condição | Regra 1 | Regra 2 | Regra 3 | Regra 4 |
 |----------|---------|---------|---------|---------|
 | Usuário | "Carlos Silva" (membro comum) | "Carlos Silva" (membro comum) | "Maria Admin" (admin com transferência realizada) | "João Admin" (admin sem transferência) |
-| Usuário confirma exclusão | Sim | Não — clica em "Cancelar" | Sim | Sim |
+| Usuário confirma exclusão | Sim | Não clica em "Cancelar" | Sim | Sim |
 | Usuário é admin com membros ativos | Não | Não | Não | Sim |
 | Administração transferida | Não se aplica | Não se aplica | Sim | Não |
 | Exclusão realizada | Sim | Não | Sim | Não |
-| Mensagem exibida | "Sua conta e todos os dados associados foram removidos com sucesso." | Nenhuma — modal fechado | "Sua conta e todos os dados associados foram removidos com sucesso." | "Você é administrador de um workspace com membros ativos. Transfira a administração antes de prosseguir." |
+| Mensagem exibida | "Sua conta e todos os dados associados foram removidos com sucesso." | Nenhuma modal fechado | "Sua conta e todos os dados associados foram removidos com sucesso." | "Você é administrador de um workspace com membros ativos. Transfira a administração antes de prosseguir." |
 
 ### Casos de Teste
 
