@@ -19,9 +19,10 @@ Verificar se o sistema bloqueia a exclusão de conta para administradores com me
 
 | Classe | Tipo | Usuário | Resultado Esperado |
 |--------|------|---------|-------------------|
-| Classe 1 | Válida | Membro comum sem workspace | Exclusão realizada |
-| Classe 2 | Inválida | Admin com membros ativos | Bloqueado até transferência |
-| Classe 3 | Válida | Admin sem outros membros | Exclusão realizada |
+| Classe 1 | Válida — usuário é membro comum e não possui vínculo administrativo com nenhum workspace | Membro comum sem workspace | Exclusão realizada com sucesso |
+| Classe 2 | Inválida — usuário é administrador de workspace com outros membros ativos sem ter transferido a administração | Admin com membros ativos | Exclusão bloqueada até transferência da administração |
+| Classe 3 | Válida — usuário é administrador mas não possui outros membros ativos no workspace | Admin sem outros membros | Exclusão realizada com sucesso |
+
 
 ### Casos de Teste
 
