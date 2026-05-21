@@ -12,18 +12,73 @@ Os casos de teste foram modelados utilizando três técnicas de teste de caixa p
 | Tabela de Decisão | TD | Mapeia combinações de condições e ações esperadas |
 Cada integrante é responsável por 6 casos de teste (2 por técnica), totalizando 54 casos no total. 
 ---
-## 2. Páginas de Modelagem por Integrante
-| Integrante | Casos de Teste |
-|------------|---------------|
-| Pedro Antônio Aires Coelho | [CT-PE-01](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9001-%E2%80%94-Login-com-credenciais-v%C3%A1lidas-e-inv%C3%A1lidas) · [CT-PE-02](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9002-%E2%80%94-Cadastro-com-senha-fraca-e-senha-forte) · [CT-AVB-01](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9001-%E2%80%94-Tamanho-m%C3%ADnimo-e-m%C3%A1ximo-da-senha) · [CT-AVB-02](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9002-%E2%80%94-Tentativas-de-login-antes-do-bloqueio) · [CT-TD-01](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9001-%E2%80%94-Combina%C3%A7%C3%B5es-de-e%E2%80%90mail-e-senha-no-login) · [CT-TD-02](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9002-%E2%80%94-Combina%C3%A7%C3%B5es-de-campos-no-cadastro) |
-| Gabriel Eduardo Barbosa da Silva | [CT-PE-03](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9003-%E2%80%94-Registro-de-entrada-com-categoria-v%C3%A1lida-e-inv%C3%A1lida) · [CT-PE-04](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9004-%E2%80%94-Filtragem-do-hist%C3%B3rico-por-categoria) · [CT-AVB-03](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9003-%E2%80%94-Tamanho-do-campo-descri%C3%A7%C3%A3o-da-entrada) · [CT-AVB-04](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9004-%E2%80%94-Limite-de-registros-exibidos-no-hist%C3%B3rico) · [CT-TD-03](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9003-%E2%80%94-Combina%C3%A7%C3%B5es-de-campos-obrigat%C3%B3rios-na-entrada) · [CT-TD-04](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9004-%E2%80%94-Permiss%C3%B5es-de-edi%C3%A7%C3%A3o-por-tipo-de-usu%C3%A1rio) |
-| Anna Julia Curcio Marques | [CT-PE-05](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9005-%E2%80%94-Ingresso-com-c%C3%B3digo-de-convite-v%C3%A1lido-e-inv%C3%A1lido) · [CT-PE-06](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9006-%E2%80%94-Gera%C3%A7%C3%A3o-de-PDF-com-e-sem-registros) · [CT-AVB-05](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9005-%E2%80%94-Tempo-de-expira%C3%A7%C3%A3o-do-c%C3%B3digo-de-convite) · [CT-AVB-06](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9006-%E2%80%94-Tempo-de-gera%C3%A7%C3%A3o-do-relat%C3%B3rio-PDF) · [CT-TD-05](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9005-%E2%80%94-Combina%C3%A7%C3%B5es-de-validade-do-c%C3%B3digo-de-convite) · [CT-TD-06](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9006-%E2%80%94-Combina%C3%A7%C3%B5es-de-filtros-na-gera%C3%A7%C3%A3o-de-PDF) |
-| Ana Luiza Rodrigues Machado | [CT-PE-07](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9007-%E2%80%94-Tempo-de-resposta-dentro-e-fora-do-limite) · [CT-PE-08](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9008-%E2%80%94-Interface-em-diferentes-resolu%C3%A7%C3%B5es-de-tela) · [CT-AVB-07](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9007-%E2%80%94-Limite-de-150ms-no-tempo-de-resposta) · [CT-AVB-08](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9008-%E2%80%94-Resolu%C3%A7%C3%B5es-de-tela-nos-limites-de-responsividade) · [CT-TD-07](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9007-%E2%80%94-Compatibilidade-por-navegador-e-funcionalidade) · [CT-TD-08](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9008-%E2%80%94-Mensagens-de-erro-por-tipo-de-falha) |
-| Flavio Oliveira Morais Leite | [CT-PE-09](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9009-%E2%80%94-Acesso-ao-workspace-por-membro-e-n%C3%A3o-membro) · [CT-PE-10](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9010-%E2%80%94-Solicita%C3%A7%C3%A3o-de-exclus%C3%A3o-de-conta-por-admin-e-membro) · [CT-AVB-09](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9009-%E2%80%94-Limite-de-membros-por-workspace) · [CT-AVB-10](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9010-%E2%80%94-Tempo-de-indisponibilidade-do-sistema) · [CT-TD-09](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9009-%E2%80%94-Combina%C3%A7%C3%B5es-de-papel-e-permiss%C3%A3o-de-acesso) · [CT-TD-10](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9010-%E2%80%94-Combina%C3%A7%C3%B5es-de-condi%C3%A7%C3%B5es-para-exclus%C3%A3o-de-conta) |
-| Jair Ramos Santos | [CT-PE-11](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9011-%E2%80%94-Cria%C3%A7%C3%A3o-de-workspace-com-dados-v%C3%A1lidos-e-inv%C3%A1lidos) · [CT-PE-12](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9012-%E2%80%94-Exclus%C3%A3o-logica-e-f%C3%ADsica-de-registros) · [CT-AVB-11](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9011-%E2%80%94-Tamanho-do-nome-do-workspace) · [CT-AVB-12](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9012-%E2%80%94-Prazo-de-validade-do-link-de-redefini%C3%A7%C3%A3o-de-senha) · [CT-TD-11](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9011-%E2%80%94-Combina%C3%A7%C3%B5es-de-campos-na-cria%C3%A7%C3%A3o-de-workspace) · [CT-TD-12](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9012-%E2%80%94-Combina%C3%A7%C3%B5es-de-papel-na-exclus%C3%A3o-de-conta-LGPD) |
-| Derick Rangel Cordeiro de Oliveira | [CT-PE-13](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9013-%E2%80%94-Edi%C3%A7%C3%A3o-de-registro-pelo-autor-e-por-n%C3%A3o-autor) · [CT-PE-14](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9014-%E2%80%94-Exclus%C3%A3o-de-registro-por-autor-admin-e-membro) · [CT-AVB-13](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9013-%E2%80%94-Tamanho-m%C3%A1ximo-do-conte%C3%BAdo-editado) · [CT-AVB-14](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9014-%E2%80%94-Verifica%C3%A7%C3%A3o-do-timestamp-gerado-pelo-servidor) · [CT-TD-13](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9013-%E2%80%94-Combina%C3%A7%C3%B5es-de-autor-e-permiss%C3%A3o-de-edi%C3%A7%C3%A3o) · [CT-TD-14](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9014-%E2%80%94-Combina%C3%A7%C3%B5es-de-papel-e-permiss%C3%A3o-de-exclus%C3%A3o) |
-| Letícia Rodrigues de Souza | [CT-PE-15](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9015-%E2%80%94-Visualiza%C3%A7%C3%A3o-do-hist%C3%B3rico-com-e-sem-registros) · [CT-PE-16](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9016-%E2%80%94-Ingresso-com-convite-v%C3%A1lido-expirado-e-inv%C3%A1lido) · [CT-AVB-15](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9015-%E2%80%94-Limite-de-tentativas-antes-do-bloqueio-por-for%C3%A7a-bruta) · [CT-AVB-16](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9016-%E2%80%94-Tamanho-e-formato-do-c%C3%B3digo-de-convite) · [CT-TD-15](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9015-%E2%80%94-Combina%C3%A7%C3%B5es-de-filtros-no-hist%C3%B3rico) · [CT-TD-16](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9016-%E2%80%94-Combina%C3%A7%C3%B5es-de-estado-do-convite-e-resultado) |
-| Maria Sabrina Pinho dos Santos | [CT-PE-17](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9017-%E2%80%94-Gera%C3%A7%C3%A3o-de-PDF-com-usu%C3%A1rio-autorizado-e-n%C3%A3o-autorizado) · [CT-PE-18](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90PE%E2%80%9018-%E2%80%94-PDF-com-registros-ativos-e-registros-deletados) · [CT-AVB-17](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9017-%E2%80%94-Limite-de-registros-no-relat%C3%B3rio-PDF) · [CT-AVB-18](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90AVB%E2%80%9018-%E2%80%94-Tempo-m%C3%A1ximo-de-gera%C3%A7%C3%A3o-do-PDF) · [CT-TD-17](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9017-%E2%80%94-Combina%C3%A7%C3%B5es-de-acesso-de-membro-removido) · [CT-TD-18](https://github.com/Lolita0000/help-idosos/wiki/CT%E2%80%90TD%E2%80%9018-%E2%80%94-Combina%C3%A7%C3%B5es-de-carga-e-desempenho-do-sistema) |
+## 2. Páginas de Modelagem por Tipo de Teste
+
+### Casos de Teste de Aceite
+| ID | Link |
+|----|------|
+| CT-PE-01 | [CT-PE-01](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-01) |
+| CT-PE-02 | [CT-PE-02](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-02) |
+| CT-PE-03 | [CT-PE-03](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-03) |
+| CT-PE-04 | [CT-PE-04](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-04) |
+| CT-PE-05 | [CT-PE-05](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-05) |
+| CT-PE-06 | [CT-PE-06](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-06) |
+| CT-PE-07 | [CT-PE-07](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-07) |
+| CT-PE-08 | [CT-PE-08](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-08) |
+| CT-PE-09 | [CT-PE-09](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-09) |
+| CT-PE-10 | [CT-PE-10](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-10) |
+| CT-PE-11 | [CT-PE-11](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-11) |
+| CT-PE-12 | [CT-PE-12](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-12) |
+| CT-PE-13 | [CT-PE-13](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-13) |
+| CT-PE-14 | [CT-PE-14](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-14) |
+| CT-PE-15 | [CT-PE-15](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-15) |
+| CT-PE-16 | [CT-PE-16](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-16) |
+| CT-PE-17 | [CT-PE-17](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-17) |
+| CT-PE-18 | [CT-PE-18](https://github.com/Lolita0000/help-idosos/wiki/CT-PE-18) |
+
+### Casos de Teste de Controle de Falha
+| ID | Link |
+|----|------|
+| CT-AVB-01 | [CT-AVB-01](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-01) |
+| CT-AVB-02 | [CT-AVB-02](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-02) |
+| CT-AVB-03 | [CT-AVB-03](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-03) |
+| CT-AVB-04 | [CT-AVB-04](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-04) |
+| CT-AVB-05 | [CT-AVB-05](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-05) |
+| CT-AVB-06 | [CT-AVB-06](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-06) |
+| CT-AVB-07 | [CT-AVB-07](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-07) |
+| CT-AVB-08 | [CT-AVB-08](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-08) |
+| CT-AVB-09 | [CT-AVB-09](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-09) |
+| CT-AVB-10 | [CT-AVB-10](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-10) |
+| CT-AVB-11 | [CT-AVB-11](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-11) |
+| CT-AVB-12 | [CT-AVB-12](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-12) |
+| CT-AVB-13 | [CT-AVB-13](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-13) |
+| CT-AVB-14 | [CT-AVB-14](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-14) |
+| CT-AVB-15 | [CT-AVB-15](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-15) |
+| CT-AVB-16 | [CT-AVB-16](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-16) |
+| CT-AVB-17 | [CT-AVB-17](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-17) |
+| CT-AVB-18 | [CT-AVB-18](https://github.com/Lolita0000/help-idosos/wiki/CT-AVB-18) |
+
+### Tabela de Decisão
+| ID | Link |
+|----|------|
+| CT-TD-01 | [CT-TD-01](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-01) |
+| CT-TD-02 | [CT-TD-02](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-02) |
+| CT-TD-03 | [CT-TD-03](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-03) |
+| CT-TD-04 | [CT-TD-04](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-04) |
+| CT-TD-05 | [CT-TD-05](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-05) |
+| CT-TD-06 | [CT-TD-06](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-06) |
+| CT-TD-07 | [CT-TD-07](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-07) |
+| CT-TD-08 | [CT-TD-08](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-08) |
+| CT-TD-09 | [CT-TD-09](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-09) |
+| CT-TD-10 | [CT-TD-10](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-10) |
+| CT-TD-11 | [CT-TD-11](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-11) |
+| CT-TD-12 | [CT-TD-12](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-12) |
+| CT-TD-13 | [CT-TD-13](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-13) |
+| CT-TD-14 | [CT-TD-14](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-14) |
+| CT-TD-15 | [CT-TD-15](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-15) |
+| CT-TD-16 | [CT-TD-16](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-16) |
+| CT-TD-17 | [CT-TD-17](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-17) |
+| CT-TD-18 | [CT-TD-18](https://github.com/Lolita0000/help-idosos/wiki/CT-TD-18) |
 ---
 ## 3. Resumo por Técnica
 | Técnica | Quantidade | IDs |
