@@ -14,8 +14,6 @@ Cada integrante é responsável por 6 casos de teste (2 por técnica), totalizan
 ---
 ## 2. Páginas de Modelagem por Tipo de Teste
 
-## 2. Páginas de Modelagem por Tipo de Teste
-
 ### Partição de Equivalência
 
 | ID | Nome |
