@@ -15,13 +15,21 @@
 ### Objetivo
 Verificar se o sistema respeita o limite de indisponibilidade de 1h45min por ano (SLA de 99,98%). 
 
+### Partições de Equivalência
+
+| Partição | Descrição | Resultado Esperado |
+|----------|-----------|--------------------|
+| Válida | Indisponibilidade acumulada de até 1h45min no ano | Sistema dentro do SLA de 99,98% |
+| Inválida superior | Indisponibilidade acumulada acima de 1h45min no ano | Sistema em violação do SLA |
+
 ### Valores de Borda
 
-| Limite | Indisponibilidade | Resultado Esperado |
-|--------|------------------|-------------------|
-| Abaixo do limite anual | 1h44min | Dentro do SLA de 99,98% |
-| No limite | 1h45min | No limite do SLA |
-| Acima do limite | 1h46min | Violação do SLA |
+| Partição | Valor | Resultado Esperado |
+|----------|-------|--------------------|
+| Válida | 1h44min | Dentro do SLA |
+| Válida | 1h45min | No limite do SLA |
+| Inválida superior | 1h46min | Violação do SLA |
+| Inválida superior | 1h47min | Violação do SLA |
 
 ### Casos de Teste
 
@@ -30,3 +38,4 @@ Verificar se o sistema respeita o limite de indisponibilidade de 1h45min por ano
 | 1 | 1h44min | Dentro do SLA | A verificar | P |
 | 2 | 1h45min | No limite do SLA | A verificar | P |
 | 3 | 1h46min | Violação do SLA | A verificar | P |
+| 4 | 1h47min | Violação do SLA | A verificar | P |
