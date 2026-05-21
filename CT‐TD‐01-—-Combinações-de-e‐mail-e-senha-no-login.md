@@ -15,21 +15,24 @@
 ### Objetivo
 Verificar todas as combinações possíveis de e-mail e senha no processo de login.
 
+### Condição Inicial
+Usuário na tela de login com os campos de e-mail e senha em branco. A conta "ana.ferreira@email.com" com senha "Senha@2026" já está cadastrada no sistema.
+
 ### Tabela de Decisão
 
 | Condição | Regra 1 | Regra 2 | Regra 3 | Regra 4 |
 |----------|---------|---------|---------|---------|
-| E-mail válido e cadastrado | Sim | Sim | Não | Não |
-| Senha correta | Sim | Não | Sim | Não |
+| E-mail | "ana.ferreira@email.com" | "ana.ferreira@email.com" | "naoexiste@email.com" | (em branco) |
+| Senha | "Senha@2026" | "senhaErrada123" | "Senha@2026" | (em branco) |
 | Login realizado | Sim | Não | Não | Não |
-| Mensagem de erro exibida | Não | Sim | Sim | Sim |
+| Mensagem de erro exibida | Não | Sim | Sim | Não |
 | Campos destacados | Não | Não | Não | Sim |
 
 ### Casos de Teste
 
 | Caso | E-mail | Senha | Resultado Esperado | Resultado Obtido | Estado |
 |------|--------|-------|--------------------|------------------|--------|
-| Regra 1 | Válido e cadastrado | Correta | Login realizado | A verificar | P |
-| Regra 2 | Válido e cadastrado | Incorreta | Mensagem de erro | A verificar | P |
-| Regra 3 | Não cadastrado | Qualquer | Mensagem de erro | A verificar | P |
-| Regra 4 | Em branco | Em branco | Campos destacados | A verificar | P |
+| Regra 1 | ana.ferreira@email.com | Senha@2026 | Login realizado | A verificar | P |
+| Regra 2 | ana.ferreira@email.com | senhaErrada123 | Mensagem de erro | A verificar | P |
+| Regra 3 | naoexiste@email.com | Senha@2026 | Mensagem de erro | A verificar | P |
+| Regra 4 | (em branco) | (em branco) | Campos destacados | A verificar | P |
