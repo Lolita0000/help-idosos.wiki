@@ -15,18 +15,27 @@
 ### Objetivo:
 Verificar o comportamento da interface nos limites mínimos de resolução de tela suportados. 
 
-### Valores de Borda:
+### Partições de Equivalência
 
-| Limite | Resolução | Resultado Esperado |
-|--------|-----------|-------------------|
-| Abaixo do mínimo | 319px | Interface com problemas |
-| Mínimo válido | 320px | Interface funcionando |
-| Resolução padrão mobile | 360px | Interface correta |
+| Partição | Descrição | Resultado Esperado |
+|----------|-----------|--------------------|
+| Inválida inferior | Resolução abaixo de 320px | Interface apresenta problemas de layout |
+| Válida | Resolução de 320px ou acima | Interface funciona corretamente |
+
+### Valores de Borda
+
+| Partição | Valor | Resultado Esperado |
+|----------|-------|--------------------|
+| Inválida inferior | 318px | Problemas de layout |
+| Inválida inferior | 319px | Problemas de layout |
+| Válida | 320px | Interface funcionando |
+| Válida | 321px | Interface funcionando |
 
 ### Casos de Teste
 
 | Caso | Resolução | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-------------------|------------------|--------|
-| 1 | 319px | Problemas de layout | A verificar | P |
-| 2 | 320px | Interface funcionando | A verificar | P |
-| 3 | 360px | Interface correta | A verificar | P |
+| 1 | 318px | Problemas de layout | A verificar | P |
+| 2 | 319px | Problemas de layout | A verificar | P |
+| 3 | 320px | Interface funcionando | A verificar | P |
+| 4 | 321px | Interface funcionando | A verificar | P |
