@@ -16,9 +16,9 @@
 
 | Classe | Tipo | Registros | Resultado Esperado |
 |--------|------|-----------|-------------------|
-| Classe 1 | Válida | Apenas registros ativos | PDF com todos os registros ativos |
-| Classe 2 | Válida | Mix de ativos e deletados | PDF apenas com ativos |
-| Classe 3 | Inválida | Apenas registros deletados | PDF não gerado ou vazio |
+| Classe 1 | Válida — workspace possui apenas registros com status ativo no período selecionado | Apenas registros ativos | PDF gerado com todos os registros ativos |
+| Classe 2 | Válida — workspace possui registros ativos e deletados, apenas os ativos devem constar no PDF | Mix de ativos e deletados | PDF gerado apenas com registros ativos |
+| Classe 3 | Inválida — workspace possui apenas registros com status deleted no período selecionado | Apenas registros deletados | Mensagem de ausência de dados, PDF não gerado |
 
 ### Casos de Teste
 
