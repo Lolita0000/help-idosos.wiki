@@ -19,9 +19,9 @@ Verificar se o sistema gera o PDF corretamente quando há registros e exibe mens
 
 | Classe | Tipo | Situação | Resultado Esperado |
 |--------|------|----------|-------------------|
-| Classe 1 | Válida | Workspace com registros no período | PDF gerado e disponibilizado |
-| Classe 2 | Inválida | Workspace sem registros | Mensagem de ausência de dados |
-| Classe 3 | Inválida | Período sem registros | Mensagem de ausência de dados |
+| Classe 1 | Válida — existem registros ativos no período selecionado | Workspace com registros no período | PDF gerado e disponibilizado |
+| Classe 2 | Inválida — não existem registros ativos no workspace | Workspace sem nenhum registro | Mensagem de ausência de dados |
+| Classe 3 | Inválida — existem registros no workspace mas nenhum no período selecionado | Período selecionado sem registros | Mensagem de ausência de dados |
 
 ### Casos de Teste
 
