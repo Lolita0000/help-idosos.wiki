@@ -19,9 +19,9 @@ Verificar se o sistema realiza exclusão lógica (soft-delete) em vez de exclus�
 
 | Classe | Tipo | Situação | Resultado Esperado |
 |--------|------|----------|-------------------|
-| Classe 1 | Válida | Exclusão pelo autor | Status deleted no banco e sumiço do histórico |
-| Classe 2 | Válida | Exclusão pelo admin | Status deleted no banco e registro no AuditLog |
-| Classe 3 | Inválida | Exclusão física detectada | Registro removido fisicamente: falha |
+| Classe 1 | Válida — exclusão realizada pelo autor do registro, sistema deve aplicar soft-delete e ocultar do histórico | Exclusão pelo autor | Status deleted no banco e registro oculto do histórico |
+| Classe 2 | Válida — exclusão realizada pelo administrador, sistema deve aplicar soft-delete e registrar no AuditLog | Exclusão pelo admin | Status deleted no banco e registro no AuditLog |
+| Classe 3 | Inválida — registro removido fisicamente do banco em vez de receber status deleted | Exclusão física detectada | Falha: registro não deve ser removido fisicamente |
 
 ### Casos de Teste
 
