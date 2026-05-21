@@ -19,10 +19,11 @@ Verificar se o sistema cria o workspace corretamente quando todos os campos são
 
 | Classe | Tipo | Dados | Resultado Esperado |
 |--------|------|-------|-------------------|
-| Classe 1 | Válida | Nome e sujeito preenchidos | Workspace criado com sucesso |
-| Classe 2 | Inválida | Nome preenchido sem sujeito | Sistema bloqueia e destaca campo |
-| Classe 3 | Inválida | Sujeito preenchido sem nome | Sistema bloqueia e destaca campo |
-| Classe 4 | Inválida | Todos os campos vazios | Todos os campos destacados |
+| Classe 1 | Válida — todos os campos obrigatórios preenchidos corretamente | Nome e sujeito preenchidos | Workspace criado com sucesso |
+| Classe 2 | Inválida — campo obrigatório do sujeito acompanhado não preenchido | Nome preenchido sem sujeito | Sistema bloqueia e destaca campo do sujeito |
+| Classe 3 | Inválida — campo obrigatório do nome do workspace não preenchido | Sujeito preenchido sem nome | Sistema bloqueia e destaca campo do nome |
+| Classe 4 | Inválida — nenhum campo obrigatório preenchido | Todos os campos vazios | Sistema bloqueia e destaca todos os campos obrigatórios |
+
 
 ### Casos de Teste
 
