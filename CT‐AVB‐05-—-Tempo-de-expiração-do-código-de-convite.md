@@ -28,8 +28,8 @@ Verificar o comportamento do sistema nos limites do prazo de validade do código
 |----------|-------|--------------------|
 | Válida | 23h59min após geração | Código aceito |
 | Válida | 24h exatas após geração | Código recusado |
-| Inválida superior | 24h exatas após geração | Código recusado |
 | Inválida superior | 24h01min após geração | Código recusado |
+| Inválida superior | 24h02min após geração | Código recusado |
 
 ### Casos de Teste
 
@@ -38,3 +38,4 @@ Verificar o comportamento do sistema nos limites do prazo de validade do código
 | 1 | 23h59min | Ingresso realizado | A verificar | P |
 | 2 | 24h exatas | Código expirado | A verificar | P |
 | 3 | 24h01min | Código expirado | A verificar | P |
+| 4 | 24h02min | Código expirado | A verificar | P |
