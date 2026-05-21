@@ -12,20 +12,32 @@
 | Responsável | Maria Sabrina Pinho dos Santos |
 | Estado | P - Pendente |
 
+### Objetivo
+Verificar se o sistema bloqueia corretamente o acesso de membros removidos ao workspace, mesmo quando o token JWT ainda está válido.
+
+### Condição Inicial
+Workspace "Cuidados da Vovó Rosa" com os seguintes usuários:
+- `Carlos Silva` — membro ativo com token JWT válido
+- `Maria Souza` — membro removido pelo administrador, mas ainda com token JWT válido em sessão ativa
+- `João Antigo` — membro removido pelo administrador com token JWT já expirado
+
+Todos os usuários tentam acessar o endpoint `GET /workspaces/VOVO-001/entries`.
+
 ### Tabela de Decisão
 
 | Condição | Regra 1 | Regra 2 | Regra 3 |
 |----------|---------|---------|---------|
+| Usuário | "Carlos Silva" (membro ativo) | "Maria Souza" (membro removido) | "João Antigo" (membro removido) |
 | Usuário autenticado | Sim | Sim | Sim |
 | Usuário é membro ativo | Sim | Não | Não |
 | Token ainda válido | Sim | Sim | Não |
 | Acesso permitido | Sim | Não | Não |
-| HTTP 403 retornado | Não | Sim | Sim |
+| Erro retornado | Nenhum | HTTP 403 | HTTP 401 |
 
 ### Casos de Teste
 
 | Caso | Descrição | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-------------------|------------------|--------|
-| Regra 1 | Membro ativo com token válido | Acesso concedido | A verificar | P |
-| Regra 2 | Membro removido com token ainda válido | HTTP 403 | A verificar | P |
-| Regra 3 | Membro removido com token expirado | HTTP 401 | A verificar | P |
+| Regra 1 | Carlos Silva (membro ativo) acessa o workspace | Acesso concedido | A verificar | P |
+| Regra 2 | Maria Souza (removida, token válido) tenta acessar o workspace | HTTP 403 retornado | A verificar | P |
+| Regra 3 | João Antigo (removido, token expirado) tenta acessar o workspace | HTTP 401 retornado | A verificar | P |
