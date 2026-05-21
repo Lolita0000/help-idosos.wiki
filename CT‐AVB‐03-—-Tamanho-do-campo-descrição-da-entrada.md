@@ -15,14 +15,24 @@
 ### Objetivo
 Verificar o comportamento do sistema nos limites de tamanho do campo descrição. 
 
+### Partições de Equivalência
+
+| Partição | Descrição | Resultado Esperado |
+|----------|-----------|--------------------|
+| Inválida inferior | Descrição em branco (0 caracteres) | Sistema rejeita, campo obrigatório |
+| Válida | Descrição entre 1 e 2000 caracteres | Sistema aceita a entrada |
+| Inválida superior | Descrição com mais de 2000 caracteres | Sistema rejeita a entrada |
+
 ### Valores de Borda
 
-| Limite | Valor | Resultado Esperado |
-|--------|-------|-------------------|
-| Abaixo do mínimo | 0 caracteres (em branco) | Sistema rejeita |
-| Mínimo válido | 1 caractere | Sistema aceita |
-| Máximo válido | 2000 caracteres | Sistema aceita |
-| Acima do máximo | 2001 caracteres | Sistema rejeita |
+| Partição | Valor | Resultado Esperado |
+|----------|-------|--------------------|
+| Inválida inferior | 0 caracteres | Sistema rejeita, campo obrigatório |
+| Inválida inferior | 1 caractere | Sistema aceita |
+| Válida | 1 caractere | Sistema aceita |
+| Válida | 2000 caracteres | Sistema aceita |
+| Inválida superior | 2001 caracteres | Sistema rejeita |
+| Inválida superior | 2002 caracteres | Sistema rejeita |
 
 ### Casos de Teste
 
@@ -32,3 +42,4 @@ Verificar o comportamento do sistema nos limites de tamanho do campo descrição
 | 2 | Um caractere | 1 | Entrada aceita | A verificar | P |
 | 3 | Texto longo | 2000 | Entrada aceita | A verificar | P |
 | 4 | Texto muito longo | 2001 | Entrada rejeitada | A verificar | P |
+| 5 | Texto muito longo | 2002 | Entrada rejeitada | A verificar | P |
