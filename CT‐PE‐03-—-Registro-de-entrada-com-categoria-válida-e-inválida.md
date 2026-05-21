@@ -19,16 +19,16 @@ Verificar se o sistema aceita apenas categorias válidas predefinidas e rejeita 
 
 | Classe | Tipo | Categoria | Resultado Esperado |
 |--------|------|-----------|-------------------|
-| Classe 1 | Válida | Medicação | Entrada salva com categoria Medicação |
-| Classe 2 | Válida | Consulta | Entrada salva com categoria Consulta |
-| Classe 3 | Inválida | CategoriaInvalida | Sistema rejeita e retorna HTTP 400 |
-| Classe 4 | Inválida | (em branco) | Campo obrigatório destacado |
+| Classe 1 | Válida — categoria pertence ao conjunto predefinido pelo sistema | Medicação | Entrada salva com categoria Medicação |
+| Classe 2 | Válida — categoria pertence ao conjunto predefinido pelo sistema | Consulta | Entrada salva com categoria Consulta |
+| Classe 3 | Inválida — categoria não pertence ao conjunto predefinido pelo sistema | CategoriaInvalida | Sistema rejeita e retorna HTTP 400 |
+| Classe 4 | Inválida — campo de categoria não preenchido | (em branco) | Campo obrigatório destacado |
 
 ### Casos de Teste
 
 | Caso | Categoria | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-------------------|------------------|--------|
-| 1 | Medicação | Entrada salva corretamente | Entrada salva e exibida | P |
-| 2 | Consulta | Entrada salva corretamente | Entrada salva e exibida | P |
-| 3 | CategoriaInvalida | HTTP 400 retornado | HTTP 400 retornado | P |
-| 4 | (em branco) | Mensagem de campo obrigatório | Mensagem exibida | P |
+| 1 | Medicação | Entrada salva corretamente | A verificar | P |
+| 2 | Consulta | Entrada salva corretamente | A verificar | P |
+| 3 | CategoriaInvalida | HTTP 400 retornado | A verificar | P |
+| 4 | (em branco) | Mensagem de campo obrigatório | A verificar | P |
