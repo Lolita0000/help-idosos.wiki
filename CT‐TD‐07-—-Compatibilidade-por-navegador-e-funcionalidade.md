@@ -15,20 +15,24 @@
 ### Objetivo
 Verificar se todas as funcionalidades principais operam corretamente nos três navegadores suportados.
 
+### Condição Inicial
+Usuário autenticado no sistema com a conta "ana.ferreira@email.com". Os testes devem ser executados individualmente em cada navegador na sua versão mais recente disponível, acessando o sistema via localhost.
+
 ### Tabela de Decisão
 
 | Condição | Regra 1 | Regra 2 | Regra 3 |
 |----------|---------|---------|---------|
-| Navegador Chrome | Sim | Não | Não |
-| Navegador Firefox | Não | Sim | Não |
-| Navegador Edge | Não | Não | Sim |
-| Funcionalidades operando | Sim | Sim | Sim |
+| Navegador utilizado | Google Chrome (versão mais recente) | Mozilla Firefox (versão mais recente) | Microsoft Edge (versão mais recente) |
+| Login realizado | Sim | Sim | Sim |
+| Criação de workspace | Sim | Sim | Sim |
+| Registro de entrada no diário | Sim | Sim | Sim |
+| Geração de PDF | Sim | Sim | Sim |
 | Erros encontrados | Não | A verificar | A verificar |
 
 ### Casos de Teste
 
 | Caso | Navegador | Resultado Esperado | Resultado Obtido | Estado |
 |------|-----------|-------------------|------------------|--------|
-| Regra 1 | Chrome | Todas funcionalidades ok | A verificar | P |
-| Regra 2 | Firefox | Todas funcionalidades ok | A verificar | P |
-| Regra 3 | Edge | Todas funcionalidades ok | A verificar | P |
+| Regra 1 | Google Chrome (versão mais recente) | Todas funcionalidades ok | A verificar | P |
+| Regra 2 | Mozilla Firefox (versão mais recente) | Todas funcionalidades ok | A verificar | P |
+| Regra 3 | Microsoft Edge (versão mais recente) | Todas funcionalidades ok | A verificar | P |
