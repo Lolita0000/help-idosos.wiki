@@ -16,9 +16,9 @@
 
 | Classe | Tipo | Usuário | Resultado Esperado |
 |--------|------|---------|-------------------|
-| Classe 1 | Válida | Autor do registro | Registro marcado como deleted |
-| Classe 2 | Válida | Administrador | Registro marcado como deleted e auditado |
-| Classe 3 | Inválida | Membro comum não autor | HTTP 403 retornado |
+| Classe 1 | Válida — usuário é o autor do registro que está tentando excluir | Autor do registro | Registro marcado como deleted |
+| Classe 2 | Válida — usuário é administrador do workspace, com permissão para excluir qualquer registro | Administrador | Registro marcado como deleted e registrado no AuditLog |
+| Classe 3 | Inválida — usuário é membro comum do workspace e não é o autor do registro | Membro comum não autor | HTTP 403 retornado |
 
 ### Casos de Teste
 
