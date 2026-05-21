@@ -28,7 +28,6 @@ Verificar o comportamento da paginação do histórico nos limites de quantidade
 | Partição | Valor | Resultado Esperado |
 |----------|-------|--------------------|
 | Inválida inferior | 0 registros | Mensagem de histórico vazio |
-| Inválida inferior | 1 registro | Registro exibido sem paginação |
 | Válida inferior | 1 registro | Registro exibido sem paginação |
 | Válida inferior | 20 registros | Todos exibidos na mesma página sem paginação |
 | Válida superior | 21 registros | Paginação ativada |
