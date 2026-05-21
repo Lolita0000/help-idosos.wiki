@@ -12,6 +12,9 @@
 | Responsável | Derick Rangel Cordeiro de Oliveira |
 | Estado | P — Pendente |
 
+### Objetivo
+Verificar o comportamento do sistema nos limites de tamanho do conteúdo editado.
+
 ### Partições de Equivalência
 
 | Partição | Descrição | Resultado Esperado |
