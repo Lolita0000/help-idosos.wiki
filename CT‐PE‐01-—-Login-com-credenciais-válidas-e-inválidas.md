@@ -19,10 +19,10 @@ Verificar se o sistema autentica corretamente usuários com credenciais válidas
 
 | Classe | Tipo | E-mail | Senha | Resultado Esperado |
 |--------|------|--------|-------|-------------------|
-| Classe 1 | Válida | ana@email.com | Senha@2026 | Login realizado e redirecionamento para tela inicial |
-| Classe 2 | Inválida | ana@email.com | senhaErrada | Mensagem de erro e acesso negado |
-| Classe 3 | Inválida | naoexiste@email.com | Senha@2026 | Mensagem de erro e acesso negado |
-| Classe 4 | Inválida | (em branco) | (em branco) | Campos destacados e mensagem de obrigatoriedade |
+| Classe 1 | Válida — e-mail cadastrado e senha corresponde ao cadastro | ana@email.com | Senha@2026 | Login realizado e redirecionamento para tela inicial |
+| Classe 2 | Inválida — senha diferente da cadastrada para o e-mail informado | ana@email.com | senhaErrada | Mensagem de erro e acesso negado |
+| Classe 3 | Inválida — e-mail não existe na base de dados do sistema | naoexiste@email.com | Senha@2026 | Mensagem de erro e acesso negado |
+| Classe 4 | Inválida — campos obrigatórios não preenchidos | (em branco) | (em branco) | Campos destacados e mensagem de obrigatoriedade |
 
 ### Casos de Teste
 
