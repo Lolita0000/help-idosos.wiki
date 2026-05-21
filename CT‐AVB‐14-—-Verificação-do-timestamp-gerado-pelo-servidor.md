@@ -13,34 +13,34 @@
 | Estado | P — Pendente |
 
 ### Objetivo
-Verificar se o sistema ignora o timestamp enviado pelo cliente e utiliza sempre o timestamp gerado pelo servidor.
+Verificar se o sistema sempre utiliza o timestamp gerado pelo servidor, ignorando o horário do dispositivo do usuário.
 
 ### Partições de Equivalência
 
 | Partição | Descrição | Resultado Esperado |
 |----------|-----------|--------------------|
-| Válida | Timestamp do cliente coincide com o do servidor | Sistema registra o timestamp do servidor |
-| Inválida superior | Timestamp do cliente manipulado para data futura | Sistema ignora e usa o timestamp do servidor |
-| Inválida inferior | Timestamp do cliente manipulado para data passada | Sistema ignora e usa o timestamp do servidor |
+| Válida | Relógio do dispositivo correto | Sistema registra o timestamp do servidor |
+| Inválida superior | Relógio do dispositivo adiantado em relação ao servidor | Sistema ignora o relógio do dispositivo e usa o timestamp do servidor |
+| Inválida inferior | Relógio do dispositivo atrasado em relação ao servidor | Sistema ignora o relógio do dispositivo e usa o timestamp do servidor |
 
 ### Valores de Borda
 
 | Partição | Valor | Resultado Esperado |
 |----------|-------|--------------------|
-| Válida | 0 segundos de diferença | Timestamp do servidor registrado |
-| Válida | +1 segundo de diferença | Timestamp do servidor registrado |
-| Inválida superior | +1 ano de diferença | Timestamp do servidor registrado |
-| Inválida superior | +2 anos de diferença | Timestamp do servidor registrado |
-| Inválida inferior | -1 ano de diferença | Timestamp do servidor registrado |
-| Inválida inferior | -2 anos de diferença | Timestamp do servidor registrado |
+| Válida | Relógio do dispositivo com 0 segundos de diferença | Timestamp do servidor registrado |
+| Válida | Relógio do dispositivo com +1 minuto de diferença | Timestamp do servidor registrado |
+| Inválida superior | Relógio do dispositivo adiantado em +1 hora | Timestamp do servidor registrado |
+| Inválida superior | Relógio do dispositivo adiantado em +1 ano | Timestamp do servidor registrado |
+| Inválida inferior | Relógio do dispositivo atrasado em -1 hora | Timestamp do servidor registrado |
+| Inválida inferior | Relógio do dispositivo atrasado em -1 ano | Timestamp do servidor registrado |
 
 ### Casos de Teste
 
-| Caso | Timestamp enviado | Resultado Esperado | Resultado Obtido | Estado |
-|------|------------------|-------------------|------------------|--------|
-| 1 | Atual correto | Timestamp do servidor usado | A verificar | P |
-| 2 | +1 segundo | Timestamp do servidor usado | A verificar | P |
-| 3 | Data futura (+1 ano) | Ignorado, substituído pelo servidor | A verificar | P |
-| 4 | Data futura (+2 anos) | Ignorado, substituído pelo servidor | A verificar | P |
-| 5 | Data passada (-1 ano) | Ignorado, substituído pelo servidor | A verificar | P |
-| 6 | Data passada (-2 anos) | Ignorado, substituído pelo servidor | A verificar | P |
+| Caso | Relógio do dispositivo | Resultado Esperado | Resultado Obtido | Estado |
+|------|----------------------|-------------------|------------------|--------|
+| 1 | Horário correto | Timestamp do servidor registrado | A verificar | P |
+| 2 | +1 minuto adiantado | Timestamp do servidor registrado | A verificar | P |
+| 3 | +1 hora adiantado | Timestamp do servidor registrado | A verificar | P |
+| 4 | +1 ano adiantado | Timestamp do servidor registrado | A verificar | P |
+| 5 | -1 hora atrasado | Timestamp do servidor registrado | A verificar | P |
+| 6 | -1 ano atrasado | Timestamp do servidor registrado | A verificar | P |
