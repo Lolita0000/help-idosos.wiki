@@ -69,10 +69,10 @@ O endpoint recebe `workspaceId` (obrigatório) e `expiresAt` (opcional). As part
 
 **Passo a passo:**
 
-1. Abrir Postman e criar um novo Environment chamado **Elo de Cuidado**
-2. Adicionar variável `baseUrl` com valor `http://localhost:5000`
-3. Criar uma Collection chamada **Elo de Cuidado – Testes**
-4. Criar request **TC-01 – Criar convite válido**:
+1. Abrir Postman e criar um novo Environment chamado Elo de Cuidado (opcional)
+2. Adicionar variável `baseUrl` com valor `http://localhost:5281`
+3. Criar uma Collection chamada Elo de Cuidado - Testes (opcional)
+4. Criar request **TC-01 - Criar convite válido**:
    - Método: `POST`
    - URL: `{{baseUrl}}/api/invite-code`
    - Aba Body: selecionar `raw` > `JSON`
@@ -81,7 +81,7 @@ O endpoint recebe `workspaceId` (obrigatório) e `expiresAt` (opcional). As part
 6. Criar request **TC-02 – WorkspaceId inexistente** com os mesmos campos, trocando o body por `{"workspaceId": 99999}`
 7. Selecionar o environment **Elo de Cuidado** e executar as duas requests
 
-**Script – TC-01:**
+**Script - TC-01:**
 
 ```javascript
 pm.test("Status 200", function () {
@@ -125,9 +125,9 @@ pm.test("Status 500 para workspaceId inexistente", function () {
 
 **Evidências:**
 
-[placeholder screenshot do Postman – TC-01]
+<img width="756" height="749" alt="image" src="https://github.com/user-attachments/assets/27827284-76ec-459c-8ff3-e2ca8e4ee503" />
 
-[placeholder screenshot do Postman – TC-02]
+<img width="793" height="653" alt="image" src="https://github.com/user-attachments/assets/707ffe75-1aec-40ff-bd7f-56065f668863" />
 
 ---
 
