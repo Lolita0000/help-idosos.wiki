@@ -79,7 +79,7 @@ O endpoint recebe `workspaceId` (obrigatório) e `expiresAt` (opcional). As part
    - Conteúdo: `{"workspaceId": 1}`
 5. Na aba **Tests** do TC-01, inserir o script abaixo
 6. Criar request **TC-02 – WorkspaceId inexistente** com os mesmos campos, trocando o body por `{"workspaceId": 99999}`
-7. Selecionar o environment **Elo de Cuidado** e executar as duas requests
+7. Selecionar o environment Elo de Cuidado e executar as duas requests
 
 **Script - TC-01:**
 
@@ -103,7 +103,7 @@ pm.test("expiresAt está no futuro", function () {
 pm.environment.set("inviteCodeId", pm.response.json().id);
 ```
 
-**Script – TC-02:**
+**Script - TC-02:**
 
 ```javascript
 pm.test("Status 500 para workspaceId inexistente", function () {
@@ -115,13 +115,13 @@ pm.test("Status 500 para workspaceId inexistente", function () {
 
 # Relatório: POST /api/invite-code
 
-**Data de execução:** [preencher]  
+**Data de execução:** 16/06/2026
 **Ambiente:** Local – `http://localhost:5281`
 
 | ID    | Descrição                              | Esperado | Obtido      | Status  |
 |-------|----------------------------------------|----------|-------------|---------|
-| TC-01 | `workspaceId` válido, sem `expiresAt`  | 200      | [...] | [✅/❌] |
-| TC-02 | `workspaceId` inexistente              | 500      | [...] | [✅/❌] |
+| TC-01 | `workspaceId` válido, sem `expiresAt`  | 200      | [200] | [OK] |
+| TC-02 | `workspaceId` inexistente              | 500      | [500] | [OK] |
 
 **Evidências:**
 
@@ -173,18 +173,18 @@ O endpoint recebe um `id` como parâmetro de rota. As partições são definidas
 
 **Passo a passo:**
 
-1. Na collection **Elo de Cuidado – Testes**, criar request **TC-03 – Excluir convite existente**:
+1. Na collection **Elo de Cuidado - Testes**, criar request **TC-03 - Excluir convite existente**:
    - Método: `DELETE`
    - URL: `{{baseUrl}}/api/invite-code/{{inviteCodeId}}`
    - Body: nenhum
-2. Criar request **TC-04 – Excluir convite inexistente**:
+2. Criar request **TC-04 - Excluir convite inexistente**:
    - Método: `DELETE`
    - URL: `{{baseUrl}}/api/invite-code/99999`
    - Body: nenhum
 3. Executar TC-01 primeiro para popular `inviteCodeId` no environment
 4. Executar TC-03 e depois TC-04
 
-**Script – TC-03:**
+**Script - TC-03:**
 
 ```javascript
 pm.test("Status 200", function () {
@@ -204,16 +204,16 @@ pm.test("Status 404 para ID inexistente", function () {
 
 # Relatório: DELETE /api/invite-code/{id}
 
-**Data de execução:** [...]  
-**Ambiente:** Local – `http://localhost:5281`
+**Data de execução:** 16/06/2026  
+**Ambiente:** Local - `http://localhost:5281`
 
 | ID    | Descrição            | Esperado | Obtido      | Status  |
 |-------|----------------------|----------|-------------|---------|
-| TC-03 | ID existente         | 200      | [...] | [✅/❌] |
-| TC-04 | ID inexistente       | 404      | [...] | [✅/❌] |
+| TC-03 | ID existente         | 200      | [200] | [OK] |
+| TC-04 | ID inexistente       | 404      | [404] | [OK] |
 
 **Evidências:**
 
-[placeholder screenshot do Postman TC-03]
+<img width="792" height="681" alt="image" src="https://github.com/user-attachments/assets/5ce81702-604a-43a5-9cdb-609a73b11fd9" />
 
-[placeholder screenshot do Postman TC-04]
+<img width="788" height="675" alt="image" src="https://github.com/user-attachments/assets/b080e3e6-662d-42bc-8a25-06daf9fa8b0a" />
