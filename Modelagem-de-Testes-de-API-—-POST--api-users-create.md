@@ -208,7 +208,7 @@ Resultado esperado: 200 — Usuário criado com sucesso
 
 Resultado obtido: 200 — Usuário criado com sucesso
 
-Status: ✅ Aprovado
+Status: Aprovado
 
 [IMAGEM TC-01]
 
@@ -220,7 +220,7 @@ Resultado esperado: 400 — Email inválido
 
 Resultado obtido: 200 — Usuário criado com sucesso
 
-Status: ❌ Reprovado
+Status: Reprovado
 
 [IMAGEM TC-02]
 
