@@ -212,6 +212,9 @@ Status: ❌ Reprovado
 |-----------------|-----------|------------|
 | 2 | 1 | 1 |
 
+<img width="1600" height="1005" alt="image" src="https://github.com/user-attachments/assets/4c266f72-fa01-478b-a48b-4860919c2230" />
+
+
 ### Conclusão
 
 O CT-02 revelou um bug no sistema: o endpoint `POST /api/users/create` não valida o formato do email informado, aceitando valores sem o caractere `@` e retornando 200 OK quando o esperado seria 400 Bad Request. Recomenda-se a implementação de validação de formato de email no backend.
