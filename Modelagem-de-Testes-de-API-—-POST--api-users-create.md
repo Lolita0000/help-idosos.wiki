@@ -1,4 +1,5 @@
 ## Modelagem: POST /api/users/create
+
 **Técnica:** Particionamento de Equivalência
 
 O endpoint recebe `name`, `email` e `password` (todos obrigatórios). As partições são definidas pela validade do formato do email informado no cadastro.
@@ -22,7 +23,7 @@ O endpoint recebe `name`, `email` e `password` (todos obrigatórios). As partiç
 }
 ```
 
-**Resultado esperado:** Usuário criado com sucesso — 200 OK
+Resultado esperado: Usuário criado com sucesso — 200 OK
 
 ---
 
@@ -36,7 +37,7 @@ O endpoint recebe `name`, `email` e `password` (todos obrigatórios). As partiç
 }
 ```
 
-**Resultado esperado:** 400 Bad Request — Email inválido
+Resultado esperado: 400 Bad Request — Email inválido
 
 ---
 
@@ -46,7 +47,7 @@ O endpoint recebe `name`, `email` e `password` (todos obrigatórios). As partiç
 `POST /api/users/create`
 
 ### Descrição
-Responsável pelo cadastro de novos usuários no sistema.
+Responsável pelo cadastro de novos usuários no sistema. Recebe os dados do usuário e os persiste no banco de dados, retornando os dados do usuário criado.
 
 ### Requisição
 
@@ -55,6 +56,10 @@ Responsável pelo cadastro de novos usuários no sistema.
 | Chave | Valor |
 |-------|-------|
 | Content-Type | application/json |
+
+**Autenticação**
+
+Não aplicável.
 
 **Body**
 
@@ -104,23 +109,22 @@ Responsável pelo cadastro de novos usuários no sistema.
 
 ## Implementação no Postman: POST /api/users/create
 
-### Configuração padrão da requisição
+### Pré-requisitos
 
-**URL:** `POST http://localhost:5281/api/users/create`
+- API rodando em `http://localhost:5281`
+- Postman instalado
+- Banco de dados inicializado
 
-**Headers**
+### Passo a passo
 
-| Chave | Valor |
-|-------|-------|
-| Content-Type | application/json |
-
-**Autenticação**
-
-Não aplicável.
-
-### Caso de Teste 01 — Usuário válido
-
-**Body (Request)**
+1. Abrir o Postman e criar um novo Environment chamado **Elo de Cuidado** (opcional)
+2. Adicionar variável `baseUrl` com valor `http://localhost:5281`
+3. Criar uma Collection chamada **Elo de Cuidado - Testes** (opcional)
+4. Criar request **TC-01 - Criar usuário válido:**
+   - Método: `POST`
+   - URL: `{{baseUrl}}/api/users/create`
+   - Aba **Body**: selecionar `raw` > `JSON`
+   - Conteúdo do body:
 ```json
 {
   "name": "Maria Teste",
@@ -128,8 +132,24 @@ Não aplicável.
   "password": "Senha@123"
 }
 ```
+   - Na aba **Scripts → Post-res**, inserir o script do TC-01 abaixo
+5. Criar request **TC-02 - Email inválido:**
+   - Método: `POST`
+   - URL: `{{baseUrl}}/api/users/create`
+   - Aba **Body**: selecionar `raw` > `JSON`
+   - Conteúdo do body:
+```json
+{
+  "name": "Maria Teste",
+  "email": "emailinvalido",
+  "password": "Senha@123"
+}
+```
+   - Na aba **Scripts → Post-res**, inserir o script do TC-02 abaixo
+6. Selecionar o environment **Elo de Cuidado** e executar as duas requests
 
-**Testes (Postman — Scripts — Post-res)**
+### Script - TC-01
+
 ```javascript
 pm.test("Status code deve ser 200", function () {
     pm.response.to.have.status(200);
@@ -144,20 +164,20 @@ pm.test("Resposta contém email cadastrado", function () {
     let body = pm.response.json();
     pm.expect(body.email).to.eql("maria@email.com");
 });
+
+pm.test("Resposta contém nome cadastrado", function () {
+    let body = pm.response.json();
+    pm.expect(body.name).to.eql("Maria Teste");
+});
+
+pm.test("Resposta contém data de criação", function () {
+    let body = pm.response.json();
+    pm.expect(body).to.have.property("createdAt");
+});
 ```
 
-### Caso de Teste 02 — Email inválido
+### Script - TC-02
 
-**Body (Request)**
-```json
-{
-  "name": "Maria Teste",
-  "email": "emailinvalido",
-  "password": "Senha@123"
-}
-```
-
-**Testes (Postman — Scripts — Post-res)**
 ```javascript
 pm.test("Status code deve ser 400 para email inválido", function () {
     pm.response.to.have.status(400);
@@ -190,7 +210,7 @@ Resultado obtido: 200 — Usuário criado com sucesso
 
 Status: ✅ Aprovado
 
-[COLOQUE AQUI O PRINT DO TC-01 — PASSED]
+[IMAGEM TC-01]
 
 ---
 
@@ -202,7 +222,7 @@ Resultado obtido: 200 — Usuário criado com sucesso
 
 Status: ❌ Reprovado
 
-[COLOQUE AQUI O PRINT DO TC-02 — FAILED]
+[IMAGEM TC-02]
 
 ---
 
@@ -212,9 +232,6 @@ Status: ❌ Reprovado
 |-----------------|-----------|------------|
 | 2 | 1 | 1 |
 
-<img width="1600" height="1005" alt="image" src="https://github.com/user-attachments/assets/4c266f72-fa01-478b-a48b-4860919c2230" />
-
-
 ### Conclusão
 
-O CT-02 revelou um bug no sistema: o endpoint `POST /api/users/create` não valida o formato do email informado, aceitando valores sem o caractere `@` e retornando 200 OK quando o esperado seria 400 Bad Request. Recomenda-se a implementação de validação de formato de email no backend.
+Os testes executados utilizando o Postman revelaram uma falha no endpoint `POST /api/users/create`. O CT-01 confirmou o comportamento esperado para dados válidos, retornando 200 OK com os dados do usuário criado. Porém, o CT-02 revelou um bug no sistema: o endpoint não valida o formato do email informado, aceitando valores sem o caractere `@` e retornando 200 OK quando o esperado seria 400 Bad Request. Recomenda-se a implementação de validação de formato de email no backend antes de persistir os dados no banco.
