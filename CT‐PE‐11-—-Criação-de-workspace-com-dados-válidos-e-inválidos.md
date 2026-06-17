@@ -1,4 +1,4 @@
-**Responsável:** Jair Ramos Santos
+**Responsável:** Gabriel Eduardo Barbosa da Silva
 
 | Campo | Descrição |
 |-------|-----------|
@@ -9,7 +9,7 @@
 | Referência | T1 — Criar workspace com dados válidos |
 | Requisito | R1 — HU-01 Criar workspace |
 | Modo de Falha | F26 — Workspace sem sujeito acompanhado |
-| Responsável | Jair Ramos Santos |
+| Responsável | Gabriel Eduardo Barbosa da Silva |
 | Estado | P — Pendente |
 
 ### Objetivo
