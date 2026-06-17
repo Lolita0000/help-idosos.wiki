@@ -232,6 +232,17 @@ Status: ❌ Reprovado
 |-----------------|-----------|------------|
 | 2 | 1 | 1 |
 
+## Evidências:
+
+- Teste Válido:
+
+<img width="1600" height="1005" alt="image" src="https://github.com/user-attachments/assets/25547b07-f533-404a-a651-ea147d18cedd" />
+
+- Teste inválido:
+
+<img width="1374" height="868" alt="image" src="https://github.com/user-attachments/assets/2b768b9d-338d-42e4-b8cd-475f2b4317fa" />
+
+
 ### Conclusão
 
 Os testes executados utilizando o Postman revelaram uma falha no endpoint `POST /api/users/create`. O CT-01 confirmou o comportamento esperado para dados válidos, retornando 200 OK com os dados do usuário criado. Porém, o CT-02 revelou um bug no sistema: o endpoint não valida o formato do email informado, aceitando valores sem o caractere `@` e retornando 200 OK quando o esperado seria 400 Bad Request. Recomenda-se a implementação de validação de formato de email no backend antes de persistir os dados no banco.
