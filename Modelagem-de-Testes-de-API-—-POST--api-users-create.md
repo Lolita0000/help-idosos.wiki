@@ -1,39 +1,19 @@
 ## Modelagem: POST /api/users/create
-
 **Técnica:** Particionamento de Equivalência
 
-O endpoint recebe `name`, `email` e `password` (todos obrigatórios). As partições são definidas pela validade do formato do email.
+O endpoint recebe `name`, `email` e `password` (todos obrigatórios). As partições são definidas pela validade do formato do email informado no cadastro.
 
-| ID | Partição | Tipo | Body | Status Esperado |
-|----|----------|------|------|-----------------|
-| TC-01 | Dados válidos | Válida | `{"name": "Maria Teste", "email": "maria@email.com", "password": "Senha@123"}` | 200 OK |
-| TC-02 | Email inválido (sem @) | Inválida | `{"name": "Maria Teste", "email": "emailinvalido", "password": "Senha@123"}` | 400 Bad Request |
+### Partições de Equivalência — Email
 
-> TC-02 retorna 200 pois o serviço não valida o formato do email antes de inserir.
+| Índice | Partição | Descrição | Resultado Esperado |
+|--------|----------|-----------|-------------------|
+| P1 | Email inválido | Email sem o caractere @ | 400 Bad Request |
+| P2 | Email válido | Email com formato correto | 200 OK |
 
----
+### Casos de Teste
 
-## Documentação: POST /api/users/create
+**CT-01 — Partição P2: Email válido**
 
-**Descrição:** Cria um novo usuário no sistema.
-
-**URL:** `POST /api/users/create`
-
-**Cabeçalhos:**
-
-| Cabeçalho | Valor |
-|-----------|-------|
-| Content-Type | application/json |
-
-**Corpo da Requisição:**
-
-| Campo | Tipo | Obrigatório | Descrição |
-|-------|------|-------------|-----------|
-| name | string | Sim | Nome do usuário |
-| email | string | Sim | Email do usuário |
-| password | string | Sim | Senha do usuário |
-
-**Exemplo:**
 ```json
 {
   "name": "Maria Teste",
@@ -42,14 +22,60 @@ O endpoint recebe `name`, `email` e `password` (todos obrigatórios). As partiç
 }
 ```
 
-**Respostas:**
+**Resultado esperado:** Usuário criado com sucesso — 200 OK
 
-| Código | Descrição |
-|--------|-----------|
-| 200 | Usuário criado com sucesso |
-| 400 | Campos obrigatórios ausentes |
+---
 
-**Exemplo de resposta (200):**
+**CT-02 — Partição P1: Email inválido**
+
+```json
+{
+  "name": "Maria Teste",
+  "email": "emailinvalido",
+  "password": "Senha@123"
+}
+```
+
+**Resultado esperado:** 400 Bad Request — Email inválido
+
+---
+
+## Documentação da API — Criação de Usuário
+
+### Endpoint
+`POST /api/users/create`
+
+### Descrição
+Responsável pelo cadastro de novos usuários no sistema.
+
+### Requisição
+
+**Headers**
+
+| Chave | Valor |
+|-------|-------|
+| Content-Type | application/json |
+
+**Body**
+
+| Campo | Tipo | Obrigatório | Descrição |
+|-------|------|-------------|-----------|
+| name | string | Sim | Nome completo do usuário |
+| email | string | Sim | Endereço de email do usuário |
+| password | string | Sim | Senha de acesso do usuário |
+
+```json
+{
+  "name": "string",
+  "email": "string",
+  "password": "string"
+}
+```
+
+### Respostas
+
+**200 — Usuário criado com sucesso**
+
 ```json
 {
   "id": 1,
@@ -59,26 +85,53 @@ O endpoint recebe `name`, `email` e `password` (todos obrigatórios). As partiç
 }
 ```
 
+**400 — Campos obrigatórios ausentes**
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "errors": {
+    "Name": ["The Name field is required."],
+    "Email": ["The Email field is required."],
+    "Password": ["The Password field is required."]
+  }
+}
+```
+
 ---
 
 ## Implementação no Postman: POST /api/users/create
 
-**Pré-requisitos:**
-- API rodando em `http://localhost:5281`
-- Postman instalado
+### Configuração padrão da requisição
 
-**Passo a passo:**
-1. Abrir o Postman e criar uma nova requisição
-2. Método: `POST`
-3. URL: `http://localhost:5281/api/users/create`
-4. Aba **Body** → **raw** → **JSON**
-5. Inserir o body do caso de teste
-6. Aba **Scripts** → **Post-res** → inserir o script
-7. Clicar em **Send**
+**URL:** `POST http://localhost:5281/api/users/create`
 
-**Script — TC-01:**
+**Headers**
+
+| Chave | Valor |
+|-------|-------|
+| Content-Type | application/json |
+
+**Autenticação**
+
+Não aplicável.
+
+### Caso de Teste 01 — Usuário válido
+
+**Body (Request)**
+```json
+{
+  "name": "Maria Teste",
+  "email": "maria@email.com",
+  "password": "Senha@123"
+}
+```
+
+**Testes (Postman — Scripts — Post-res)**
 ```javascript
-pm.test("Status 200 para usuário válido", function () {
+pm.test("Status code deve ser 200", function () {
     pm.response.to.have.status(200);
 });
 
@@ -86,31 +139,79 @@ pm.test("Resposta contém ID do usuário", function () {
     let body = pm.response.json();
     pm.expect(body).to.have.property("id");
 });
+
+pm.test("Resposta contém email cadastrado", function () {
+    let body = pm.response.json();
+    pm.expect(body.email).to.eql("maria@email.com");
+});
 ```
 
-**Script — TC-02:**
+### Caso de Teste 02 — Email inválido
+
+**Body (Request)**
+```json
+{
+  "name": "Maria Teste",
+  "email": "emailinvalido",
+  "password": "Senha@123"
+}
+```
+
+**Testes (Postman — Scripts — Post-res)**
 ```javascript
-pm.test("Status 400 para email inválido", function () {
+pm.test("Status code deve ser 400 para email inválido", function () {
     pm.response.to.have.status(400);
 });
 ```
 
 ---
 
-## Relatório: POST /api/users/create
+## Relatório de Execução de Testes — POST /api/users/create
 
-**Data de execução:** 17/06/2026
-**Ambiente:** Local — `http://localhost:5281`
+### Endpoint testado
+`POST /api/users/create`
 
-| ID | Descrição | Esperado | Obtido | Status |
-|----|-----------|----------|--------|--------|
-| TC-01 | Dados válidos | 200 | 200 | ✅ Aprovado |
-| TC-02 | Email inválido | 400 | 200 | ❌ Reprovado |
+### Ambiente de testes
 
-**Evidências:**
+| Item | Valor |
+|------|-------|
+| Ferramenta | Postman |
+| Ambiente | Local (localhost) |
+| Base URL | http://localhost:5281 |
+| Data de execução | 17/06/2026 |
 
-[imagem TC-01]
+### Casos de Teste e Evidências
 
-[imagem TC-02]
+**CT-01 — Cadastro com dados válidos**
 
-**Conclusão:** O TC-02 revelou um bug no sistema — a API aceita emails em formato inválido sem retornar erro de validação.
+Resultado esperado: 200 — Usuário criado com sucesso
+
+Resultado obtido: 200 — Usuário criado com sucesso
+
+Status: ✅ Aprovado
+
+[COLOQUE AQUI O PRINT DO TC-01 — PASSED]
+
+---
+
+**CT-02 — Email em formato inválido**
+
+Resultado esperado: 400 — Email inválido
+
+Resultado obtido: 200 — Usuário criado com sucesso
+
+Status: ❌ Reprovado
+
+[COLOQUE AQUI O PRINT DO TC-02 — FAILED]
+
+---
+
+### Resumo dos Resultados
+
+| Total de testes | Aprovados | Reprovados |
+|-----------------|-----------|------------|
+| 2 | 1 | 1 |
+
+### Conclusão
+
+O CT-02 revelou um bug no sistema: o endpoint `POST /api/users/create` não valida o formato do email informado, aceitando valores sem o caractere `@` e retornando 200 OK quando o esperado seria 400 Bad Request. Recomenda-se a implementação de validação de formato de email no backend.
