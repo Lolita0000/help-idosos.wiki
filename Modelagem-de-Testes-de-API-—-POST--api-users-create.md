@@ -1,4 +1,6 @@
-## Modelagem: POST /api/users/create
+## Modelagem: POST /api/users/create 
+
+-Responsável: Letícia Rodrigues de Souza
 
 **Técnica:** Particionamento de Equivalência
 
