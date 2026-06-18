@@ -2,6 +2,8 @@
 
 ## Relatório: Tela de Cadastro
 
+-Responsável: Letícia Rodrigues de Souza
+
 ### Ambiente de testes
 
 | Item | Valor |
