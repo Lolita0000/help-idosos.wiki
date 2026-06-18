@@ -1,5 +1,3 @@
----
-
 ## Relatório: Tela de Cadastro
 
 -Responsável: Letícia Rodrigues de Souza
@@ -25,8 +23,6 @@ Resultado obtido: Formulário enviado com sucesso
 
 Status: Aprovado
 
-[IMAGEM CT-01]
-
 ---
 
 **CT-02 — Verificar visibilidade da senha**
@@ -37,8 +33,6 @@ Resultado obtido: Campo permaneceu como `password` após clique
 
 Status: Reprovado
 
-[IMAGEM CT-02]
-
 ---
 
 ### Resumo dos Resultados
@@ -47,11 +41,25 @@ Status: Reprovado
 |-----------------|-----------|------------|
 | 2 | 1 | 1 |
 
+### Arquivos de Evidência da Execução
+
+| Arquivo | Descrição | Link |
+|---------|-----------|------|
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/Lolita0000/help-idosos/blob/tests/teste-final/frontend/tests/robot/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/Lolita0000/help-idosos/blob/tests/teste-final/frontend/tests/robot/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/Lolita0000/help-idosos/blob/tests/teste-final/frontend/tests/robot/output.xml) |
+
+**Comando de execução utilizado**
+
+```
+robot test_registro.robot
+```
+
 ## Evidências:
 
-- CT-01 — Cadastro com dados válidos e CT-02 — Verificar visibilidade da senha:
+CT-01 e CT-02:
 
-<img width="867" height="941" alt="image" src="https://github.com/user-attachments/assets/91e61914-a723-4791-b26b-e0ad993f97b3" />
+<img width="867" height="941" alt="4" src="https://github.com/user-attachments/assets/580b2e87-2eb1-446c-85dd-274dcf5ae588" />
 
 
 ### Conclusão
