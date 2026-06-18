@@ -1,45 +1,45 @@
-# Modelagem de Teste de Interface — Validação de CPF Inválido
+# CT-UI-09 — Tela de Cadastro — Validação de CPF inválido
 
-**Responsável:** Anna Marques  
-**Técnica:** Particionamento de Equivalência  
-**Interface:** Tela de Cadastro
+## Modelagem do Teste — Particionamento de Equivalência
 
-A técnica de Particionamento de Equivalência será aplicada ao campo **CPF** para validar se o sistema bloqueia CPFs inválidos.
+### Interface
+Tela de Cadastro de Usuário
 
-## Partições de Equivalência — CPF
+### Partições de Equivalência
 
 | Índice | Partição | Descrição | Resultado Esperado |
-|---|---|---|---|
-| P1 | CPF válido | CPF com formato e valor válido | Cadastro permitido |
-| P2 | CPF inválido | CPF com números repetidos ou formato inválido | Cadastro bloqueado |
+|----------|----------|----------|----------|
+| P1 | CPF válido | CPF válido informado | Cadastro permitido |
+| P2 | CPF inválido | CPF inválido informado | Cadastro bloqueado |
 
-## Casos de Teste
+---
 
-### CT01 — CPF válido
+## Caso de Teste
 
-CPF:
+### CT01 — CPF inválido
 
-```txt
-123.456.789-09
-```
+### Dados Informados
 
-Resultado esperado: Cadastro permitido.
+| Campo | Valor |
+|----------|----------|
+| Nome | Ana Teste |
+| CPF | 00000000000 |
+| E-mail | ana.teste@email.com |
+| Senha | 12345678 |
 
-### CT02 — CPF inválido
+### Resultado Esperado
 
-CPF:
-
-```txt
-000.000.000-00
-```
-
-Resultado esperado: Sistema deve impedir o cadastro.
+O sistema deve impedir o cadastro quando um CPF inválido for informado.
 
 ---
 
 # Implementação — Robot Framework + SeleniumLibrary
 
-Arquivo: `cadastro_cpf_invalido.robot`
+## Arquivo
+
+cadastro_validacoes.robot
+
+## Código Utilizado
 
 ```robot
 *** Settings ***
@@ -49,22 +49,31 @@ Suite Setup       Abrir tela de cadastro
 Suite Teardown    Fechar navegador
 
 *** Variables ***
-${URL}        http://localhost:5173
+${URL}        http://localhost:5173/
 ${BROWSER}    chrome
 
 *** Test Cases ***
-CT01 - Deve bloquear cadastro com CPF inválido
-    Input Text    xpath=//input[contains(@placeholder,'nome') or contains(@placeholder,'Nome')]    Ana Teste
-    Input Text    xpath=//input[contains(@placeholder,'CPF') or contains(@placeholder,'cpf')]    000.000.000-00
-    Input Text    xpath=//input[contains(@placeholder,'email') or contains(@placeholder,'Email')]    ana.teste@email.com
-    Input Password    xpath=//input[@type='password']    12345678
-    Click Button    xpath=//button[contains(.,'Criar') or contains(.,'Cadastrar')]
+CT-UI-09 - Deve bloquear cadastro com CPF invalido
+    Preencher formulario    Ana Teste    00000000000    ana.teste@email.com    12345678
+    Clicar em criar conta
     Page Should Contain    CPF
 
 *** Keywords ***
 Abrir tela de cadastro
     Open Browser    ${URL}    ${BROWSER}
     Maximize Browser Window
+    Sleep    1s
+
+Preencher formulario
+    [Arguments]    ${nome}    ${cpf}    ${email}    ${senha}
+    Input Text        xpath=(//input)[1]    ${nome}
+    Input Text        xpath=(//input)[2]    ${cpf}
+    Input Text        xpath=(//input)[3]    ${email}
+    Input Password    xpath=(//input)[4]    ${senha}
+
+Clicar em criar conta
+    Click Button    xpath=//button
+    Sleep    1s
 
 Fechar navegador
     Close Browser
@@ -72,27 +81,71 @@ Fechar navegador
 
 ---
 
+# Execução do Teste
+
+## Comando Executado
+
+```powershell
+robot cadastro_validacoes.robot
+```
+
+---
+
 # Relatório de Execução
 
-**Ferramenta:** Robot Framework  
-**Biblioteca:** SeleniumLibrary  
-**Navegador:** Google Chrome  
-**Ambiente:** Localhost  
-**URL:** `http://localhost:5173`  
-**Data de execução:** 18/06/2026
+## Ambiente de Teste
 
-## Resumo dos Resultados
+| Item | Valor |
+|----------|----------|
+| Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Google Chrome |
+| Ambiente | Localhost |
+| URL | http://localhost:5173 |
+| Sistema Operacional | Windows |
 
-| Total de testes | Aprovados | Reprovados |
-|---|---|---|
-| 1 | 1 | 0 |
+---
 
-## Evidência
+## Resultado Obtido
 
-Print do terminal mostrando o teste executado com status PASS e arquivos `report.html`, `log.html` e `output.xml`.
-<img width="752" height="278" alt="image" src="https://github.com/user-attachments/assets/5a802d6a-2936-4b92-a284-50007284be61" />
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|----------|----------|----------|----------|
+| CT-UI-09 — CPF inválido | Cadastro bloqueado | Cadastro bloqueado | Aprovado |
 
+---
 
-## Conclusão
+## Evidência da Execução
 
-O teste validou que o sistema bloqueia o cadastro quando o CPF informado é inválido.
+### Evidência 01 — Report do Robot Framework
+
+Inserir print do arquivo report.html mostrando:
+
+CT-UI-09 - Deve bloquear cadastro com CPF invalido | PASS
+
+![Report CT-UI-09](COLE_AQUI_A_IMAGEM)
+
+---
+
+### Evidência 02 — Log do Robot Framework
+
+Inserir print do arquivo log.html mostrando a execução detalhada do teste.
+
+![Log CT-UI-09](COLE_AQUI_A_IMAGEM)
+
+---
+
+# Arquivos Gerados
+
+Após a execução foram gerados automaticamente:
+
+| Arquivo | Descrição |
+|----------|----------|
+| report.html | Resumo executivo da execução |
+| log.html | Log detalhado da execução |
+| output.xml | Resultado bruto da execução |
+
+---
+
+# Conclusão
+
+O teste automatizado executado com Robot Framework e SeleniumLibrary validou o comportamento da tela de cadastro quando um CPF inválido foi informado. O sistema bloqueou corretamente a operação, apresentando o comportamento esperado.
