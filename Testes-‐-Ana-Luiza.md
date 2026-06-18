@@ -157,4 +157,86 @@ P3 | Tentar outro email | Clique em "Tentar outro e-mail" | Formulário reinicia
 </div><!--EndFragment-->
 </body>
 </html>
+Questão 13 — Implementação Robot Framework
+
+Arquivo: recuperar_senha.robot
+
+robot*** Settings ***
+Library           SeleniumLibrary
+Suite Setup       Abrir navegador na tela de recuperar senha
+Suite Teardown    Fechar navegador
+
+*** Variables ***
+${URL}                   http://localhost:5173/recuperar-senha
+${BROWSER}               chrome
+${INPUT_EMAIL}           xpath=//input[@placeholder='seuemail@gmail.com']
+${BOTAO_ENVIAR}          xpath=//button[normalize-space()='Enviar link de recuperação']
+${BOTAO_TENTAR}          xpath=//button[normalize-space()='Tentar outro e-mail']
+${TITULO_CONFIRMACAO}    xpath=//h6[contains(text(),'E-mail enviado')]
+
+*** Test Cases ***
+CT01 - Email vazio não dispara envio
+    Dado que o usuário deixa o email em branco
+    Quando clicar em enviar link
+    Então a tela de confirmação não deve aparecer
+
+CT02 - Email válido exibe confirmação
+    Dado que o usuário preenche o email    usuario@email.com
+    Quando clicar em enviar link
+    Então a tela de confirmação deve aparecer
+
+CT03 - Tentar outro email reinicia formulário
+    Quando clicar em tentar outro e-mail
+    Então o campo email deve estar vazio
+
+*** Keywords ***
+Abrir navegador na tela de recuperar senha
+    Open Browser              ${URL}    ${BROWSER}
+    Maximize Browser Window
+
+Dado que o usuário deixa o email em branco
+    Clear Element Text    ${INPUT_EMAIL}
+
+Dado que o usuário preenche o email
+    [Arguments]    ${email}
+    Clear Element Text    ${INPUT_EMAIL}
+    Input Text            ${INPUT_EMAIL}    ${email}
+
+Quando clicar em enviar link
+    Click Button    ${BOTAO_ENVIAR}
+
+Quando clicar em tentar outro e-mail
+    Click Button    ${BOTAO_TENTAR}
+
+Então a tela de confirmação deve aparecer
+    Wait Until Element Is Visible    ${TITULO_CONFIRMACAO}    timeout=5s
+    Element Should Be Visible        ${TITULO_CONFIRMACAO}
+
+Então a tela de confirmação não deve aparecer
+    Sleep                        1s
+    Element Should Not Be Visible    ${TITULO_CONFIRMACAO}
+
+Então o campo email deve estar vazio
+    Wait Until Element Is Visible    ${INPUT_EMAIL}    timeout=5s
+    ${valor}=    Get Value           ${INPUT_EMAIL}
+    Should Be Empty                  ${valor}
+
+Fechar navegador
+    Close Browser
+<html>
+<body>
+<!--StartFragment--><h3 class="text-text-100 mt-2 -mb-1 text-base font-bold" data-sourcepos="272:1-272:39;7561-7599">Questão 14 — Relatório de Execução</h3>
+
+<div class="overflow-x-auto w-full px-2 mb-6" data-sourcepos="274:1-280:38;7601-7822">
+  |  
+-- | --
+Ferramenta | Robot Framework + SeleniumLibrary
+Navegador | Google Chrome
+Ambiente | Local
+URL | http://localhost:5173/recuperar-senha
+Data de execução | 18/06/2026
+
+</div><!--EndFragment-->
+</body>
+</html> 
 <img width="993" height="504" alt="image" src="https://github.com/user-attachments/assets/d4311cac-5256-43ce-9d4a-443b0c48573c" />
