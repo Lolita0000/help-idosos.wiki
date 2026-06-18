@@ -68,4 +68,6 @@ P3 | Name válido | name com valor textual dentro do limite | 200 OK — Workspa
 <p class="font-claude-response-body break-words whitespace-normal">Resultado esperado: <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">200 OK</code> com o workspace criado</p><!--EndFragment-->
 </body>
 </html>
-<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/b8cf0378-a072-4ab3-ae3d-a2a8dbc12acc" />
+<img width="1015" height="489" alt="postman" src="https://github.com/user-attachments/assets/57352b01-2e84-4d9a-b7df-b365d0348d73" />
+<img width="1015" height="489" alt="postman" src="https://github.com/user-attachments/assets/57352b01-2e84-4d9a-b7df-b365d0348d73" />
+
