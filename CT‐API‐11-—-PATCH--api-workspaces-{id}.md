@@ -2,7 +2,7 @@
 
 Responsável: Anna Marques  
 Técnica: Particionamento de Equivalência  
-Endpoint: PATCH /api/workspaces/{id}
+**Endpoint:** `PATCH /api/workspaces/{id}`
 
 A técnica de Particionamento de Equivalência será aplicada ao parâmetro de rota {id} (Identificador do workspace) para validar a atualização de registros.
 
@@ -60,7 +60,7 @@ Resultado esperado: Status `404 Not Found`
 
 # Documentação da API — Atualizar Workspace
 
-Endpoint: PATCH /api/workspaces/{id}
+**Endpoint:** `PATCH /api/workspaces/{id}`
 
 Descrição: Atualiza os dados de um workspace existente baseado no ID fornecido.
 
