@@ -84,62 +84,79 @@ Resultado esperado: Status `404 Not Found`
 
 - **404 Not Found:** Quando o ID não corresponde a nenhum workspace cadastrado ou possui formato inválido.
 
-# Implementação no Postman
+## Implementação no Postman
 
-Configuração padrão da requisição:
+### Configuração padrão da requisição
 
-Método: PATCH
+- **Método:** PATCH
 
-Base URL: http://localhost:5281
+- **Base URL:** `http://localhost:5281`
 
-## Caso de Teste 01 — Sucesso (200 OK)
+---
 
-URL: http://localhost:5281/api/workspaces/1
+### Caso de Teste 01 — Sucesso (200 OK)
 
-Body:
+**URL:** `http://localhost:5281/api/workspaces/1`
 
+**Body:**
+
+```json
 {
   "name": "Workspace Atualizado"
 }
+```
 
-Testes (Postman - Tests):
+**Testes (Postman - Tests):**
 
+```javascript
 pm.test("Status code deve ser 200", function () {
     pm.response.to.have.status(200);
 });
+```
 
-## Caso de Teste 02 — Workspace Inexistente (404 Not Found)
+---
 
-URL: http://localhost:5281/api/workspaces/99999
+### Caso de Teste 02 — Workspace Inexistente (404 Not Found)
 
-Body:
+**URL:** `http://localhost:5281/api/workspaces/99999`
 
+**Body:**
+
+```json
 {
   "name": "Workspace Atualizado"
 }
+```
 
-Testes (Postman - Tests):
+**Testes (Postman - Tests):**
 
+```javascript
 pm.test("Status code deve ser 404", function () {
     pm.response.to.have.status(404);
 });
+```
 
-## Caso de Teste 03 — Formato Inválido (404 Not Found)
+---
 
-URL: http://localhost:5281/api/workspaces/abc
+### Caso de Teste 03 — Formato Inválido (404 Not Found)
 
-Body:
+**URL:** `http://localhost:5281/api/workspaces/abc`
 
+**Body:**
+
+```json
 {
   "name": "Workspace Teste"
 }
+```
 
-Testes (Postman - Tests):
+**Testes (Postman - Tests):**
 
+```javascript
 pm.test("Status code deve ser 404", function () {
     pm.response.to.have.status(404);
 });
-
+```
 # Relatório de Execução de Testes
 
 Endpoint testado: PATCH /api/workspaces/{id}
