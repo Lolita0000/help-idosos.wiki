@@ -51,7 +51,7 @@ Status: Reprovado
 
 - CT-01 — Cadastro com dados válidos e CT-02 — Verificar visibilidade da senha:
 
-<img width="1600" height="808" alt="image" src="https://github.com/user-attachments/assets/c13e142f-a802-4e37-881f-9e675515e202" />
+<img width="867" height="941" alt="image" src="https://github.com/user-attachments/assets/91e61914-a723-4791-b26b-e0ad993f97b3" />
 
 
 ### Conclusão
