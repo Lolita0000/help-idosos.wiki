@@ -118,11 +118,13 @@ pm.test("Status code deve ser 404", function () {
 ### Evidências
 
 **CT-01 — Convite válido (200 OK)**
+<img width="1375" height="435" alt="test1-valido" src="https://github.com/user-attachments/assets/d9716edf-633f-4c4a-b290-46708af7e912" />
 
-![CT-01 válido](test1-valido.png)
+
 
 **CT-02 — Convite inexistente (404 Not Found)**
+<img width="1360" height="374" alt="test1-invalido" src="https://github.com/user-attachments/assets/4f245cba-6647-4faa-b1f8-79c6d1f380bc" />
 
-![CT-02 inválido](test1-invalido.png)
+
 
 **Conclusão:** Ambos os casos de teste foram executados com sucesso. O endpoint `GET /api/invite-code/{id}/valid` retorna 200 ao encontrar um convite existente e 404 ao buscar um convite inexistente, conforme esperado.
