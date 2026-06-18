@@ -18,39 +18,45 @@ A técnica de Particionamento de Equivalência será aplicada ao parâmetro de r
 
 ### CT01 — Partição P1: ID de workspace existente
 
-URL: PATCH /api/workspaces/1
+URL: `PATCH /api/workspaces/1`
 
 Body da Requisição:
 
+```json
 {
   "name": "Workspace Atualizado"
 }
+```
 
-Resultado esperado: Status 200 OK
+Resultado esperado: Status `200 OK`
 
 ### CT02 — Partição P2: ID de workspace inexistente
 
-URL: PATCH /api/workspaces/99999
+URL: `PATCH /api/workspaces/99999`
 
 Body da Requisição:
 
+```json
 {
   "name": "Workspace Atualizado"
 }
+```
 
-Resultado esperado: Status 404 Not Found
+Resultado esperado: Status `404 Not Found`
 
 ### CT03 — Partição P3: ID em formato inválido
 
-URL: PATCH /api/workspaces/abc
+URL: `PATCH /api/workspaces/abc`
 
 Body da Requisição:
 
+```json
 {
   "name": "Workspace Teste"
 }
+```
 
-Resultado esperado: Status 404 Not Found
+Resultado esperado: Status `404 Not Found`
 
 # Documentação da API — Atualizar Workspace
 
