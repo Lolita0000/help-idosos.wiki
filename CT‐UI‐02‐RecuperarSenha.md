@@ -1,3 +1,5 @@
+# Teste de Interface — Tela de Recuperação de Senha
+
 **Responsável:** Ludmila Alves  
 **Técnica:** Particionamento de Equivalência  
 **Ferramenta:** Robot Framework + SeleniumLibrary
