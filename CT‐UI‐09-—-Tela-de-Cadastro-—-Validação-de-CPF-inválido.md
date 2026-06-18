@@ -122,7 +122,8 @@ Inserir print do arquivo report.html mostrando:
 
 CT-UI-09 - Deve bloquear cadastro com CPF invalido | PASS
 
-![Report CT-UI-09](COLE_AQUI_A_IMAGEM)
+<img width="846" height="665" alt="image" src="https://github.com/user-attachments/assets/70d52a9a-c6bf-4c39-a101-89ee0bb5bbbc" />
+
 
 ---
 
@@ -130,7 +131,8 @@ CT-UI-09 - Deve bloquear cadastro com CPF invalido | PASS
 
 Inserir print do arquivo log.html mostrando a execução detalhada do teste.
 
-![Log CT-UI-09](COLE_AQUI_A_IMAGEM)
+<img width="707" height="155" alt="image" src="https://github.com/user-attachments/assets/da45c3ab-8c06-469a-bd1b-73da49534589" />
+
 
 ---
 
