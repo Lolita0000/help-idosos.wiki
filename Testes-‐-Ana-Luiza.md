@@ -141,4 +141,20 @@ Ação | Clicar em "Tentar outro e-mail"
 </div><!--EndFragment-->
 </body>
 </html> 
+<html>
+<body>
+<!--StartFragment--><h3 class="text-text-100 mt-2 -mb-1 text-base font-bold" data-sourcepos="163:1-163:60;4337-4396">Questão 12 — Modelagem: Particionamento de Equivalência</h3>
+
+<p class="font-claude-response-body break-words whitespace-normal" data-sourcepos="165:1-165:29;4398-4426"><strong>Tela:</strong> <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">/recuperar-senha</code></p>
+
+<div class="overflow-x-auto w-full px-2 mb-6" data-sourcepos="167:1-171:86;4428-4771">
+Índice | Partição | Descrição | Resultado Esperado
+-- | -- | -- | --
+P1 | Email vazio | Campo não preenchido | Botão não dispara envio
+P2 | Email válido | Email em formato correto | Tela de confirmação exibida
+P3 | Tentar outro email | Clique em "Tentar outro e-mail" | Formulário reiniciado
+
+</div><!--EndFragment-->
+</body>
+</html>
 <img width="993" height="504" alt="image" src="https://github.com/user-attachments/assets/d4311cac-5256-43ce-9d4a-443b0c48573c" />
