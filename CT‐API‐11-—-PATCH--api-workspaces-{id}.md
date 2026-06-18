@@ -1,6 +1,6 @@
 # Modelagem de Teste de API — Atualizar Workspace
 
-Responsável: Anna Marques  
+Responsável: Anna Júlia Cúrcio Marques  
 Técnica: Particionamento de Equivalência  
 **Endpoint:** `PATCH /api/workspaces/{id}`
 
