@@ -69,5 +69,4 @@ P3 | Name válido | name com valor textual dentro do limite | 200 OK — Workspa
 </body>
 </html>
 <img width="1015" height="489" alt="postman" src="https://github.com/user-attachments/assets/57352b01-2e84-4d9a-b7df-b365d0348d73" />
-<img width="1015" height="489" alt="postman" src="https://github.com/user-attachments/assets/57352b01-2e84-4d9a-b7df-b365d0348d73" />
 
