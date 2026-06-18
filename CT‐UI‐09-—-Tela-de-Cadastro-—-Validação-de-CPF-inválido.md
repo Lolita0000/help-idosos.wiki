@@ -1,5 +1,3 @@
-# CT-UI-09 — Tela de Cadastro — Validação de CPF inválido
-
 ## Modelagem do Teste — Particionamento de Equivalência
 
 ### Interface
