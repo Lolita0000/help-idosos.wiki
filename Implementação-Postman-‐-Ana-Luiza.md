@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><h3 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold">Implementação Postman (Questão 3)</h3>
+<!--StartFragment--><h3 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold">Implementação Postman</h3>
 <p class="font-claude-response-body break-words whitespace-normal"><strong>POST</strong> <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">http://localhost:5281/api/workspaces</code></p>
 <p class="font-claude-response-body break-words whitespace-normal"><strong>Headers</strong></p>
 <div class="overflow-x-auto w-full px-2 mb-6">
