@@ -33,13 +33,6 @@ Status:
 Aprovado
 
 
----
-
-
-
----
-
-
 
 ### Resumo dos Resultados
 
