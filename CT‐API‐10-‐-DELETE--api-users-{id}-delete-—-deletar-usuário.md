@@ -97,7 +97,7 @@ A técnica de Particionamento de Equivalência será aplicada ao parâmetro de r
 **Evidência CT01:**
 > Print do Postman mostrando a requisição DELETE enviada e a resposta 204 No Content.
 
-![Selecione esta linha e cole o print do Postman do CT01]()
+<img width="1088" height="422" alt="image" src="https://github.com/user-attachments/assets/3bddeb6f-c935-475f-b51d-8d24a78bbe66" />
 
 **CT02 — ID inexistente**
 * **Resultado esperado:** 404 Not Found
@@ -107,7 +107,7 @@ A técnica de Particionamento de Equivalência será aplicada ao parâmetro de r
 **Evidência CT02:**
 > Print do Postman mostrando a requisição para o ID 9999 e a resposta 404 Not Found.
 
-![Selecione esta linha e cole o print do Postman do CT02]()
+<img width="1087" height="390" alt="image" src="https://github.com/user-attachments/assets/ee8fbc87-04c6-4cfe-bc6b-27dd1bfb54b2" />
 
 **CT03 — ID inválido**
 * **Resultado esperado:** 400 Bad Request
@@ -117,4 +117,4 @@ A técnica de Particionamento de Equivalência será aplicada ao parâmetro de r
 **Evidência CT03:**
 > Print do Postman mostrando a requisição com letras na URL ("abc") e a resposta 400 Bad Request.
 
-![Selecione esta linha e cole o print do Postman do CT03]()
+<img width="1095" height="402" alt="image" src="https://github.com/user-attachments/assets/b283dbda-d720-48ae-9603-a295554de3ee" />
