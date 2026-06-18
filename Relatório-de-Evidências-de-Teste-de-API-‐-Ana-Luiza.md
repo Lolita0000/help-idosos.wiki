@@ -105,4 +105,7 @@ pm.test("ID gerado automaticamente", function () {
 <hr>
 <p><em>Doc. Evidência — API Workspaces</em></p></body></html><!--EndFragment-->
 </body>
-</html>
+</html> 
+<img width="539" height="240" alt="image" src="https://github.com/user-attachments/assets/047b1db2-8fd8-4da5-a933-2a5f4bc89a1e" />
+<img width="605" height="474" alt="image" src="https://github.com/user-attachments/assets/83801fc7-d3f5-4429-bc32-60e9356e59e3" />
+<img width="517" height="418" alt="image" src="https://github.com/user-attachments/assets/5f46ff5f-3ebe-46d7-92a1-5492f3214bca" />
