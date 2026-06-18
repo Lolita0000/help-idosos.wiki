@@ -120,7 +120,8 @@ Inserir print do arquivo report.html mostrando:
 
 CT-UI-10 - Deve bloquear cadastro com email invalido | FAIL
 
-![Report CT-UI-10](COLE_AQUI_A_IMAGEM)
+<img width="909" height="632" alt="image" src="https://github.com/user-attachments/assets/209291c1-2fa6-41b8-8029-80245422b7f8" />
+
 
 ---
 
@@ -130,7 +131,8 @@ Inserir print do arquivo log.html mostrando o erro:
 
 Page should have contained text 'inválido' but did not.
 
-![Log CT-UI-10](COLE_AQUI_A_IMAGEM)
+<img width="1802" height="821" alt="image" src="https://github.com/user-attachments/assets/4da6709e-a3b7-458f-a168-0c3c8496474b" />
+
 
 ---
 
