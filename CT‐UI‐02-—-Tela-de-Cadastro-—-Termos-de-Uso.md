@@ -45,11 +45,28 @@ Status: Aprovado
 |-----------------|-----------|------------|
 | 2 | 1 | 1 |
 
+### Arquivos de Evidência da Execução
+
+| Arquivo | Descrição | Link |
+|---------|-----------|------|
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/Lolita0000/help-idosos/blob/tests/teste-final/frontend/tests/robot/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/Lolita0000/help-idosos/blob/tests/teste-final/frontend/tests/robot/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/Lolita0000/help-idosos/blob/tests/teste-final/frontend/tests/robot/output.xml) |
+
+**Comando de execução utilizado**
+
+```
+robot test_termos.robot
+```
+
 ## Evidências:
 
 - CT-01 e CT-02 — Termos de uso:
 
-[IMAGEM LOG.HTML]
+<img width="897" height="593" alt="LUCAS" src="https://github.com/user-attachments/assets/6d4bc055-3e88-4515-90ae-42424e632c0c" />
+
+<img width="897" height="593" alt="LUCAS 2" src="https://github.com/user-attachments/assets/19e815b8-eb28-4b74-8593-5b1e931637c0" />
+
 
 ### Conclusão
 
