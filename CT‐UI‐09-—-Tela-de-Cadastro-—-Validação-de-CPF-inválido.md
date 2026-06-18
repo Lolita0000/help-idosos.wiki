@@ -90,6 +90,8 @@ Fechar navegador
 ## Evidência
 
 Print do terminal mostrando o teste executado com status PASS e arquivos `report.html`, `log.html` e `output.xml`.
+<img width="752" height="278" alt="image" src="https://github.com/user-attachments/assets/5a802d6a-2936-4b92-a284-50007284be61" />
+
 
 ## Conclusão
 
