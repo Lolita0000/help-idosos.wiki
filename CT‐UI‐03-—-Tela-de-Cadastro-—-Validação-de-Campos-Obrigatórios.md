@@ -1,5 +1,7 @@
 ## Modelagem: Tela de Cadastro — Validação de Campos Obrigatórios
 
+-Responsável: Pedro Antônio Aires Coelho
+
 **Técnica:** Tabela de Decisão
 
 **Interface:** Tela de Cadastro (`Criar conta`) — `http://localhost:5173`
