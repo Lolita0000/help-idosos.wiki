@@ -4,7 +4,6 @@
 
 -Responsável: Maria Sabrina Pinho dos Santos
 
-### AINDA EM PRODUÇÃO: pagina teste 
 
 ## Ambiente de testes
 
@@ -34,122 +33,44 @@ Status:
 Aprovado
 
 
+---
+
+
+
+---
+
+
+
+### Resumo dos Resultados
+
+
+
+| Total de testes | Aprovados | Reprovados |
+
+|-----------------|-----------|------------|
+
+| 1 | 1 | 0 |
+
+
+
+## Evidências:
+
+
+
+- CT-UI-05 — Tela de Workspace - Filtro de Workspaces:
+
+
 <img width="959" height="445" alt="image" src="https://github.com/user-attachments/assets/03c87c92-a21e-4378-ab55-36cef6d1228e" />
 
 
----
-
-
-
-**CT-02 — Cadastro aceitando os termos**
-
-
-
-Resultado esperado: Formulário enviado com sucesso
-
-
-
-Resultado obtido: Formulário enviado com sucesso
-
-
-
-Status: Aprovado
-
-
-
-<img width="897" height="593" alt="image" src="https://github.com/user-attachments/assets/1149afbe-c56e-4aeb-ba88-9820ab403b80" />
-
-
-
----
-
-
-
-### Resumo dos Resultados
-
-
-
-| Total de testes | Aprovados | Reprovados |
-
-|-----------------|-----------|------------|
-
-| 2 | 1 | 1 |
-
-
-
-## Evidências:
-
-
-
-- CT-01 e CT-02 — Termos de uso:
-
-
-
-[IMAGEM LOG.HTML]
-
-
 
 ### Conclusão
 
 
 
-O CT-01 revelou um bug na tela de cadastro: o sistema permite o envio do formulário sem que o usuário aceite os termos de uso. O CT-02 confirmou o comportamento esperado quando os termos são aceitos. Recomenda-se implementar validação do checkbox de termos antes de permitir o envio do formulário.
+O caso de teste CT-UI-05 foi executado com sucesso. O sistema apresentou o comportamento esperado ao aplicar os filtros de workspaces. Ao selecionar o filtro ''Membro'', foram exibidos os workspaces correspondentes. Ao selecionar o filtro ''Admin'', o sistema exibiu corretamente os workspaces administrados pelo usuário. Por fim, ao selecionar o filtro ''Todos'', todos os workspaces cadastrados foram apresentados. Nenhuma falha foi identificada durante a execução do teste.
 
 
 ---
 
 
-
-**CT-02 — Cadastro aceitando os termos**
-
-
-
-Resultado esperado: Formulário enviado com sucesso
-
-
-
-Resultado obtido: Formulário enviado com sucesso
-
-
-
-Status: Aprovado
-
-
-
-<img width="897" height="593" alt="image" src="https://github.com/user-attachments/assets/1149afbe-c56e-4aeb-ba88-9820ab403b80" />
-
-
-
----
-
-
-
-### Resumo dos Resultados
-
-
-
-| Total de testes | Aprovados | Reprovados |
-
-|-----------------|-----------|------------|
-
-| 2 | 1 | 1 |
-
-
-
-## Evidências:
-
-
-
-- CT-01 e CT-02 — Termos de uso:
-
-
-
-[IMAGEM LOG.HTML]
-
-
-
-### Conclusão
-
-
-
-O CT-01 revelou um bug na tela de cadastro: o sistema permite o envio do formulário sem que o usuário aceite os termos de uso. O CT-02 confirmou o comportamento esperado quando os termos são aceitos. Recomenda-se implementar validação do checkbox de termos antes de permitir o envio do formulário.
