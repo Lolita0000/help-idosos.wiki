@@ -23,8 +23,6 @@ Resultado obtido: Cadastro executado sem bloqueio — sistema permitiu o envio s
 
 Status: Reprovado
 
-<img width="897" height="593" alt="image" src="https://github.com/user-attachments/assets/ad678ad2-5d11-4549-bd81-dbcada0b357c" />
-
 ---
 
 **CT-02 — Cadastro aceitando os termos**
@@ -34,8 +32,6 @@ Resultado esperado: Formulário enviado com sucesso
 Resultado obtido: Formulário enviado com sucesso
 
 Status: Aprovado
-
-<img width="897" height="593" alt="image" src="https://github.com/user-attachments/assets/1149afbe-c56e-4aeb-ba88-9820ab403b80" />
 
 ---
 
