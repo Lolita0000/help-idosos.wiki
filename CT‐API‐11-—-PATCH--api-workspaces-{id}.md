@@ -58,29 +58,31 @@ Body da Requisição:
 
 Resultado esperado: Status `404 Not Found`
 
-# Documentação da API — Atualizar Workspace
+## Documentação da API — Atualizar Workspace
 
 **Endpoint:** `PATCH /api/workspaces/{id}`
 
-Descrição: Atualiza os dados de um workspace existente baseado no ID fornecido.
+**Descrição:** Atualiza os dados de um workspace existente baseado no ID fornecido.
 
-## Requisição
+### Requisição
 
-Headers: Content-Type: application/json
+- **Headers:** `Content-Type: application/json`
 
-Parâmetro de Rota: id (integer, obrigatório)
+- **Parâmetro de Rota:** `id` (integer, obrigatório)
 
-Body:
+- **Body:**
 
+```json
 {
   "name": "string"
 }
+```
 
-## Respostas
+### Respostas
 
-200 OK: Quando o workspace é atualizado com sucesso.
+- **200 OK:** Quando o workspace é atualizado com sucesso. Retorna os dados atualizados.
 
-404 Not Found: Quando o ID não corresponde a nenhum workspace cadastrado ou possui formato inválido.
+- **404 Not Found:** Quando o ID não corresponde a nenhum workspace cadastrado ou possui formato inválido.
 
 # Implementação no Postman
 
