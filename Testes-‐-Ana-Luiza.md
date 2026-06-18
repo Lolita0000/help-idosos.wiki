@@ -1,6 +1,5 @@
 <html>
 <body>
-<!--StartFragment--><p class="font-claude-response-body break-words whitespace-normal">(<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">type</code>, <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">placeholder</code>, <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">xpath</code>) já que não há <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">id</code> explícito.</p>
 <hr class="border-border-200 border-t-0.5 my-3 mx-1.5">
 <h3 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold">TESTE 1 — Tela de Login</h3>
 <h4 class="text-text-100 mt-2 -mb-1 text-base font-bold">Modelagem (Questão 9)</h4>
