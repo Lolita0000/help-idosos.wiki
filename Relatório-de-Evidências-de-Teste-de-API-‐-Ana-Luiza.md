@@ -109,3 +109,19 @@ pm.test("ID gerado automaticamente", function () {
 <img width="539" height="240" alt="image" src="https://github.com/user-attachments/assets/047b1db2-8fd8-4da5-a933-2a5f4bc89a1e" />
 <img width="605" height="474" alt="image" src="https://github.com/user-attachments/assets/83801fc7-d3f5-4429-bc32-60e9356e59e3" />
 <img width="517" height="418" alt="image" src="https://github.com/user-attachments/assets/5f46ff5f-3ebe-46d7-92a1-5492f3214bca" />
+<html>
+<body>
+<!--StartFragment--><p class="font-claude-response-body break-words whitespace-normal"><strong>Modelagem de Teste de API — Análise de Valor de Borda Questao 5</strong><br>
+<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">POST /api/workspaces</code> — Campo <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">name</code> — limite: <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">MaxLength(100)</code></p>
+<div class="overflow-x-auto w-full px-2 mb-6">
+Caso | Tamanho | Valor | Resultado Esperado
+-- | -- | -- | --
+CT01 | 0 | "" | 400 Bad Request
+CT02 | 1 | "A" | 200 OK
+CT03 | 99 | string com 99 chars | 200 OK
+CT04 | 100 | string com 100 chars | 200 OK
+CT05 | 101 | string com 101 chars | 400 Bad Request
+
+</div><!--EndFragment-->
+</body>
+</html> 
