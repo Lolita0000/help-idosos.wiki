@@ -6,26 +6,16 @@
 
 ### AINDA EM PRODUÇÃO: pagina teste 
 
-### Ambiente de testes
-
-
+## Ambiente de testes
 
 | Item | Valor |
-
 |------|-------|
-
 | Ferramenta | Robot Framework |
-
 | Biblioteca | SeleniumLibrary |
-
 | Navegador | Google Chrome |
-
 | Ambiente | Local (localhost) |
-
 | URL | http://localhost:5176 |
-
-| Data de execução | 17/06/2026 |
-
+| Data de execução | 18/06/2026 |
 
 
 ### Casos de Teste e Evidências
