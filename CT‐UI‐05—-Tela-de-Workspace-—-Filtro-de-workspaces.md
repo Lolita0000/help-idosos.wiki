@@ -22,24 +22,19 @@
 
 
 
-**CT-01 — Cadastro sem aceitar os termos**
+## CT-UI-05 — Tela de Workspace — Filtro de workspaces
+
+Resultado esperado:
+Ao selecionar um filtro (Todos, Admin ou Membro), o sistema deve exibir apenas os workspaces correspondentes ao filtro escolhido.
+
+Resultado obtido:
+O sistema realizou a filtragem dos workspaces corretamente conforme a opção selecionada.
+
+Status:
+Aprovado
 
 
-
-Resultado esperado: Cadastro bloqueado — sistema não deve permitir o envio sem aceitar os termos
-
-
-
-Resultado obtido: Cadastro executado sem bloqueio — sistema permitiu o envio sem aceitar os termos
-
-
-
-Status: Reprovado
-
-
-
-<img width="897" height="593" alt="image" src="https://github.com/user-attachments/assets/ad678ad2-5d11-4549-bd81-dbcada0b357c" />
-
+<img width="959" height="445" alt="image" src="https://github.com/user-attachments/assets/03c87c92-a21e-4378-ab55-36cef6d1228e" />
 
 
 ---
