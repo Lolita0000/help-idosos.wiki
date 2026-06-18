@@ -1,5 +1,7 @@
 ## Modelagem: Tela de Recuperação de Senha — Teste 1
 
+-Responsável: Pedro Antônio Aires Coelho
+
 **Técnica:** Partição de Equivalência
 
 **Interface:** Tela de Recuperação de Senha (`/RecuperarSenha`) — `http://localhost:5173`
