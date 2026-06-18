@@ -126,7 +126,8 @@ pm.test("Status code deve ser 400", function () {
 **Evidência CT01:**
 > Print do Postman mostrando o Body enviado e a resposta 200 OK.
 
-![Selecione esta linha e cole o print do Postman do CT01]()
+<img width="1092" height="397" alt="image" src="https://github.com/user-attachments/assets/f4a6afce-8918-41a9-8618-528f1eb18447" />
+
 
 **CT02 — ID inexistente**
 * **Resultado esperado:** 404 Not Found
@@ -136,7 +137,7 @@ pm.test("Status code deve ser 400", function () {
 **Evidência CT02:**
 > Print do Postman mostrando a requisição para o ID 9999 e a resposta 404 Not Found.
 
-![Selecione esta linha e cole o print do Postman do CT02]()
+<img width="1080" height="403" alt="image" src="https://github.com/user-attachments/assets/2c3aa6f8-8187-4ef1-a26a-7d9f754dc81a" />
 
 **CT03 — ID inválido**
 * **Resultado esperado:** 400 Bad Request
@@ -146,4 +147,4 @@ pm.test("Status code deve ser 400", function () {
 **Evidência CT03:**
 > Print do Postman mostrando a requisição com letras na URL ("abc") e a resposta 400 Bad Request.
 
-![Selecione esta linha e cole o print do Postman do CT03]()
+<img width="1112" height="437" alt="image" src="https://github.com/user-attachments/assets/4f31feb8-5e2f-4744-9366-f8ab3aef40ec" />
