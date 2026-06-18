@@ -159,7 +159,7 @@ pm.test("Status code deve ser 404", function () {
 ```
 # Relatório de Execução de Testes
 
-Endpoint testado: PATCH /api/workspaces/{id}
+**Endpoint testado:** `PATCH /api/workspaces/{id}`
 
 Ambiente de testes: Ferramenta Postman / Ambiente Local
 
