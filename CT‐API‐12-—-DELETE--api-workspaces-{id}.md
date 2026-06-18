@@ -1,6 +1,6 @@
 # Modelagem de Teste de API — Deletar Workspace
 
-**Responsável:** Anna Marques  
+**Responsável:** Anna Júlia Cúrcio Marques  
 **Técnica:** Particionamento de Equivalência  
 **Endpoint:** `DELETE /api/workspaces/{id}`
 
