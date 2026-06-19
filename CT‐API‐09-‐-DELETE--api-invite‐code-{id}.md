@@ -251,9 +251,7 @@ Status:
 
 Aprovado / Reprovado
 
-Evidência:
 
-[IMAGEM CT-01]
 
 ---
 
@@ -271,9 +269,6 @@ Status:
 
 Aprovado / Reprovado
 
-Evidência:
-
-[IMAGEM CT-02]
 
 ---
 
@@ -288,14 +283,13 @@ Evidência:
 # Evidências
 
 ## Teste válido:
-
-[Inserir imagem do Postman]
+<img width="221" height="232" alt="image" src="https://github.com/user-attachments/assets/d4ca8e83-73a9-4f15-8762-7062a3ba5b88" />]
 
 ---
 
 ## Teste inválido:
 
-[Inserir imagem do Postman]
+<img width="218" height="232" alt="image" src="https://github.com/user-attachments/assets/4e975d52-8a17-42c8-8a2c-0a246d516e46" />
 
 ---
 
