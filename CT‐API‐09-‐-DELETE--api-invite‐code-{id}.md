@@ -1,250 +1,308 @@
-## Modelagem: POST /api/users/create 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Modelagem: DELETE /api/invite-code/{id}</h1><p>-Responsável: Maria Sabrina</p><p><strong>Técnica:</strong> Particionamento de Equivalência</p><p>O endpoint recebe o identificador (<code inline="">id</code>) de um código de convite e realiza a exclusão do registro correspondente no sistema. As partições foram definidas considerando a existência do código de convite informado.</p><h3>Partições de Equivalência — ID do Código de Convite</h3>
+Índice | Partição | Descrição | Resultado Esperado
+-- | -- | -- | --
+P1 | ID válido | ID corresponde a um código de convite existente no sistema | 200 OK / 204 No Content
+P2 | ID inexistente | ID informado não possui registro correspondente | 404 Not Found
 
--Responsável: Letícia Rodrigues de Souza
+<hr><h1>Evidências</h1><h2>Teste válido:</h2><p>[Inserir imagem do Postman]</p><hr><h2>Teste inválido:</h2><p>[Inserir imagem do Postman]</p><hr><h1>Conclusão</h1><p>Os testes realizados utilizando o Postman no endpoint <code inline="">DELETE /api/invite-code/{id}</code> tiveram como objetivo validar o comportamento da API durante a exclusão de códigos de convite.</p><p>O CT-01 verifica se o sistema permite remover corretamente um código de convite existente, retornando sucesso quando o identificador informado é válido.</p><p>O CT-02 valida o tratamento de erros quando um identificador inexistente é enviado, garantindo que a API retorne uma resposta adequada ao usuário.</p><p>Após a execução dos testes, os resultados devem ser analisados para verificar se o comportamento do endpoint está de acordo com os requisitos esperados.</p></body></html><!--EndFragment-->
+</body>
+</html># Modelagem: DELETE /api/invite-code/{id}
+
+-Responsável: Maria Sabrina
 
 **Técnica:** Particionamento de Equivalência
 
-O endpoint recebe `name`, `email` e `password` (todos obrigatórios). As partições são definidas pela validade do formato do email informado no cadastro.
+O endpoint recebe o identificador (`id`) de um código de convite e realiza a exclusão do registro correspondente no sistema. As partições foram definidas considerando a existência do código de convite informado.
 
-### Partições de Equivalência — Email
+### Partições de Equivalência — ID do Código de Convite
 
-| Índice | Partição | Descrição | Resultado Esperado |
-|--------|----------|-----------|-------------------|
-| P1 | Email inválido | Email sem o caractere @ | 400 Bad Request |
-| P2 | Email válido | Email com formato correto | 200 OK |
-
-### Casos de Teste
-
-**CT-01 — Partição P2: Email válido**
-
-```json
-{
-  "name": "Maria Teste",
-  "email": "maria@email.com",
-  "password": "Senha@123"
-}
-```
-
-Resultado esperado: Usuário criado com sucesso — 200 OK
+| Índice | Partição       | Descrição                                                  | Resultado Esperado      |
+| ------ | -------------- | ---------------------------------------------------------- | ----------------------- |
+| P1     | ID válido      | ID corresponde a um código de convite existente no sistema | 200 OK / 204 No Content |
+| P2     | ID inexistente | ID informado não possui registro correspondente            | 404 Not Found           |
 
 ---
 
-**CT-02 — Partição P1: Email inválido**
+# Casos de Teste
 
-```json
-{
-  "name": "Maria Teste",
-  "email": "emailinvalido",
-  "password": "Senha@123"
-}
+## **CT-01 — Partição P1: Exclusão de código de convite existente**
+
+Endpoint:
+
+```
+DELETE /api/invite-code/1
 ```
 
-Resultado esperado: 400 Bad Request — Email inválido
+Resultado esperado:
+
+Código de convite removido com sucesso — 200 OK / 204 No Content
 
 ---
 
-## Documentação da API — Criação de Usuário
+## **CT-02 — Partição P2: Exclusão de código de convite inexistente**
 
-### Endpoint
-`POST /api/users/create`
+Endpoint:
 
-### Descrição
-Responsável pelo cadastro de novos usuários no sistema. Recebe os dados do usuário e os persiste no banco de dados, retornando os dados do usuário criado.
+```
+DELETE /api/invite-code/99999
+```
 
-### Requisição
+Resultado esperado:
 
-**Headers**
+404 Not Found — Código de convite não encontrado
 
-| Chave | Valor |
-|-------|-------|
+---
+
+# Documentação da API — Exclusão de Código de Convite
+
+## Endpoint
+
+`DELETE /api/invite-code/{id}`
+
+## Descrição
+
+Responsável pela exclusão de um código de convite existente no sistema através do seu identificador único.
+
+---
+
+# Requisição
+
+## Headers
+
+| Chave        | Valor            |
+| ------------ | ---------------- |
 | Content-Type | application/json |
 
-**Autenticação**
+---
+
+## Autenticação
 
 Não aplicável.
 
-**Body**
+---
 
-| Campo | Tipo | Obrigatório | Descrição |
-|-------|------|-------------|-----------|
-| name | string | Sim | Nome completo do usuário |
-| email | string | Sim | Endereço de email do usuário |
-| password | string | Sim | Senha de acesso do usuário |
+## Parâmetros da URL
 
-```json
-{
-  "name": "string",
-  "email": "string",
-  "password": "string"
-}
+| Campo | Tipo    | Obrigatório | Descrição                                            |
+| ----- | ------- | ----------- | ---------------------------------------------------- |
+| id    | integer | Sim         | Identificador do código de convite que será removido |
+
+Exemplo:
+
+```
+DELETE /api/invite-code/1
 ```
 
-### Respostas
+---
 
-**200 — Usuário criado com sucesso**
+# Respostas
 
-```json
-{
-  "id": 1,
-  "name": "Maria Teste",
-  "email": "maria@email.com",
-  "createdAt": "2026-06-17T22:35:44.6259771Z"
-}
-```
-
-**400 — Campos obrigatórios ausentes**
+## **200/204 — Código removido com sucesso**
 
 ```json
 {
-  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
-  "title": "One or more validation errors occurred.",
-  "status": 400,
-  "errors": {
-    "Name": ["The Name field is required."],
-    "Email": ["The Email field is required."],
-    "Password": ["The Password field is required."]
-  }
+  "message": "Código de convite removido com sucesso."
 }
 ```
 
 ---
 
-## Implementação no Postman: POST /api/users/create
+## **404 — Código não encontrado**
 
-### Pré-requisitos
-
-- API rodando em `http://localhost:5281`
-- Postman instalado
-- Banco de dados inicializado
-
-### Passo a passo
-
-1. Abrir o Postman e criar um novo Environment chamado **Elo de Cuidado** (opcional)
-2. Adicionar variável `baseUrl` com valor `http://localhost:5281`
-3. Criar uma Collection chamada **Elo de Cuidado - Testes** (opcional)
-4. Criar request **TC-01 - Criar usuário válido:**
-   - Método: `POST`
-   - URL: `{{baseUrl}}/api/users/create`
-   - Aba **Body**: selecionar `raw` > `JSON`
-   - Conteúdo do body:
 ```json
 {
-  "name": "Maria Teste",
-  "email": "maria@email.com",
-  "password": "Senha@123"
+  "status": 404,
+  "message": "Código de convite não encontrado."
 }
 ```
-   - Na aba **Scripts → Post-res**, inserir o script do TC-01 abaixo
-5. Criar request **TC-02 - Email inválido:**
-   - Método: `POST`
-   - URL: `{{baseUrl}}/api/users/create`
-   - Aba **Body**: selecionar `raw` > `JSON`
-   - Conteúdo do body:
-```json
-{
-  "name": "Maria Teste",
-  "email": "emailinvalido",
-  "password": "Senha@123"
-}
-```
-   - Na aba **Scripts → Post-res**, inserir o script do TC-02 abaixo
-6. Selecionar o environment **Elo de Cuidado** e executar as duas requests
 
-### Script - TC-01
+---
+
+# Implementação no Postman: DELETE /api/invite-code/{id}
+
+## Pré-requisitos
+
+* API rodando em `http://localhost:5281`
+* Postman instalado
+* Código de convite existente para teste
+
+---
+
+# Passo a passo
+
+## 1. Criar request CT-01 — Excluir código válido
+
+Método:
+
+```
+DELETE
+```
+
+URL:
+
+```
+{{baseUrl}}/api/invite-code/1
+```
+
+Body:
+
+Não possui body.
+
+Executar clicando em:
+
+```
+Send
+```
+
+---
+
+## 2. Criar request CT-02 — Excluir código inexistente
+
+Método:
+
+```
+DELETE
+```
+
+URL:
+
+```
+{{baseUrl}}/api/invite-code/99999
+```
+
+Body:
+
+Não possui body.
+
+Executar clicando em:
+
+```
+Send
+```
+
+---
+
+# Scripts Postman
+
+## Script — CT-01
 
 ```javascript
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
+pm.test("Status code deve ser 200 ou 204", function () {
+    pm.expect(pm.response.code).to.be.oneOf([200,204]);
 });
 
-pm.test("Resposta contém ID do usuário", function () {
-    let body = pm.response.json();
-    pm.expect(body).to.have.property("id");
-});
+pm.test("Resposta confirma exclusão do convite", function () {
+    let body = pm.response.text();
 
-pm.test("Resposta contém email cadastrado", function () {
-    let body = pm.response.json();
-    pm.expect(body.email).to.eql("maria@email.com");
-});
-
-pm.test("Resposta contém nome cadastrado", function () {
-    let body = pm.response.json();
-    pm.expect(body.name).to.eql("Maria Teste");
-});
-
-pm.test("Resposta contém data de criação", function () {
-    let body = pm.response.json();
-    pm.expect(body).to.have.property("createdAt");
+    pm.expect(body).to.not.be.empty;
 });
 ```
 
-### Script - TC-02
+---
+
+## Script — CT-02
 
 ```javascript
-pm.test("Status code deve ser 400 para email inválido", function () {
-    pm.response.to.have.status(400);
+pm.test("Status code deve ser 404 para ID inexistente", function () {
+    pm.response.to.have.status(404);
 });
 ```
 
 ---
 
-## Relatório de Execução de Testes — POST /api/users/create
+# Relatório de Execução de Testes — DELETE /api/invite-code/{id}
 
-### Endpoint testado
-`POST /api/users/create`
+## Endpoint testado
 
-### Ambiente de testes
-
-| Item | Valor |
-|------|-------|
-| Ferramenta | Postman |
-| Ambiente | Local (localhost) |
-| Base URL | http://localhost:5281 |
-| Data de execução | 17/06/2026 |
-
-### Casos de Teste e Evidências
-
-**CT-01 — Cadastro com dados válidos**
-
-Resultado esperado: 200 — Usuário criado com sucesso
-
-Resultado obtido: 200 — Usuário criado com sucesso
-
-Status: Aprovado
-
-[IMAGEM TC-01]
+```
+DELETE /api/invite-code/{id}
+```
 
 ---
 
-**CT-02 — Email em formato inválido**
+# Ambiente de testes
 
-Resultado esperado: 400 — Email inválido
-
-Resultado obtido: 200 — Usuário criado com sucesso
-
-Status: Reprovado
-
-[IMAGEM TC-02]
+| Item             | Valor                 |
+| ---------------- | --------------------- |
+| Ferramenta       | Postman               |
+| Ambiente         | Local (localhost)     |
+| Base URL         | http://localhost:5281/ |
+| Data de execução | 18/06/2026            |
 
 ---
 
-### Resumo dos Resultados
+# Casos de Teste e Evidências
+
+## **CT-01 — Exclusão com ID válido**
+
+Resultado esperado:
+
+200 OK / 204 No Content — Código removido com sucesso
+
+Resultado obtido:
+
+[Preencher após execução]
+
+Status:
+
+Aprovado / Reprovado
+
+Evidência:
+
+[IMAGEM CT-01]
+
+---
+
+## **CT-02 — Exclusão com ID inexistente**
+
+Resultado esperado:
+
+404 Not Found — Código não encontrado
+
+Resultado obtido:
+
+[Preencher após execução]
+
+Status:
+
+Aprovado / Reprovado
+
+Evidência:
+
+[IMAGEM CT-02]
+
+---
+
+# Resumo dos Resultados
 
 | Total de testes | Aprovados | Reprovados |
-|-----------------|-----------|------------|
-| 2 | 1 | 1 |
+| --------------- | --------- | ---------- |
+| 2               | -         | -          |
 
-## Evidências:
+---
 
-- Teste Válido:
+# Evidências
 
-<img width="1600" height="1005" alt="image" src="https://github.com/user-attachments/assets/25547b07-f533-404a-a651-ea147d18cedd" />
+## Teste válido:
 
-- Teste inválido:
+[Inserir imagem do Postman]
 
-<img width="1374" height="868" alt="image" src="https://github.com/user-attachments/assets/2b768b9d-338d-42e4-b8cd-475f2b4317fa" />
+---
 
+## Teste inválido:
 
-### Conclusão
+[Inserir imagem do Postman]
 
-Os testes executados utilizando o Postman revelaram uma falha no endpoint `POST /api/users/create`. O CT-01 confirmou o comportamento esperado para dados válidos, retornando 200 OK com os dados do usuário criado. Porém, o CT-02 revelou um bug no sistema: o endpoint não valida o formato do email informado, aceitando valores sem o caractere `@` e retornando 200 OK quando o esperado seria 400 Bad Request. Recomenda-se a implementação de validação de formato de email no backend antes de persistir os dados no banco.
+---
+
+# Conclusão
+
+Os testes realizados utilizando o Postman no endpoint `DELETE /api/invite-code/{id}` tiveram como objetivo validar o comportamento da API durante a exclusão de códigos de convite.
+
+O CT-01 verifica se o sistema permite remover corretamente um código de convite existente, retornando sucesso quando o identificador informado é válido.
+
+O CT-02 valida o tratamento de erros quando um identificador inexistente é enviado, garantindo que a API retorne uma resposta adequada ao usuário.
+
+Após a execução dos testes, os resultados devem ser analisados para verificar se o comportamento do endpoint está de acordo com os requisitos esperados.
