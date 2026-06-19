@@ -100,19 +100,19 @@ robot tests/recuperar_senha_fluxo.robot
 
 **CT01 — Tela de confirmação com e-mail exibido**
 
-![CT01 aprovado](ui08_ct01_pass.png)
+<img width="1100" height="580" alt="ui08_ct01_pass" src="https://github.com/user-attachments/assets/c67b7b0c-7c39-49d4-8dce-5ef50ccd090d" />
 
 ---
 
 **CT02 — Formulário resetado ao clicar em "Tentar outro e-mail"**
 
-![CT02 aprovado](ui08_ct02_pass.png)
+<img width="1100" height="580" alt="ui08_ct02_pass" src="https://github.com/user-attachments/assets/4240dfb6-3468-4629-a25a-ddffdb5cd9ae" />
 
 ---
 
 **CT03 — Redirecionamento para tela de login**
 
-![CT03 aprovado](ui08_ct03_pass.png)
+<img width="1100" height="580" alt="ui08_ct03_pass" src="https://github.com/user-attachments/assets/1afe9a55-bc3e-409f-8be1-d45dfde6df48" />
 
 ---
 
