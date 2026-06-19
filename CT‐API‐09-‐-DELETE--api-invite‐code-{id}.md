@@ -1,210 +1,115 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Modelagem: DELETE /api/invite-code/{id}</h1><p>-Responsável: Maria Sabrina</p><p><strong>Técnica:</strong> Particionamento de Equivalência</p><p>O endpoint recebe o identificador (<code inline="">id</code>) de um código de convite e realiza a exclusão do registro correspondente no sistema. As partições foram definidas considerando a existência do código de convite informado.</p><h3>Partições de Equivalência — ID do Código de Convite</h3>
-Índice | Partição | Descrição | Resultado Esperado
--- | -- | -- | --
-P1 | ID válido | ID corresponde a um código de convite existente no sistema | 200 OK / 204 No Content
-P2 | ID inexistente | ID informado não possui registro correspondente | 404 Not Found
-
-<hr><h1>Evidências</h1><h2>Teste válido:</h2><p><img width="221" height="232" alt="image" src="https://github.com/user-attachments/assets/d4ca8e83-73a9-4f15-8762-7062a3ba5b88" />]</p><hr><h2>Teste inválido:</h2><p>
-<img width="218" height="232" alt="image" src="https://github.com/user-attachments/assets/4e975d52-8a17-42c8-8a2c-0a246d516e46" />
-</p><hr><h1>Conclusão</h1><p>Os testes realizados utilizando o Postman no endpoint <code inline="">DELETE /api/invite-code/{id}</code> tiveram como objetivo validar o comportamento da API durante a exclusão de códigos de convite.</p><p>O CT-01 verifica se o sistema permite remover corretamente um código de convite existente, retornando sucesso quando o identificador informado é válido.</p><p>O CT-02 valida o tratamento de erros quando um identificador inexistente é enviado, garantindo que a API retorne uma resposta adequada ao usuário.</p><p>Após a execução dos testes, os resultados devem ser analisados para verificar se o comportamento do endpoint está de acordo com os requisitos esperados.</p></body></html><!--EndFragment-->
-</body>
-</html># Modelagem: DELETE /api/invite-code/{id}
+## Modelagem: DELETE /api/invite-code/{id}
 
 -Responsável: Maria Sabrina
 
 **Técnica:** Particionamento de Equivalência
 
-O endpoint recebe o identificador (`id`) de um código de convite e realiza a exclusão do registro correspondente no sistema. As partições foram definidas considerando a existência do código de convite informado.
+O endpoint exclui permanentemente um código de convite pelo seu `id`, recebido como parâmetro de rota. A rota tem restrição de tipo inteiro (`{id:int}`). As partições são definidas pela existência do código no banco de dados.
 
-### Partições de Equivalência — ID do Código de Convite
+### Partições de Equivalência — id
 
-| Índice | Partição       | Descrição                                                  | Resultado Esperado      |
-| ------ | -------------- | ---------------------------------------------------------- | ----------------------- |
-| P1     | ID válido      | ID corresponde a um código de convite existente no sistema | 200 OK / 204 No Content |
-| P2     | ID inexistente | ID informado não possui registro correspondente            | 404 Not Found           |
+| Índice | Partição | Descrição | Resultado Esperado |
+|--------|----------|-----------|-------------------|
+| P1 | ID existente | `id` de um convite presente no banco | 200 OK — convite excluído |
+| P2 | ID inexistente | `id` inteiro não cadastrado no banco | 404 Not Found |
 
----
+> Observação: por causa da restrição de rota `{id:int}`, um `id` não numérico (ex.: `abc`) não casa com a rota e resulta em 404 — não chega ao serviço.
 
-# Casos de Teste
+### Casos de Teste
 
-## **CT-01 — Partição P1: Exclusão de código de convite existente**
+**CT-01 — Partição P1: ID existente**
 
-Endpoint:
+Parâmetro de rota: `id` de um convite previamente criado (ex.: variável `inviteCodeId` definida no CT-API-08).
 
-```
-DELETE /api/invite-code/1
-```
-
-Resultado esperado:
-
-Código de convite removido com sucesso — 200 OK / 204 No Content
+Resultado esperado: Convite excluído com sucesso — 200 OK.
 
 ---
 
-## **CT-02 — Partição P2: Exclusão de código de convite inexistente**
+**CT-02 — Partição P2: ID inexistente**
 
-Endpoint:
+Parâmetro de rota: `id = 99999`
 
-```
-DELETE /api/invite-code/99999
-```
-
-Resultado esperado:
-
-404 Not Found — Código de convite não encontrado
+Resultado esperado: 404 Not Found — código de convite não encontrado.
 
 ---
 
-# Documentação da API — Exclusão de Código de Convite
+## Documentação da API — Exclusão de Código de Convite
 
-## Endpoint
-
+### Endpoint
 `DELETE /api/invite-code/{id}`
 
-## Descrição
+### Descrição
+Exclui permanentemente um código de convite pelo seu ID. Retorna 200 quando o convite existe e é removido; 404 quando não há convite com o ID informado.
 
-Responsável pela exclusão de um código de convite existente no sistema através do seu identificador único.
+### Requisição
 
----
+**Headers**
 
-# Requisição
-
-## Headers
-
-| Chave        | Valor            |
-| ------------ | ---------------- |
+| Chave | Valor |
+|-------|-------|
 | Content-Type | application/json |
 
----
-
-## Autenticação
+**Autenticação**
 
 Não aplicável.
 
----
+**Parâmetros de Rota**
 
-## Parâmetros da URL
+| Parâmetro | Tipo | Obrigatório | Descrição |
+|-----------|------|-------------|-----------|
+| id | int | Sim | ID do código de convite a ser excluído |
 
-| Campo | Tipo    | Obrigatório | Descrição                                            |
-| ----- | ------- | ----------- | ---------------------------------------------------- |
-| id    | integer | Sim         | Identificador do código de convite que será removido |
+### Respostas
 
-Exemplo:
+**200 — Código de convite excluído com sucesso**
 
-```
-DELETE /api/invite-code/1
-```
+Corpo vazio.
 
----
-
-# Respostas
-
-## **200/204 — Código removido com sucesso**
+**404 — Código de convite não encontrado**
 
 ```json
 {
-  "message": "Código de convite removido com sucesso."
-}
-```
-
----
-
-## **404 — Código não encontrado**
-
-```json
-{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+  "title": "Not Found",
   "status": 404,
-  "message": "Código de convite não encontrado."
+  "traceId": "00-792a7bf3f922f59827c95571968c51a1-041a6fd868f27ae0-00"
 }
 ```
 
 ---
 
-# Implementação no Postman: DELETE /api/invite-code/{id}
+## Implementação no Postman: DELETE /api/invite-code/{id}
 
-## Pré-requisitos
+### Pré-requisitos
 
-* API rodando em `http://localhost:5281`
-* Postman instalado
-* Código de convite existente para teste
+- API rodando em `http://localhost:5281`
+- Para o CT-01: um código de convite existente no banco (ex.: criado pelo CT-API-08, que define a variável `inviteCodeId`)
+- Postman instalado
 
----
+### Passo a passo
 
-# Passo a passo
+1. Na collection **Elo de Cuidado - Testes**, criar request **TC-01 - Excluir convite existente:**
+   - Método: `DELETE`
+   - URL: `{{baseUrl}}/api/invite-code/{{inviteCodeId}}`
+   - Body: nenhum
+   - Na aba **Scripts → Post-res**, inserir o script do TC-01 abaixo
+2. Criar request **TC-02 - Excluir convite inexistente:**
+   - Método: `DELETE`
+   - URL: `{{baseUrl}}/api/invite-code/99999`
+   - Body: nenhum
+   - Na aba **Scripts → Post-res**, inserir o script do TC-02 abaixo
+3. Executar primeiro o CT-API-08 (POST) para popular `inviteCodeId` no environment
+4. Executar o TC-01 e, em seguida, o TC-02
 
-## 1. Criar request CT-01 — Excluir código válido
-
-Método:
-
-```
-DELETE
-```
-
-URL:
-
-```
-{{baseUrl}}/api/invite-code/1
-```
-
-Body:
-
-Não possui body.
-
-Executar clicando em:
-
-```
-Send
-```
-
----
-
-## 2. Criar request CT-02 — Excluir código inexistente
-
-Método:
-
-```
-DELETE
-```
-
-URL:
-
-```
-{{baseUrl}}/api/invite-code/99999
-```
-
-Body:
-
-Não possui body.
-
-Executar clicando em:
-
-```
-Send
-```
-
----
-
-# Scripts Postman
-
-## Script — CT-01
+### Script - TC-01
 
 ```javascript
-pm.test("Status code deve ser 200 ou 204", function () {
-    pm.expect(pm.response.code).to.be.oneOf([200,204]);
-});
-
-pm.test("Resposta confirma exclusão do convite", function () {
-    let body = pm.response.text();
-
-    pm.expect(body).to.not.be.empty;
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
 });
 ```
 
----
-
-## Script — CT-02
+### Script - TC-02
 
 ```javascript
 pm.test("Status code deve ser 404 para ID inexistente", function () {
@@ -214,91 +119,62 @@ pm.test("Status code deve ser 404 para ID inexistente", function () {
 
 ---
 
-# Relatório de Execução de Testes — DELETE /api/invite-code/{id}
+## Relatório de Execução de Testes — DELETE /api/invite-code/{id}
 
-## Endpoint testado
+### Endpoint testado
+`DELETE /api/invite-code/{id}`
 
-```
-DELETE /api/invite-code/{id}
-```
+### Ambiente de testes
 
----
+| Item | Valor |
+|------|-------|
+| Ferramenta | Postman / Newman (CLI oficial do Postman) |
+| Ambiente | Local (localhost) |
+| Base URL | http://localhost:5281 |
+| Banco de dados | SQLite com `Foreign Keys=False` — mesma configuração dos testes unitários do projeto, pois não havia MariaDB disponível |
+| Correção aplicada para executar | Registro de `IInviteCodeService` na injeção de dependências (pendência do `Program.cs` da main — ver achados) |
+| Data de execução | 18/06/2026 |
 
-# Ambiente de testes
+### Casos de Teste e Evidências
 
-| Item             | Valor                 |
-| ---------------- | --------------------- |
-| Ferramenta       | Postman               |
-| Ambiente         | Local (localhost)     |
-| Base URL         | http://localhost:5281/ |
-| Data de execução | 18/06/2026            |
+**CT-01 — Exclusão de convite existente**
 
----
+Resultado esperado: 200 — Convite excluído com sucesso
 
-# Casos de Teste e Evidências
+Resultado obtido: 200 OK — o convite criado no CT-API-08 foi excluído com sucesso (corpo vazio)
 
-## **CT-01 — Exclusão com ID válido**
-
-Resultado esperado:
-
-200 OK / 204 No Content — Código removido com sucesso
-
-Resultado obtido:
-
-[Preencher após execução]
-
-Status:
-
-Aprovado / Reprovado
-
-
+Status: **Aprovado**
+<img width="1280" height="800" alt="evidencia-CT-API-09-TC01-200" src="https://github.com/user-attachments/assets/bb03434a-1822-418f-94aa-c26d963d5037" />
 
 ---
 
-## **CT-02 — Exclusão com ID inexistente**
+**CT-02 — Exclusão de convite inexistente**
 
-Resultado esperado:
+Resultado esperado: 404 — Convite não encontrado
 
-404 Not Found — Código não encontrado
+Resultado obtido: 404 Not Found — `id = 99999` não existe no banco
 
-Resultado obtido:
+Status: **Aprovado**
 
-[Preencher após execução]
-
-Status:
-
-Aprovado / Reprovado
+<img width="1280" height="800" alt="evidencia-CT-API-09-TC02-404" src="https://github.com/user-attachments/assets/ca44f04c-f21f-411d-b318-3c4137d4faf6" />
 
 
 ---
 
-# Resumo dos Resultados
+### Resumo dos Resultados
 
 | Total de testes | Aprovados | Reprovados |
-| --------------- | --------- | ---------- |
-| 2               | -         | -          |
+|-----------------|-----------|------------|
+| 2 | 2 | 0 |
 
----
+### Achados de teste / Pendências conhecidas no código
 
-# Evidências
+> Observações da análise do código-fonte atual (`backend/`) que afetam a execução deste endpoint.
 
-## Teste válido:
-<img width="221" height="232" alt="image" src="https://github.com/user-attachments/assets/d4ca8e83-73a9-4f15-8762-7062a3ba5b88" />]
+1. **`IInviteCodeService` não está registrado na injeção de dependências** (`Program.cs` registra apenas `IUserService`). O `InviteCodeController` depende de `IInviteCodeService`, então qualquer chamada — inclusive o DELETE — retorna **500** antes de executar a lógica. Correção: adicionar `builder.Services.AddScoped<IInviteCodeService, InviteCodeService>();`. Enquanto isso não for corrigido, o CT-01 e o CT-02 retornam 500 em vez de 200/404.
+2. **Pré-condição do CT-01 depende de um convite existente.** Como o `POST /api/invite-code` também está bloqueado pelos defeitos descritos no CT-API-08 (DI e `WorkspaceId`/FK), criar um convite válido para excluir exige antes corrigir o POST ou inserir um registro diretamente no banco.
+3. A restrição de rota `{id:int}` garante que IDs não inteiros não cheguem ao serviço (retornam 404 pela própria rota), o que torna desnecessário um caso de teste específico para tipo inválido.
 
----
+### Conclusão
 
-## Teste inválido:
-
-<img width="218" height="232" alt="image" src="https://github.com/user-attachments/assets/4e975d52-8a17-42c8-8a2c-0a246d516e46" />
-
----
-
-# Conclusão
-
-Os testes realizados utilizando o Postman no endpoint `DELETE /api/invite-code/{id}` tiveram como objetivo validar o comportamento da API durante a exclusão de códigos de convite.
-
-O CT-01 verifica se o sistema permite remover corretamente um código de convite existente, retornando sucesso quando o identificador informado é válido.
-
-O CT-02 valida o tratamento de erros quando um identificador inexistente é enviado, garantindo que a API retorne uma resposta adequada ao usuário.
-
-Após a execução dos testes, os resultados devem ser analisados para verificar se o comportamento do endpoint está de acordo com os requisitos esperados.
+O endpoint `DELETE /api/invite-code/{id}` foi modelado por Particionamento de Equivalência sobre a existência do `id` (existente → 200; inexistente → 404) e executado contra os endpoints reais. **Ambos os casos passaram:** o CT-01 excluiu com 200 OK um convite previamente criado e o CT-02 retornou 404 para um `id` inexistente — comportamento coerente com `InviteCodeService.DeleteAsync` e com os testes unitários do projeto (`DeleteAsync_DeveInvalidarCodigoExistente` e `DeleteAsync_DeveRetornarFalse_QuandoCodigoNaoExistir`). A execução exigiu o registro de `IInviteCodeService` na injeção de dependências (pendência da main, sem a qual o controller retorna 500).
