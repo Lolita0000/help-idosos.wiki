@@ -11,7 +11,7 @@ P2 | Dados inválidos | Requisição com campos obrigatórios ausentes ou inform
 
 
 </p><hr><h2>Teste inválido:</h2><p>
-<img width="413" height="129" alt="image" src="https://github.com/user-attachments/assets/b014842c-e3a6-42a6-afd6-027518c3ccd7" />
+<img width="523" height="130" alt="image" src="https://github.com/user-attachments/assets/e37c400f-1285-4d42-943b-36d19452e0de" />
 
 
 </p><hr><h1>Conclusão</h1><p>Os testes realizados utilizando o Postman no endpoint <code inline="">POST /api/invite-code</code> tiveram como objetivo validar o comportamento da API na criação de códigos de convite.</p><p>O teste com dados válidos verifica se o sistema permite a criação correta do convite e retorna as informações esperadas. Já o teste com dados inválidos avalia se a API realiza corretamente as validações dos campos obrigatórios, impedindo requisições inconsistentes.</p><p>Após a execução dos testes, os resultados devem ser analisados para identificar possíveis falhas de validação ou comportamento inesperado do endpoint.</p></body></html><!--EndFragment-->
