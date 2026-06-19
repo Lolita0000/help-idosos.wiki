@@ -79,13 +79,14 @@ robot tests/tela_inicial.robot
 
 **CT01 — Tela inicial carregada com botão Começar visível**
 
-![CT01 aprovado](ui07_ct01_pass.png)
+<img width="1100" height="580" alt="ui07_ct01_pass" src="https://github.com/user-attachments/assets/df110665-5aa6-4b7a-8e5f-138f9cc07bec" />
+
 
 ---
 
 **CT02 — Redirecionamento para tela de cadastro**
 
-![CT02 aprovado](ui07_ct02_pass.png)
+<img width="1100" height="580" alt="ui07_ct02_pass" src="https://github.com/user-attachments/assets/8a1db82f-b2ed-4122-b3d4-25c8755c66fa" />
 
 ---
 
