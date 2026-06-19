@@ -1,4 +1,4 @@
-# Modelagem: Tela de Cadastro — Validação de Campos Obrigatórios
+# Modelagem: Tela de Cadastro — Redirecionamento para Login
 
 **Responsável:** Gabriel Eduardo Barbosa da Silva 
 **Técnica:** Transição de Estado / Fluxo de Navegação Básica 
