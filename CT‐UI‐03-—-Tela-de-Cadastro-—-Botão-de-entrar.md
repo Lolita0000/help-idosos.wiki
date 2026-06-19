@@ -92,18 +92,17 @@ O cenário consiste em validar o fluxo de navegação primário do usuário não
 
 ### 1. Resumo da Execução
 > Aqui está o print do terminal mostrando a execução finalizada com sucesso.
-<img width="1323" height="552" alt="image" src="https://github.com/user-attachments/assets/83046337-edbe-472f-83fc-2e6479795036" />
+
 
 
 ### 2. Relatório Geral (`report.html`)
 > Print da tela verde de sucesso gerada pelo Robot Framework.
-<img width="1083" height="862" alt="image" src="https://github.com/user-attachments/assets/2fafe6ba-0652-43e3-b6ba-323429bfb0e8" />
+
 
 
 ### 3. Detalhamento por Caso de Teste (`log.html`)
 > Abaixo estão os prints de cada caso de teste expandido dentro do arquivo de log, comprovando a execução passo a passo.
-<img width="1892" height="870" alt="image" src="https://github.com/user-attachments/assets/aa9c0ea6-58f0-4bf8-9ea9-549b90e71564" />
+
 
 
 **Evidência CT01:**  
-<img width="1756" height="227" alt="image" src="https://github.com/user-attachments/assets/fe53b7fd-518d-4390-86e2-9da9358c3edb" />
