@@ -1,250 +1,298 @@
-## Modelagem: POST /api/users/create 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Modelagem: POST /api/invite-code</h1><p>-Responsável: Maria Sabrina Pinho dos Santos</p><p><strong>Técnica:</strong> Particionamento de Equivalência</p><p>O endpoint <code inline="">POST /api/invite-code</code> é responsável pela criação de códigos de convite no sistema. Os testes foram definidos considerando a validação dos dados enviados na requisição e o comportamento esperado para entradas válidas e inválidas.</p><h3>Partições de Equivalência — Código de Convite</h3>
+Índice | Partição | Descrição | Resultado Esperado
+-- | -- | -- | --
+P1 | Dados válidos | Requisição contendo todos os campos obrigatórios preenchidos corretamente | 200 OK / 201 Created
+P2 | Dados inválidos | Requisição com campos obrigatórios ausentes ou informações inválidas | 400 Bad Request
 
--Responsável: Letícia Rodrigues de Souza
+<hr><h1>Evidências</h1><h2>Teste válido:</h2><p>[Inserir imagem do Postman]</p><hr><h2>Teste inválido:</h2><p>[Inserir imagem do Postman]</p><hr><h1>Conclusão</h1><p>Os testes realizados utilizando o Postman no endpoint <code inline="">POST /api/invite-code</code> tiveram como objetivo validar o comportamento da API na criação de códigos de convite.</p><p>O teste com dados válidos verifica se o sistema permite a criação correta do convite e retorna as informações esperadas. Já o teste com dados inválidos avalia se a API realiza corretamente as validações dos campos obrigatórios, impedindo requisições inconsistentes.</p><p>Após a execução dos testes, os resultados devem ser analisados para identificar possíveis falhas de validação ou comportamento inesperado do endpoint.</p></body></html><!--EndFragment-->
+</body>
+</html># Modelagem: POST /api/invite-code
+
+-Responsável: Maria Sabrina Pinho dos Santos
 
 **Técnica:** Particionamento de Equivalência
 
-O endpoint recebe `name`, `email` e `password` (todos obrigatórios). As partições são definidas pela validade do formato do email informado no cadastro.
+O endpoint `POST /api/invite-code` é responsável pela criação de códigos de convite no sistema. Os testes foram definidos considerando a validação dos dados enviados na requisição e o comportamento esperado para entradas válidas e inválidas.
 
-### Partições de Equivalência — Email
+### Partições de Equivalência — Código de Convite
 
-| Índice | Partição | Descrição | Resultado Esperado |
-|--------|----------|-----------|-------------------|
-| P1 | Email inválido | Email sem o caractere @ | 400 Bad Request |
-| P2 | Email válido | Email com formato correto | 200 OK |
-
-### Casos de Teste
-
-**CT-01 — Partição P2: Email válido**
-
-```json
-{
-  "name": "Maria Teste",
-  "email": "maria@email.com",
-  "password": "Senha@123"
-}
-```
-
-Resultado esperado: Usuário criado com sucesso — 200 OK
+| Índice | Partição        | Descrição                                                                 | Resultado Esperado   |
+| ------ | --------------- | ------------------------------------------------------------------------- | -------------------- |
+| P1     | Dados válidos   | Requisição contendo todos os campos obrigatórios preenchidos corretamente | 200 OK / 201 Created |
+| P2     | Dados inválidos | Requisição com campos obrigatórios ausentes ou informações inválidas      | 400 Bad Request      |
 
 ---
 
-**CT-02 — Partição P1: Email inválido**
+## Casos de Teste
+
+### **CT-01 — Partição P1: Criação de código de convite válido**
 
 ```json
 {
-  "name": "Maria Teste",
-  "email": "emailinvalido",
-  "password": "Senha@123"
+  "email": "usuario@email.com"
 }
 ```
 
-Resultado esperado: 400 Bad Request — Email inválido
+Resultado esperado: Código de convite criado com sucesso — 200 OK / 201 Created
 
 ---
 
-## Documentação da API — Criação de Usuário
+### **CT-02 — Partição P2: Criação de código de convite com dados inválidos**
 
-### Endpoint
-`POST /api/users/create`
+```json
+{
+  "email": ""
+}
+```
 
-### Descrição
-Responsável pelo cadastro de novos usuários no sistema. Recebe os dados do usuário e os persiste no banco de dados, retornando os dados do usuário criado.
+Resultado esperado: 400 Bad Request — Dados obrigatórios inválidos
 
-### Requisição
+---
 
-**Headers**
+# Documentação da API — Criação de Código de Convite
 
-| Chave | Valor |
-|-------|-------|
+## Endpoint
+
+`POST /api/invite-code`
+
+## Descrição
+
+Responsável pela geração de um código de convite utilizado pelo sistema para permitir a entrada ou associação de novos usuários.
+
+## Requisição
+
+### Headers
+
+| Chave        | Valor            |
+| ------------ | ---------------- |
 | Content-Type | application/json |
 
-**Autenticação**
+### Autenticação
 
 Não aplicável.
 
-**Body**
+### Body
 
-| Campo | Tipo | Obrigatório | Descrição |
-|-------|------|-------------|-----------|
-| name | string | Sim | Nome completo do usuário |
-| email | string | Sim | Endereço de email do usuário |
-| password | string | Sim | Senha de acesso do usuário |
+| Campo | Tipo   | Obrigatório | Descrição                             |
+| ----- | ------ | ----------- | ------------------------------------- |
+| email | string | Sim         | Email do usuário associado ao convite |
 
 ```json
 {
-  "name": "string",
-  "email": "string",
-  "password": "string"
+  "email": "string"
 }
 ```
 
-### Respostas
+---
 
-**200 — Usuário criado com sucesso**
+# Respostas
+
+## **200/201 — Código de convite criado com sucesso**
 
 ```json
 {
   "id": 1,
-  "name": "Maria Teste",
-  "email": "maria@email.com",
-  "createdAt": "2026-06-17T22:35:44.6259771Z"
-}
-```
-
-**400 — Campos obrigatórios ausentes**
-
-```json
-{
-  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
-  "title": "One or more validation errors occurred.",
-  "status": 400,
-  "errors": {
-    "Name": ["The Name field is required."],
-    "Email": ["The Email field is required."],
-    "Password": ["The Password field is required."]
-  }
+  "code": "ABC123",
+  "email": "usuario@email.com",
+  "createdAt": "2026-06-18T14:00:00Z"
 }
 ```
 
 ---
 
-## Implementação no Postman: POST /api/users/create
+## **400 — Dados inválidos**
 
-### Pré-requisitos
-
-- API rodando em `http://localhost:5281`
-- Postman instalado
-- Banco de dados inicializado
-
-### Passo a passo
-
-1. Abrir o Postman e criar um novo Environment chamado **Elo de Cuidado** (opcional)
-2. Adicionar variável `baseUrl` com valor `http://localhost:5281`
-3. Criar uma Collection chamada **Elo de Cuidado - Testes** (opcional)
-4. Criar request **TC-01 - Criar usuário válido:**
-   - Método: `POST`
-   - URL: `{{baseUrl}}/api/users/create`
-   - Aba **Body**: selecionar `raw` > `JSON`
-   - Conteúdo do body:
 ```json
 {
-  "name": "Maria Teste",
-  "email": "maria@email.com",
-  "password": "Senha@123"
+  "status": 400,
+  "message": "Dados inválidos."
 }
 ```
-   - Na aba **Scripts → Post-res**, inserir o script do TC-01 abaixo
-5. Criar request **TC-02 - Email inválido:**
-   - Método: `POST`
-   - URL: `{{baseUrl}}/api/users/create`
-   - Aba **Body**: selecionar `raw` > `JSON`
-   - Conteúdo do body:
+
+---
+
+# Implementação no Postman: POST /api/invite-code
+
+## Pré-requisitos
+
+* API rodando localmente
+* Postman instalado
+* Banco de dados inicializado
+
+---
+
+## Passo a passo
+
+1. Abrir o Postman e criar uma Collection chamada:
+
+**Elo de Cuidado - Testes**
+
+2. Criar a requisição:
+
+**CT-01 - Criar código de convite válido**
+
+* Método: `POST`
+* URL:
+
+```
+{{baseUrl}}/api/invite-code
+```
+
+* Aba **Body**
+* Selecionar `raw` → `JSON`
+
+Body:
+
 ```json
 {
-  "name": "Maria Teste",
-  "email": "emailinvalido",
-  "password": "Senha@123"
+  "email": "usuario@email.com"
 }
 ```
-   - Na aba **Scripts → Post-res**, inserir o script do TC-02 abaixo
-6. Selecionar o environment **Elo de Cuidado** e executar as duas requests
 
-### Script - TC-01
+---
+
+3. Criar a requisição:
+
+**CT-02 - Dados inválidos**
+
+* Método: `POST`
+* URL:
+
+```
+{{baseUrl}}/api/invite-code
+```
+
+Body:
+
+```json
+{
+  "email": ""
+}
+```
+
+---
+
+# Scripts Postman
+
+## Script — CT-01
 
 ```javascript
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
+pm.test("Status code deve ser 200 ou 201", function () {
+    pm.expect(pm.response.code).to.be.oneOf([200,201]);
 });
 
-pm.test("Resposta contém ID do usuário", function () {
+pm.test("Resposta contém código de convite", function () {
     let body = pm.response.json();
-    pm.expect(body).to.have.property("id");
+    pm.expect(body).to.have.property("code");
 });
 
-pm.test("Resposta contém email cadastrado", function () {
+pm.test("Resposta contém email informado", function () {
     let body = pm.response.json();
-    pm.expect(body.email).to.eql("maria@email.com");
-});
-
-pm.test("Resposta contém nome cadastrado", function () {
-    let body = pm.response.json();
-    pm.expect(body.name).to.eql("Maria Teste");
-});
-
-pm.test("Resposta contém data de criação", function () {
-    let body = pm.response.json();
-    pm.expect(body).to.have.property("createdAt");
+    pm.expect(body.email).to.eql("usuario@email.com");
 });
 ```
 
-### Script - TC-02
+---
+
+## Script — CT-02
 
 ```javascript
-pm.test("Status code deve ser 400 para email inválido", function () {
+pm.test("Status code deve ser 400 para dados inválidos", function () {
     pm.response.to.have.status(400);
 });
 ```
 
 ---
 
-## Relatório de Execução de Testes — POST /api/users/create
+# Relatório de Execução de Testes — POST /api/invite-code
 
-### Endpoint testado
-`POST /api/users/create`
+## Endpoint testado
 
-### Ambiente de testes
-
-| Item | Valor |
-|------|-------|
-| Ferramenta | Postman |
-| Ambiente | Local (localhost) |
-| Base URL | http://localhost:5281 |
-| Data de execução | 17/06/2026 |
-
-### Casos de Teste e Evidências
-
-**CT-01 — Cadastro com dados válidos**
-
-Resultado esperado: 200 — Usuário criado com sucesso
-
-Resultado obtido: 200 — Usuário criado com sucesso
-
-Status: Aprovado
-
-[IMAGEM TC-01]
+`POST /api/invite-code`
 
 ---
 
-**CT-02 — Email em formato inválido**
+## Ambiente de testes
 
-Resultado esperado: 400 — Email inválido
-
-Resultado obtido: 200 — Usuário criado com sucesso
-
-Status: Reprovado
-
-[IMAGEM TC-02]
+| Item             | Valor                 |
+| ---------------- | --------------------- |
+| Ferramenta       | Postman               |
+| Ambiente         | Local (localhost)     |
+| Base URL         | http://localhost:5281/ |
+| Data de execução | 18/06/2026            |
 
 ---
 
-### Resumo dos Resultados
+# Casos de Teste e Evidências
+
+## **CT-01 — Criação de código de convite válido**
+
+Resultado esperado:
+
+200 OK / 201 Created — Código criado com sucesso
+
+Resultado obtido:
+
+[Preencher após execução]
+
+Status:
+
+Aprovado / Reprovado
+
+Evidência:
+
+[IMAGEM CT-01]
+
+---
+
+## **CT-02 — Criação de código de convite com dados inválidos**
+
+Resultado esperado:
+
+400 Bad Request — Dados inválidos
+
+Resultado obtido:
+
+[Preencher após execução]
+
+Status:
+
+Aprovado / Reprovado
+
+Evidência:
+
+[IMAGEM CT-02]
+
+---
+
+# Resumo dos Resultados
 
 | Total de testes | Aprovados | Reprovados |
-|-----------------|-----------|------------|
-| 2 | 1 | 1 |
+| --------------- | --------- | ---------- |
+| 2               | -         | -          |
 
-## Evidências:
+---
 
-- Teste Válido:
+# Evidências
 
-<img width="1600" height="1005" alt="image" src="https://github.com/user-attachments/assets/25547b07-f533-404a-a651-ea147d18cedd" />
+## Teste válido:
 
-- Teste inválido:
+[Inserir imagem do Postman]
 
-<img width="1374" height="868" alt="image" src="https://github.com/user-attachments/assets/2b768b9d-338d-42e4-b8cd-475f2b4317fa" />
+---
 
+## Teste inválido:
 
-### Conclusão
+[Inserir imagem do Postman]
 
-Os testes executados utilizando o Postman revelaram uma falha no endpoint `POST /api/users/create`. O CT-01 confirmou o comportamento esperado para dados válidos, retornando 200 OK com os dados do usuário criado. Porém, o CT-02 revelou um bug no sistema: o endpoint não valida o formato do email informado, aceitando valores sem o caractere `@` e retornando 200 OK quando o esperado seria 400 Bad Request. Recomenda-se a implementação de validação de formato de email no backend antes de persistir os dados no banco.
+---
+
+# Conclusão
+
+Os testes realizados utilizando o Postman no endpoint `POST /api/invite-code` tiveram como objetivo validar o comportamento da API na criação de códigos de convite.
+
+O teste com dados válidos verifica se o sistema permite a criação correta do convite e retorna as informações esperadas. Já o teste com dados inválidos avalia se a API realiza corretamente as validações dos campos obrigatórios, impedindo requisições inconsistentes.
+
+Após a execução dos testes, os resultados devem ser analisados para identificar possíveis falhas de validação ou comportamento inesperado do endpoint.
